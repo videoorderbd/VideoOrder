@@ -790,6 +790,23 @@ body.pw-locked #editor,body.pw-locked .ed-bar{visibility:hidden}
   color:var(--muted);border-radius:999px;padding:14px 20px;min-height:54px;
   font-size:16px;font-weight:700}
 .pw-cancel:active{transform:scale(.98)}
+.ed-save-bar{flex:none;border:none;cursor:pointer;color:#402a00;
+  background:linear-gradient(135deg,#ffd166,#f5a623);border-radius:999px;
+  padding:14px 20px;font-size:17px;font-weight:700;min-height:54px;
+  font-family:inherit;box-shadow:0 8px 18px rgba(242,168,29,.45)}
+.ed-save-bar:active{transform:scale(.97)}
+.ed-bar .st.unsaved{color:#b26a00}
+@media (prefers-color-scheme:dark){.ed-bar .st.unsaved{color:var(--amber)}}
+.ed-saved-box{display:none;margin-top:14px;background:var(--card);
+  border:2px solid var(--green);border-radius:16px;padding:14px 16px}
+.ed-saved-box.show{display:block}
+.ed-saved-box h3{margin:0 0 8px;font-size:19px;color:var(--green2)}
+.ed-saved-box ol{margin:0;padding-left:22px;line-height:1.7;font-size:15.5px}
+.ed-saved-box b{color:var(--green2)}
+@media(max-width:480px){
+  .ed-save-bar{padding:13px 15px;font-size:16px}
+  .ed-open{padding:13px 14px;font-size:15.5px}
+}
 @media (prefers-reduced-motion:no-preference){
   .pw-card{animation:pwPop .22s ease-out}
   @keyframes pwPop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
@@ -811,7 +828,7 @@ body.pw-locked #editor,body.pw-locked .ed-bar{visibility:hidden}
         <span class="ed-hero-ver">VIDEO ORDER · EDITOR</span>
       </div>
       <h1>এডিটর পেজ</h1>
-      <p>ডেমো ভিডিও, থাম্বনেইল, দাম আর মিনিট বসান — নিচে কাস্টমারকে পাঠানোর লিংক তৈরি হবে। ওই লিংকে ক্লিক করলেই সরাসরি অর্ডারের পেজ খুলবে, ডেমো ভিডিও কার্ডের ভেতরেই চলবে। কাস্টমারের পেজে এডিটর বাটন থাকবে না — নিজে ফিরতে অর্ডার পেজের বড় শিরোনামে পরপর ৫ বার ট্যাপ করে পাসওয়ার্ড দিন। যেকোনো ফোনেই একই পাসওয়ার্ডে খুলবে।</p>
+      <p>ডেমো ভিডিও, থাম্বনেইল, দাম আর মিনিট বসান — তারপর নিচের <b>সেভ করুন</b> বাটনে চাপ দিন। সেভ হলেই কাস্টমারকে পাঠানোর লিংক কপি হয়ে যাবে। ওই লিংকে ক্লিক করলেই সরাসরি অর্ডারের পেজ খুলবে, ডেমো ভিডিও কার্ডের ভেতরেই চলবে। কাস্টমারের পেজে এডিটর বাটন থাকবে না — নিজে ফিরতে অর্ডার পেজের বড় শিরোনামে পরপর ৫ বার ট্যাপ করে পাসওয়ার্ড দিন। যেকোনো ফোনেই একই পাসওয়ার্ডে খুলবে।</p>
       <div class="ed-stats" aria-label="বর্তমান অবস্থা">
         <div class="ed-stat"><b id="ed-stat-cards">০</b><span>ভিডিওর কার্ড</span></div>
         <div class="ed-stat"><b id="ed-stat-videos">০</b><span>ডেমো ভিডিও বসানো</span></div>
@@ -820,7 +837,7 @@ body.pw-locked #editor,body.pw-locked .ed-bar{visibility:hidden}
       <nav class="ed-shortcuts" aria-label="সরাসরি যান">
         <a class="ed-shortcut" href="#ed-cards"><span class="n">১</span>কার্ড, ভিডিও ও থাম্বনেইল</a>
         <a class="ed-shortcut" href="#ed-settings"><span class="n">২</span>শিরোনাম ও নম্বর</a>
-        <a class="ed-shortcut" href="#ed-link"><span class="n">৩</span>লিংক তৈরি</a>
+        <a class="ed-shortcut" href="#ed-link"><span class="n">৩</span>সেভ করুন</a>
       </nav>
     </div>
 
@@ -851,8 +868,8 @@ body.pw-locked #editor,body.pw-locked .ed-bar{visibility:hidden}
     </section>
 
     <section class="ed-sec" id="ed-link">
-      <h2><span class="no">৩</span>কাস্টমারকে পাঠানোর লিংক</h2>
-      <p class="sub">এই পুরো লিংকটা কপি করে কাস্টমারকে পাঠান। ক্লিক করলেই অর্ডারের পেজ খুলবে — এডিটর পেজ না।</p>
+      <h2><span class="no">৩</span>সেভ করুন</h2>
+      <p class="sub">এডিট শেষ হলে <b>সেভ করুন</b> বাটনে চাপ দিন। সেভ করা পেজের লিংকটা নিজে নিজে কপি হয়ে যাবে — ওই লিংক কাস্টমারকে পাঠালেই সে নতুন পেজটাই দেখবে।</p>
       <div class="ed-linkbox">
         <div class="ed-dest"><span class="lbl">কাস্টমারের ঠিকানা:</span>
           <code>videoorderbd.github.io/VideoOrder</code></div>
@@ -860,9 +877,18 @@ body.pw-locked #editor,body.pw-locked .ed-bar{visibility:hidden}
         <div class="ed-checks" id="ed-checks" aria-label="লিংক তৈরি কিনা"></div>
         <p class="ed-link-note" id="ed-link-note"></p>
         <div class="ed-link-actions">
-          <a class="ed-btn solid" id="ed-open-2" href="#real=">অর্ডারের পেজ দেখুন →</a>
+          <button class="ed-btn solid" id="ed-save" type="button">সেভ করুন ✓</button>
+          <a class="ed-btn" id="ed-open-2" href="#real=">অর্ডারের পেজ দেখুন →</a>
           <button class="ed-btn" id="ed-copy" type="button">লিংক কপি করুন</button>
           <button class="ed-btn" id="ed-share" type="button">শেয়ার করুন</button>
+        </div>
+        <div class="ed-saved-box" id="ed-saved-box" role="status">
+          <h3>সেভ হয়ে গেছে ✓</h3>
+          <ol>
+            <li id="ed-saved-step1">সেভ করা পেজের লিংকটা <b>কপি হয়ে গেছে</b> — কাস্টমারকে পাঠিয়ে দিলেই সে এই নতুন পেজটাই দেখবে।</li>
+            <li>ছোট মূল লিংকেও (<b>videoorderbd.github.io/VideoOrder</b>) এই নতুনটা বসাতে চাইলে, কপি করা লিংকটা <b>বন্ধুকে পাঠিয়ে বলুন "সেভ করে দাও"</b> — বন্ধু মূল লিংকে বসিয়ে দেবে।</li>
+            <li>আবার কিছু বদলালে আবার <b>সেভ করুন</b> চাপতে হবে, নাহলে বদলটা থাকবে না।</li>
+          </ol>
         </div>
       </div>
     </section>
@@ -870,8 +896,9 @@ body.pw-locked #editor,body.pw-locked .ed-bar{visibility:hidden}
 
   <div class="ed-bar">
     <div class="ed-bar-inner">
-      <div class="st" id="ed-status">লিংক তৈরি ✓<small>এডিট করলেই লিংক বদলে যাবে</small></div>
-      <a class="ed-open" id="ed-open" href="#real=">অর্ডারের পেজ দেখুন →</a>
+      <div class="st" id="ed-status">সেভ করা আছে ✓<small>এডিট করলে আবার সেভ করুন</small></div>
+      <button class="ed-save-bar" id="ed-save-bar" type="button">সেভ করুন</button>
+      <a class="ed-open" id="ed-open" href="#real=">দেখুন →</a>
     </div>
   </div>
 </div>
@@ -1383,10 +1410,7 @@ var MODE = "real";
     types:[
       {name:"নির্বাচনী প্রচার ভিডিও", price:500, min:2, rate:80,  thumb:""},
       {name:"মানচিত্র ভিডিও",        price:400, min:1, rate:100, thumb:""},
-      {name:"কোড অ্যানিমেশন",       price:800, min:3, rate:100, thumb:""},
-      {name:"কার্টুন গল্প ভিডিও",   price:600, min:5, rate:60,  thumb:""},
-      {name:"তথ্য / ফ্যাক্ট ভিডিও",  price:400, min:3, rate:70,  thumb:""},
-      {name:"ফেসবুক বিজ্ঞাপন চালানো", price:300, min:1, rate:50, thumb:""}
+      {name:"কোড অ্যানিমেশন",       price:800, min:3, rate:100, thumb:""}
     ]
   };
   var data = window.__PAGE_DATA && window.__PAGE_DATA.types
@@ -1406,13 +1430,27 @@ var MODE = "real";
     return isNaN(n) ? 0 : n;
   }
   var statusTimer = null;
+  /* মূল পেজে বসানো ডেটাটাই "সেভ করা" — এর থেকে আলাদা কিছু
+     এডিটরে থাকলে নিচে "সেভ করা হয়নি" দেখাবে */
+  var lastSavedEncoded = encodeData({ title1:DEFAULTS.title1, title2:DEFAULTS.title2,
+    promise1:DEFAULTS.promise1, promise2:DEFAULTS.promise2,
+    wa:normalizeWa(DEFAULTS.wa), types:DEFAULTS.types });
+  var currentEncoded = "", currentFullLink = "";
+  function updateSaveState(){
+    var st = document.getElementById("ed-status");
+    if (!st || lastSavedEncoded === null) return;
+    var saved = currentEncoded === lastSavedEncoded;
+    st.classList.toggle("unsaved", !saved);
+    st.innerHTML = saved
+      ? "সেভ করা আছে ✓<small>এডিট করলে আবার সেভ করুন</small>"
+      : "সেভ করা হয়নি!<small>নিচের সেভ করুন বাটনে চাপ দিন</small>";
+  }
   function edStatus(msg){
     var st = document.getElementById("ed-status");
     if (!st) return;
-    if (!st.dataset.orig) st.dataset.orig = st.innerHTML;
     st.textContent = msg;
     clearTimeout(statusTimer);
-    statusTimer = setTimeout(function(){ st.innerHTML = st.dataset.orig; }, 2800);
+    statusTimer = setTimeout(updateSaveState, 2800);
   }
 
   var list = document.getElementById("ed-card-list");
@@ -1438,6 +1476,9 @@ var MODE = "real";
     var encoded = encodeData(encData);
     var link = "#real=" + encoded;
     var fullLink = PUBLIC_URL + "?real=" + encoded;
+    currentEncoded = encoded;
+    currentFullLink = fullLink;
+    updateSaveState();
     document.getElementById("ed-open").href = link;
     document.getElementById("ed-open-2").href = link;
     document.getElementById("ed-link-text").value = fullLink;
@@ -1872,6 +1913,42 @@ var MODE = "real";
     }
   });
 
+  function savePage(){
+    if (data.types.some(function(t){ return t._processing; })){
+      edStatus("ভিডিও বসানো শেষ হলে সেভ করুন");
+      return;
+    }
+    flushRefreshLink();
+    lastSavedEncoded = currentEncoded;
+    updateSaveState();
+    var box = document.getElementById("ed-saved-box");
+    var step1 = document.getElementById("ed-saved-step1");
+    function showResult(copiedOk){
+      if (box) box.classList.add("show");
+      if (step1) step1.innerHTML = copiedOk
+        ? "সেভ করা পেজের লিংকটা <b>কপি হয়ে গেছে</b> — কাস্টমারকে পাঠিয়ে দিলেই সে এই নতুন পেজটাই দেখবে।"
+        : "লিংকটা উপরের বাক্সে <b>সিলেক্ট করা আছে</b> — চেপে ধরে কপি করে কাস্টমারকে পাঠান, সে এই নতুন পেজটাই দেখবে।";
+      edStatus(copiedOk
+        ? "সেভ হয়ে গেছে ✓ লিংক কপি হয়েছে"
+        : "সেভ হয়েছে — লিংকটা চেপে ধরে কপি করুন");
+      var sec = document.getElementById("ed-link");
+      if (sec) sec.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+    function fallbackCopy(){
+      var ta = document.getElementById("ed-link-text");
+      ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) {}
+      showResult(!!ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(currentFullLink).then(
+        function(){ showResult(true); }, fallbackCopy);
+    } else fallbackCopy();
+  }
+  document.getElementById("ed-save").addEventListener("click", savePage);
+  document.getElementById("ed-save-bar").addEventListener("click", savePage);
+
   renderCards();
   flushRefreshLink();
 })();
@@ -1893,13 +1970,7 @@ var DEFAULT_TYPES = [
   { name:"মানচিত্র ভিডিও", price:400, min:1, rate:100, thumb:"",
     scene:'<svg viewBox="0 0 100 134" preserveAspectRatio="none" style="width:100%;height:100%"><rect width="100" height="134" fill="#10243a"/><path d="M18 24 L52 13 L84 34 L76 76 L40 90 L16 63 Z" fill="#1d4e79" stroke="#57b6ff" stroke-width="2"/><circle cx="50" cy="52" r="6" fill="#f2a81d"/><circle cx="50" cy="52" r="13" fill="none" stroke="#f2a81d" stroke-width="2" opacity=".6"/></svg>' },
   { name:"কোড অ্যানিমেশন", price:800, min:3, rate:100, thumb:"",
-    scene:'<svg viewBox="0 0 100 134" preserveAspectRatio="none" style="width:100%;height:100%"><rect width="100" height="134" fill="#7a2d6d"/><circle cx="72" cy="30" r="20" fill="#f5b93f" opacity=".85"/><path d="M0 102 Q25 82 50 102 T100 102 V134 H0 Z" fill="#4c1a44"/><rect x="16" y="112" width="68" height="8" rx="4" fill="#fff" opacity=".8"/></svg>' },
-  { name:"কার্টুন গল্প ভিডিও", price:600, min:5, rate:60, thumb:"",
-    scene:'<svg viewBox="0 0 100 134" preserveAspectRatio="none" style="width:100%;height:100%"><rect width="100" height="134" fill="#8fd0f2"/><rect y="98" width="100" height="36" fill="#5cb85c"/><circle cx="50" cy="56" r="22" fill="#ffd9a0"/><circle cx="42" cy="52" r="4" fill="#222"/><circle cx="58" cy="52" r="4" fill="#222"/><path d="M40 66 Q50 74 60 66" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/></svg>' },
-  { name:"তথ্য / ফ্যাক্ট ভিডিও", price:400, min:3, rate:70, thumb:"",
-    scene:'<svg viewBox="0 0 100 134" preserveAspectRatio="none" style="width:100%;height:100%"><rect width="100" height="134" fill="#1a1a2e"/><rect x="14" y="24" width="72" height="13" rx="4" fill="#f2a81d"/><rect x="14" y="46" width="54" height="9" rx="4" fill="#fff" opacity=".8"/><rect x="14" y="62" width="62" height="9" rx="4" fill="#fff" opacity=".5"/><circle cx="50" cy="102" r="14" fill="none" stroke="#57b6ff" stroke-width="3"/></svg>' },
-  { name:"ফেসবুক বিজ্ঞাপন চালানো", price:300, min:1, rate:50, thumb:"",
-    scene:'<svg viewBox="0 0 100 134" preserveAspectRatio="none" style="width:100%;height:100%"><rect width="100" height="134" fill="#1877f2"/><rect x="14" y="20" width="72" height="60" rx="8" fill="#fff"/><circle cx="34" cy="38" r="9" fill="#1877f2"/><rect x="48" y="32" width="30" height="7" rx="3.5" fill="#c9d6e8"/><rect x="48" y="44" width="22" height="7" rx="3.5" fill="#c9d6e8"/><rect x="24" y="62" width="52" height="11" rx="5.5" fill="#f2a81d"/></svg>' }
+    scene:'<svg viewBox="0 0 100 134" preserveAspectRatio="none" style="width:100%;height:100%"><rect width="100" height="134" fill="#7a2d6d"/><circle cx="72" cy="30" r="20" fill="#f5b93f" opacity=".85"/><path d="M0 102 Q25 82 50 102 T100 102 V134 H0 Z" fill="#4c1a44"/><rect x="16" y="112" width="68" height="8" rx="4" fill="#fff" opacity=".8"/></svg>' }
 ];
 var TYPES = (window.__PAGE_DATA && window.__PAGE_DATA.types && window.__PAGE_DATA.types.length) ? window.__PAGE_DATA.types : DEFAULT_TYPES;
 var DURATIONS = [
