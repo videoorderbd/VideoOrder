@@ -680,6 +680,80 @@ body.mode-real #editor{display:none}
 .ed-video-status:empty{display:none}
 .ed-video-status.warn{color:var(--red)}
 .ed-card.processing .ed-btn{opacity:.55;pointer-events:none}
+
+/* ===== এডিটর — প্রফেশনাল ড্যাশবোর্ড রূপ (শুধু এডিটর মোডে) ===== */
+body.mode-editor{background:linear-gradient(180deg,var(--green-soft) 0,var(--bg) 340px)}
+.ed-wrap{padding-top:20px}
+.ed-hero{position:relative;overflow:hidden;padding:24px 20px 20px;border-radius:26px;
+  background:linear-gradient(150deg,#0e7a45,#085c34 58%,#06452a)}
+.ed-hero::before,.ed-hero::after{content:"";position:absolute;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.16);pointer-events:none}
+.ed-hero::before{width:260px;height:260px;right:-90px;top:-130px}
+.ed-hero::after{width:170px;height:170px;right:-30px;top:-80px}
+.ed-hero-top{position:relative;z-index:1;display:flex;align-items:center;
+  justify-content:space-between;gap:10px;margin-bottom:12px}
+.ed-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;
+  padding:4px 13px;font-size:13px;font-weight:700;line-height:1.5}
+.ed-badge i{width:8px;height:8px;border-radius:50%;background:#ffd166;flex:none}
+.ed-hero-ver{color:rgba(255,255,255,.75);font-size:12.5px;font-weight:700;
+  letter-spacing:.04em;white-space:nowrap}
+.ed-hero h1,.ed-hero p{position:relative;z-index:1}
+.ed-hero p{max-width:600px}
+.ed-stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);
+  gap:9px;margin-top:18px}
+.ed-stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  border-radius:16px;padding:11px 8px 9px;text-align:center}
+.ed-stat b{display:block;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
+.ed-stat span{display:block;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.85);
+  line-height:1.4;margin-top:2px}
+.ed-shortcuts{position:relative;z-index:1}
+.ed-shortcut{background:rgba(255,255,255,.10);transition:background .18s ease,transform .18s ease}
+.ed-shortcut:hover{background:rgba(255,255,255,.2)}
+.ed-sec>h2{font-size:21px}
+.ed-card{border-radius:22px;padding:16px}
+.ed-card-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  padding-bottom:12px;margin-bottom:14px;border-bottom:1.5px dashed var(--line)}
+.ed-card-no{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#17a75c,#085c34);color:#fff;font-weight:700;font-size:16px;
+  box-shadow:0 5px 12px rgba(11,110,63,.3)}
+.ed-card-title{font-weight:700;font-size:17px;line-height:1.35;min-width:0;
+  overflow-wrap:break-word}
+.ed-badges{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ed-pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;
+  padding:2px 10px;font-size:12.5px;font-weight:700;line-height:1.6;white-space:nowrap}
+.ed-pill.ok{background:var(--green-soft);color:var(--green2)}
+.ed-pill.miss{background:var(--bg);color:var(--muted);border:1px dashed var(--line)}
+.ed-thumb{border-radius:14px;box-shadow:0 6px 16px rgba(20,35,26,.16)}
+.ed-field span{font-size:13px;letter-spacing:.01em}
+.ed-field input{border-radius:13px;background:var(--card)}
+.ed-card-actions .ed-btn{flex:1 1 auto;justify-content:center}
+.ed-card-actions .ed-btn.move{flex:0 0 auto;padding:9px 15px}
+.ed-card-actions .ed-btn:disabled{opacity:.4;cursor:default}
+.ed-card-actions .ed-btn:disabled:active{transform:none}
+.ed-add{border-radius:18px;background:var(--card)}
+.ed-dest{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.ed-dest .lbl{font-weight:700;font-size:14px;color:var(--muted)}
+.ed-dest code{background:var(--card);border:1.5px solid var(--line);border-radius:999px;
+  padding:3px 13px;font-size:13.5px;font-weight:700;color:var(--green2);
+  font-family:ui-monospace,monospace;word-break:break-all}
+.ed-checks{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.ed-checks .ed-pill{font-size:13px;padding:4px 12px}
+.ed-checks .ed-pill.ok{background:var(--green-soft)}
+.ed-checks .ed-pill.miss{background:#fdf3e0;color:#8a5a00;border:1px dashed #e8c87a}
+@media (prefers-color-scheme:dark){
+  .ed-checks .ed-pill.miss{background:#33270e;color:var(--amber);border-color:#6e5518}
+  .ed-field input{background:#0f1a13}
+}
+.ed-linkbox textarea{border-radius:16px;background:var(--card)}
+.ed-bar{box-shadow:0 -6px 22px rgba(20,35,26,.10)}
+@media(max-width:480px){
+  .ed-hero{padding:20px 15px 16px}
+  .ed-stat b{font-size:21px}
+  .ed-card{padding:14px 12px}
+  .ed-badges{margin-left:0;width:100%}
+  .ed-card-actions .ed-btn{font-size:14.5px;padding:9px 12px}
+}
 </style>
 </head>
 <body>
@@ -688,8 +762,17 @@ body.mode-real #editor{display:none}
 <div id="editor">
   <div class="ed-wrap">
     <div class="ed-hero">
+      <div class="ed-hero-top">
+        <span class="ed-badge"><i aria-hidden="true"></i>মালিকের প্যানেল</span>
+        <span class="ed-hero-ver">VIDEO ORDER · EDITOR</span>
+      </div>
       <h1>এডিটর পেজ</h1>
-      <p>এখানে ডেমো ভিডিও, থাম্বনেইল, দাম আর মিনিট বসান — নিচে কাস্টমারকে পাঠানোর লিংক তৈরি হবে। ওই লিংকে ক্লিক করলেই সরাসরি অর্ডারের পেজটা খুলবে, আর ডেমো ভিডিও ওই পেজের কার্ডের ভেতরেই চলবে। কাস্টমারের পেজে এডিটর বাটন থাকবে না — নিজে এডিটরে ফিরতে অর্ডার পেজের বড় শিরোনামে পরপর ৫ বার ট্যাপ করুন।</p>
+      <p>ডেমো ভিডিও, থাম্বনেইল, দাম আর মিনিট বসান — নিচে কাস্টমারকে পাঠানোর লিংক তৈরি হবে। ওই লিংকে ক্লিক করলেই সরাসরি অর্ডারের পেজ খুলবে, ডেমো ভিডিও কার্ডের ভেতরেই চলবে। কাস্টমারের পেজে এডিটর বাটন থাকবে না — নিজে ফিরতে অর্ডার পেজের বড় শিরোনামে পরপর ৫ বার ট্যাপ করুন।</p>
+      <div class="ed-stats" aria-label="বর্তমান অবস্থা">
+        <div class="ed-stat"><b id="ed-stat-cards">০</b><span>ভিডিওর কার্ড</span></div>
+        <div class="ed-stat"><b id="ed-stat-videos">০</b><span>ডেমো ভিডিও বসানো</span></div>
+        <div class="ed-stat"><b id="ed-stat-thumbs">০</b><span>থাম্বনেইল বসানো</span></div>
+      </div>
       <nav class="ed-shortcuts" aria-label="সরাসরি যান">
         <a class="ed-shortcut" href="#ed-cards"><span class="n">১</span>কার্ড, ভিডিও ও থাম্বনেইল</a>
         <a class="ed-shortcut" href="#ed-settings"><span class="n">২</span>শিরোনাম ও নম্বর</a>
@@ -727,11 +810,15 @@ body.mode-real #editor{display:none}
       <h2><span class="no">৩</span>কাস্টমারকে পাঠানোর লিংক</h2>
       <p class="sub">এই পুরো লিংকটা কপি করে কাস্টমারকে পাঠান। ক্লিক করলেই অর্ডারের পেজ খুলবে — এডিটর পেজ না।</p>
       <div class="ed-linkbox">
+        <div class="ed-dest"><span class="lbl">কাস্টমারের ঠিকানা:</span>
+          <code>videoorderbd.github.io/VideoOrder</code></div>
         <textarea id="ed-link-text" readonly aria-label="তৈরি হওয়া লিংক"></textarea>
+        <div class="ed-checks" id="ed-checks" aria-label="লিংক তৈরি কিনা"></div>
         <p class="ed-link-note" id="ed-link-note"></p>
         <div class="ed-link-actions">
           <a class="ed-btn solid" id="ed-open-2" href="#real=">অর্ডারের পেজ দেখুন →</a>
           <button class="ed-btn" id="ed-copy" type="button">লিংক কপি করুন</button>
+          <button class="ed-btn" id="ed-share" type="button">শেয়ার করুন</button>
         </div>
       </div>
     </section>
@@ -1150,7 +1237,7 @@ var MODE = "real";
 
   /* কাস্টমারকে পাঠানোর পুরো লিংক — শুধু #real=… অংশটা কপি হলে
      সেটা লিংক হয় না, কোথাও খোলে না। তাই পুরো ঠিকানাসহ দেওয়া হয়। */
-  var PUBLIC_URL = "https://muse.ai/s/bhiddio-arddaar-eddittr-pej-xhxu7pxhxkxxqxbxah/LjwC0U-LRFAVWheECl2aiQVueIXVibMz00HROx_Qq40";
+  var PUBLIC_URL = "https://videoorderbd.github.io/VideoOrder/";
   var refreshTimer = null;
   function refreshLink(){
     /* টাইপ করার সময় প্রতি অক্ষরে পুরো লিংক (ভিডিওসহ) আবার বানালে
@@ -1173,6 +1260,29 @@ var MODE = "real";
     document.getElementById("ed-open-2").href = link;
     document.getElementById("ed-link-text").value = fullLink;
     var hasVideo = data.types.some(function(t){ return !!t.video; });
+    var nCards = data.types.length;
+    var nVideos = data.types.filter(function(t){ return !!t.video; }).length;
+    var nThumbs = data.types.filter(function(t){ return !!t.thumb; }).length;
+    var sc = document.getElementById("ed-stat-cards");
+    if (sc){
+      sc.textContent = bn(nCards);
+      document.getElementById("ed-stat-videos").textContent = bn(nVideos) + "/" + bn(nCards);
+      document.getElementById("ed-stat-thumbs").textContent = bn(nThumbs) + "/" + bn(nCards);
+    }
+    var checks = document.getElementById("ed-checks");
+    if (checks){
+      function pill(ok, text){
+        return '<span class="ed-pill ' + (ok ? "ok" : "miss") + '">' +
+          (ok ? "✓ " : "○ ") + text + "</span>";
+      }
+      checks.innerHTML =
+        pill(nCards > 0, bn(nCards) + "টা কার্ড") +
+        pill(!!waNorm, waNorm ? "হোয়াটসঅ্যাপ নম্বর ঠিক আছে" : "নম্বর ঠিক করুন") +
+        pill(nVideos === nCards, "ডেমো ভিডিও " + bn(nVideos) + "/" + bn(nCards)) +
+        pill(nThumbs === nCards, "থাম্বনেইল " + bn(nThumbs) + "/" + bn(nCards)) +
+        pill(fullLink.length <= 2500000,
+          "লিংকের আকার প্রায় " + bn(Math.max(1, Math.round(fullLink.length / 1024))) + " KB");
+    }
     document.getElementById("ed-link-note").textContent =
       (data.wa && !waNorm)
         ? "হোয়াটসঅ্যাপ নম্বরটা ঠিক নেই — 01 দিয়ে শুরু ১১ সংখ্যার নম্বর দিন। এখন লিংকে আগের নম্বরটাই যাবে।"
@@ -1202,6 +1312,16 @@ var MODE = "real";
           (t._note ? " — " + t._note : "")
         : "";
     return '<div class="ed-card' + (t._processing ? " processing" : "") + '" data-i="' + i + '">' +
+      '<div class="ed-card-head">' +
+        '<span class="ed-card-no" aria-hidden="true">' + bn(i + 1) + '</span>' +
+        '<span class="ed-card-title">' + esc(t.name || "ভিডিও") + '</span>' +
+        '<span class="ed-badges">' +
+          '<span class="ed-pill ' + (t.video ? "ok" : "miss") + '">' +
+            (t.video ? "✓ ডেমো ভিডিও" : "○ ডেমো ভিডিও নেই") + '</span>' +
+          '<span class="ed-pill ' + (t.thumb ? "ok" : "miss") + '">' +
+            (t.thumb ? "✓ থাম্বনেইল" : "○ থাম্বনেইল নেই") + '</span>' +
+        '</span>' +
+      '</div>' +
       '<div class="ed-card-top">' +
         '<div class="ed-thumb">' + vid + img +
           '<button class="play ed-play" type="button" aria-label="' +
@@ -1229,6 +1349,10 @@ var MODE = "real";
           '<input type="file" accept="image/*" data-k="thumbFile" hidden></label>' +
         (t.video ? '<button class="ed-btn" type="button" data-act="clear-video">ভিডিও মুছুন</button>' : "") +
         (t.thumb ? '<button class="ed-btn" type="button" data-act="clear-thumb">ছবি মুছুন</button>' : "") +
+        '<button class="ed-btn move" type="button" data-act="up" aria-label="কার্ডটা উপরে নিন"' +
+          (i === 0 ? " disabled" : "") + '>↑ উপরে</button>' +
+        '<button class="ed-btn move" type="button" data-act="down" aria-label="কার্ডটা নিচে নিন"' +
+          (i === data.types.length - 1 ? " disabled" : "") + '>↓ নিচে</button>' +
         '<button class="ed-btn danger" type="button" data-act="delete">কার্ড মুছুন</button>' +
       '</div>' +
       '<span class="ed-video-status' + (t._warn ? " warn" : "") + '">' + esc(status) + '</span>' +
@@ -1494,6 +1618,14 @@ var MODE = "real";
       data.types.splice(i, 1);
     } else if (btn.dataset.act === "clear-thumb"){
       data.types[i].thumb = "";
+    } else if (btn.dataset.act === "up" && i > 0){
+      var upTmp = data.types[i - 1];
+      data.types[i - 1] = data.types[i];
+      data.types[i] = upTmp;
+    } else if (btn.dataset.act === "down" && i < data.types.length - 1){
+      var dnTmp = data.types[i + 1];
+      data.types[i + 1] = data.types[i];
+      data.types[i] = dnTmp;
     } else if (btn.dataset.act === "clear-video"){
       data.types[i].video = "";
       data.types[i]._note = "";
@@ -1544,6 +1676,18 @@ var MODE = "real";
     if (navigator.clipboard && navigator.clipboard.writeText)
       navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
     else fallback();
+  });
+
+  document.getElementById("ed-share").addEventListener("click", function(){
+    flushRefreshLink();
+    var link = document.getElementById("ed-link-text").value;
+    if (navigator.share){
+      navigator.share({ title:"ভিডিও অর্ডার করুন",
+        text:"ভিডিও অর্ডার করতে এই লিংকে ক্লিক করুন:", url:link })
+        .catch(function(){});
+    } else {
+      document.getElementById("ed-copy").click();
+    }
   });
 
   renderCards();
