@@ -1,0 +1,2248 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ভিডিও অর্ডার করুন</title>
+<meta name="description" content="ফেসবুক ও ইউটিউবের জন্য প্রতিদিনের ভিডিও অর্ডার করুন — পছন্দের ধরন, মিনিট আর প্ল্যান বেছে হোয়াটসঅ্যাপে অর্ডার পাঠান।" />
+<meta name="application-name" content="ভিডিও অর্ডার করুন" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ভিডিও অর্ডার করুন" />
+<meta property="og:title" content="ভিডিও অর্ডার করুন" />
+<meta property="og:description" content="ফেসবুক ও ইউটিউবের জন্য প্রতিদিনের ভিডিও অর্ডার করুন — পছন্দের ধরন, মিনিট আর প্ল্যান বেছে হোয়াটসঅ্যাপে অর্ডার পাঠান।" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="ভিডিও অর্ডার করুন" />
+<meta name="twitter:description" content="ফেসবুক ও ইউটিউবের জন্য প্রতিদিনের ভিডিও অর্ডার করুন — পছন্দের ধরন, মিনিট আর প্ল্যান বেছে হোয়াটসঅ্যাপে অর্ডার পাঠান।" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f6f1; --card:#ffffff; --ink:#14231a; --muted:#5a6b5f;
+  --green:#0b6e3f; --green2:#085c34; --green-soft:#e3f1e7;
+  --amber:#f2a81d; --line:#dde5da; --red:#c0392b;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1712; --card:#18241c; --ink:#eef5ef; --muted:#a7b8ab;
+    --green:#2fbf71; --green2:#2fbf71; --green-soft:#1d3325;
+    --amber:#f5b93f; --line:#2a3b2f; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hind Siliguri",system-ui,sans-serif;font-size:16.5px;line-height:1.5;
+  padding-bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.wrap{max-width:720px;margin:0 auto;padding:18px 14px 0}
+button{font-family:inherit;cursor:pointer}
+a,button,.sample,.chip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* header — short */
+header{text-align:center;margin-bottom:18px}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.3;margin:6px 0 6px}
+h1 .hl{color:var(--green)}
+header p{color:var(--muted);margin:0 auto;font-size:16.5px;line-height:1.65;max-width:540px}
+header p strong{color:var(--ink);font-weight:700}
+/* ফেসবুক + ইউটিউব আয়ের বোর্ড — চেনা ড্যাশবোর্ডের চেহারা */
+.earn-board{position:relative;width:min(520px,100%);margin:24px auto 12px;
+  padding:24px 14px 14px;background:linear-gradient(160deg,var(--card),var(--green-soft));
+  border:1.5px solid var(--line);border-radius:24px;
+  box-shadow:0 10px 24px rgba(11,110,63,.10)}
+.vl-live{position:absolute;top:-13px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;
+  background:#e63946;color:#fff;border:2px solid var(--bg);border-radius:999px;
+  padding:1px 12px 1px 10px;font-size:12.5px;font-weight:700;line-height:1.6;letter-spacing:.02em;z-index:2}
+.vl-live i{width:7px;height:7px;border-radius:50%;background:#fff;flex:none}
+.earn-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.earn-card{border-radius:18px;padding:12px 12px 10px;text-align:left;border:1.5px solid}
+.earn-card.fb{background:#eaf2ff;border-color:#b9d2fb}
+.earn-card.yt{background:#ffeeee;border-color:#ffc2c2}
+@media (prefers-color-scheme: dark){
+  .earn-card.fb{background:#14263f;border-color:#274a7d}
+  .earn-card.yt{background:#381b1e;border-color:#6e2b30}
+}
+.earn-head{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.plat-logo{position:relative;flex:none;display:grid;place-items:center}
+.plat-logo svg{display:block}
+.fb-logo{width:40px;height:40px}
+.yt-logo{width:46px;height:40px}
+.coin-badge{position:absolute;right:-7px;bottom:-5px;width:19px;height:19px;border-radius:50%;
+  background:#0b8a4b;color:#fff;border:2px solid var(--card);display:grid;place-items:center;
+  font-size:11px;font-weight:700;line-height:1}
+.plat-name{font-weight:700;font-size:18.5px;line-height:1.25}
+.plat-sub{display:block;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.25}
+.earn-row{display:flex;align-items:baseline;justify-content:space-between;gap:6px;
+  padding:5px 0;border-top:1px dashed var(--line)}
+.earn-label{color:var(--muted);font-size:13.5px;font-weight:600;white-space:nowrap}
+.earn-row b{font-size:clamp(16px,4.6vw,20px);line-height:1.3;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.earn-row.money b{color:var(--green2)}
+.mini-chart{display:flex;align-items:flex-end;gap:4px;height:30px;margin-top:8px}
+.mini-chart i{flex:1;border-radius:3px 3px 0 0;transform-origin:50% 100%}
+.fb .mini-chart i{background:#1877f2}
+.yt .mini-chart i{background:#e62117}
+.mini-chart i:nth-child(1){opacity:.28}.mini-chart i:nth-child(2){opacity:.45}
+.mini-chart i:nth-child(3){opacity:.62}.mini-chart i:nth-child(4){opacity:.82}
+@media(max-width:420px){
+  .earn-board{padding:22px 10px 12px}
+  .earn-cards{gap:8px}
+  .earn-card{padding:10px 10px 9px}
+  .fb-logo{width:34px;height:34px}
+  .yt-logo{width:40px;height:34px}
+  .plat-name{font-size:16.5px}
+  .earn-row b{font-size:15.5px}
+  .earn-label{font-size:12.5px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .vl-live i{animation:livePulse 1.1s ease-in-out infinite}
+  @keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.72)}}
+  .coin-badge{animation:coinBob 2.4s ease-in-out infinite}
+  .yt .coin-badge{animation-delay:1.2s}
+  @keyframes coinBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+}
+.live-line{position:relative;overflow:hidden;display:flex;align-items:center;
+  justify-content:center;gap:9px;width:100%;
+  margin:13px auto 2px;padding:11px 14px;border-radius:16px;
+  border:2px solid transparent;
+  background:
+    linear-gradient(180deg,var(--card),var(--green-soft)) padding-box,
+    linear-gradient(90deg,#1877f2,#0b8a4b,#f2a81d,#e62117,#1877f2) border-box;
+  background-size:100% 100%,220% 100%;
+  box-shadow:0 6px 16px rgba(11,110,63,.14),inset 0 1px 0 rgba(255,255,255,.55);
+  font-size:clamp(12px,3.55vw,17.5px);font-weight:700;line-height:1.45;
+  letter-spacing:.01em;color:var(--ink)}
+.live-line .txt{position:relative;z-index:1;min-width:0;flex:1 1 auto;text-align:center}
+@media(max-width:420px){
+  .live-line{gap:7px;padding:10px 11px}
+  .live-line .up{width:22px;height:22px;font-size:13px}
+}
+.live-line .vw{color:#1463cc}
+.live-line .hl{color:var(--green)}
+.live-line .hr{color:#c97b00}
+@media (prefers-color-scheme: dark){
+  .live-line{box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+  .live-line .vw{color:#7db3ff}
+  .live-line .hr{color:var(--amber)}
+}
+.live-line .dot{position:relative;z-index:1;width:9px;height:9px;border-radius:50%;
+  background:#e63946;flex:none;box-shadow:0 0 0 3px rgba(230,57,70,.18)}
+.live-line .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;
+  border:2px solid rgba(230,57,70,.55)}
+.live-line .up{position:relative;z-index:1;flex:none;width:25px;height:25px;
+  border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(160deg,#ffc44d,#f08c00);color:#fff;
+  font-size:15px;font-weight:700;line-height:1;
+  box-shadow:0 3px 8px rgba(240,140,0,.4)}
+.live-line::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:38%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-18deg);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .live-line{animation:frameSlide 7s linear infinite}
+  @keyframes frameSlide{to{background-position:0 0,220% 0}}
+  .live-line::after{animation:frameShine 3.6s ease-in-out infinite}
+  @keyframes frameShine{0%,55%{left:-45%}90%,100%{left:115%}}
+  .live-line .dot{animation:livePulse 1.1s ease-in-out infinite}
+  .live-line .dot::after{animation:dotPing 1.4s ease-out infinite}
+  @keyframes dotPing{0%{transform:scale(.55);opacity:.9}80%,100%{transform:scale(1.25);opacity:0}}
+  .live-line .up{animation:upBob 1.1s ease-in-out infinite}
+  @keyframes upBob{0%,100%{transform:translateY(1px)}50%{transform:translateY(-2.5px)}}
+}
+/* মিনিটের হ্যান্ডেল — ২ নম্বর ধাপে আলাদা, টানলেই উপরের বক্সে টাকা বাড়ে */
+.minute-box{background:var(--card);border:1.5px solid var(--line);
+  border-radius:20px;padding:14px 16px 12px;text-align:left;
+  box-shadow:0 4px 14px rgba(20,35,26,.08)}
+.minute-range{-webkit-appearance:none;appearance:none;width:100%;height:44px;
+  min-height:44px;margin:2px 0 0;padding:0;border:none;border-radius:999px;
+  background:transparent;box-shadow:none;cursor:grab;touch-action:pan-y}
+.minute-range:active{cursor:grabbing}
+.minute-range:focus{outline:none;box-shadow:none}
+.minute-range:focus-visible{outline:3px solid var(--green-soft);outline-offset:2px}
+.minute-range::-webkit-slider-runnable-track{height:12px;border-radius:999px;
+  background:linear-gradient(90deg,#1877f2 0,#0b8a4b calc(var(--fill,0%) * .45),
+    #f2a81d calc(var(--fill,0%) * .75),#e62117 var(--fill,0%),
+    var(--line) var(--fill,0%))}
+/* টানার হ্যান্ডেল — বড়, গোল-লম্বা, সবুজ-সোনালি গ্রেডিয়েন্ট,
+   মাঝে দুই দিকের তীরচিহ্ন, যাতে ধরলেই বোঝা যায় ডানদিকে টানতে হবে */
+.minute-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+  width:54px;height:40px;margin-top:-14px;border-radius:999px;
+  border:3px solid #fff;background-color:#0b8a4b;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18'%3E%3Cpath d='M12 2.5 L5.5 9 L12 15.5 M24 2.5 L30.5 9 L24 15.5' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),
+    linear-gradient(120deg,#17c26e 0%,#0b8a4b 52%,#f2a81d 130%);
+  background-size:36px 18px,100% 100%;background-position:center;background-repeat:no-repeat;
+  box-shadow:0 5px 14px rgba(11,110,63,.5),0 0 0 4px rgba(242,168,29,.28),
+    inset 0 2px 3px rgba(255,255,255,.55),inset 0 -3px 5px rgba(0,0,0,.18)}
+.minute-range::-moz-range-track{height:12px;border-radius:999px;background:var(--line)}
+.minute-range::-moz-range-progress{height:12px;border-radius:999px;
+  background:linear-gradient(90deg,#1877f2,#0b8a4b,#f2a81d,#e62117)}
+.minute-range::-moz-range-thumb{width:48px;height:34px;border-radius:999px;
+  border:3px solid #fff;background-color:#0b8a4b;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18'%3E%3Cpath d='M12 2.5 L5.5 9 L12 15.5 M24 2.5 L30.5 9 L24 15.5' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),
+    linear-gradient(120deg,#17c26e 0%,#0b8a4b 52%,#f2a81d 130%);
+  background-size:36px 18px,100% 100%;background-position:center;background-repeat:no-repeat;
+  box-shadow:0 5px 14px rgba(11,110,63,.5),0 0 0 4px rgba(242,168,29,.28),
+    inset 0 2px 3px rgba(255,255,255,.55),inset 0 -3px 5px rgba(0,0,0,.18)}
+/* মিনিটের বাক্স — এক লাইনে বাঁয়ে মিনিট, ডানে দাম, নিচে হ্যান্ডেল */
+.minute-box{padding:12px 14px 6px;
+  background:linear-gradient(160deg,var(--card),var(--green-soft));
+  border-color:var(--green-soft)}
+.minute-line{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-variant-numeric:tabular-nums}
+.minute-val{font-weight:700;font-size:20px;line-height:1.3;white-space:nowrap;
+  color:var(--green2);background:var(--card);
+  border:1.5px solid var(--line);border-radius:999px;padding:2px 16px;
+  box-shadow:0 3px 8px rgba(20,35,26,.08)}
+.minute-price{font-weight:700;font-size:20px;line-height:1.3;white-space:nowrap;
+  color:#402a00;background:linear-gradient(135deg,#ffd166,#f5a623);
+  border-radius:999px;padding:3px 16px;
+  box-shadow:0 4px 10px rgba(242,168,29,.45),inset 0 1px 2px rgba(255,255,255,.6)}
+.minute-range{height:46px;min-height:46px}
+.minute-box:not(.ready) .minute-range{opacity:.45}
+.minute-box:not(.ready) .minute-val,.minute-box:not(.ready) .minute-price{opacity:.45}
+/* সর্বনিম্নের নিচের অংশটা হ্যাচ-কাটা — ওখানে হ্যান্ডেল যাবে না */
+.minute-range::-webkit-slider-runnable-track{
+  background:
+    linear-gradient(90deg,#1877f2 0,#0b8a4b calc(var(--fill,0%) * .45),
+      #f2a81d calc(var(--fill,0%) * .75),#e62117 var(--fill,0%),
+      transparent var(--fill,0%)),
+    repeating-linear-gradient(45deg,rgba(90,107,95,.4) 0 4px,transparent 4px 8px)
+      0 0/var(--minpct,0%) 100% no-repeat,
+    linear-gradient(var(--line),var(--line))}
+.samples.pulse .sample{animation:samplePulse .55s ease-in-out 2}
+@keyframes samplePulse{50%{border-color:var(--amber)}}
+@media (prefers-reduced-motion:no-preference){
+  .minute-box.flash{animation:boxFlash .6s ease-out}
+  @keyframes boxFlash{0%{box-shadow:0 0 0 0 rgba(242,168,29,.75)}
+    100%{box-shadow:0 0 0 14px rgba(242,168,29,0)}}
+  .minute-val,.minute-price{display:inline-block;transition:transform .12s ease}
+  .minute-box.dragging .minute-val,.minute-box.dragging .minute-price{transform:scale(1.08)}
+  /* হ্যান্ডেল ধরলেই একটু বড় হয়; ছাড়া থাকলে হালকা সোনালি আভা টানে */
+  .minute-range::-webkit-slider-thumb{transition:transform .15s ease}
+  .minute-box.dragging .minute-range::-webkit-slider-thumb{transform:scale(1.1)}
+  .minute-box.ready:not(.dragging) .minute-range::-webkit-slider-thumb{
+    animation:handleGlow 1.8s ease-in-out infinite}
+  @keyframes handleGlow{
+    0%,100%{box-shadow:0 5px 14px rgba(11,110,63,.5),0 0 0 4px rgba(242,168,29,.28),
+      inset 0 2px 3px rgba(255,255,255,.55),inset 0 -3px 5px rgba(0,0,0,.18)}
+    50%{box-shadow:0 6px 18px rgba(11,110,63,.55),0 0 0 8px rgba(242,168,29,.12),
+      inset 0 2px 3px rgba(255,255,255,.55),inset 0 -3px 5px rgba(0,0,0,.18)}}
+}
+.earn-row.money b{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+  .earn-row.money b{transition:transform .15s ease}
+  .earn-board.dragging .earn-row.money b{transform:scale(1.08)}
+}
+/* প্রতিশ্রুতির লাইন — আগের মতোই সাধারণ গাঢ় লেখা, মাঝের অংশ সবুজ */
+.promise{text-align:center;margin:16px auto 2px;padding:0}
+.promise p{margin:0;font-weight:700;color:var(--ink);
+  font-size:min(23px,5.4vw);line-height:1.55}
+.promise .pline{display:block;width:fit-content;max-width:100%;white-space:nowrap;
+  margin:0 auto}
+.promise p .hl{color:var(--green);font-weight:700}
+
+/* sections — compact */
+section{margin-top:22px}
+section.sec1{margin-top:54px}
+section.sec1 h2{margin-bottom:14px}
+h2{font-size:19px;margin:0 0 10px;display:flex;align-items:center;gap:9px}
+h2 .no{background:var(--green);color:#fff;font-size:14px;font-weight:700;
+  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none}
+.note{color:var(--muted);font-size:14px;margin:9px 2px 0;text-align:center}
+.note b{color:var(--green2)}
+
+/* sample videos */
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.sample{border:2px solid var(--line);background:var(--card);border-radius:14px;
+  padding:6px;text-align:center;color:var(--ink)}
+.sample.sel{border-color:var(--green);background:var(--green-soft)}
+.phone{aspect-ratio:9/12;border-radius:9px;position:relative;overflow:hidden;color:#fff}
+.phone .scene{position:absolute;inset:0}
+.phone .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.phone .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.93);
+  display:grid;place-items:center}
+.phone .play svg{margin-left:3px}
+.sample .name{font-weight:700;margin-top:7px;font-size:14.5px;line-height:1.3;overflow-wrap:break-word}
+.sample .price{color:var(--green2);font-weight:700;font-size:13.5px}
+@media(max-width:560px){
+  .sample .name{font-size:12.5px}.sample .price{font-size:12px}.phone .play{width:30px;height:30px}
+}
+
+/* choices */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.group{margin-bottom:14px}
+.group:last-child{margin-bottom:0}
+.group>span{display:block;font-weight:700;font-size:14.5px;color:var(--muted);margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--bg);color:var(--ink);
+  border-radius:999px;padding:8px 17px;font-size:16px;font-weight:600;min-height:44px}
+.chip.sel{border-color:var(--green);background:var(--green-soft);color:var(--green2)}
+.chip small{color:var(--muted);font-weight:600;font-size:12.5px;margin-left:4px}
+.chip.sel small{color:var(--green2)}
+
+/* form */
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:5px}
+label span{color:var(--muted);font-weight:500}
+input{width:100%;border:2px solid var(--line);border-radius:11px;background:var(--bg);
+  color:var(--ink);font-family:inherit;font-size:17px;padding:11px 13px;min-height:50px}
+input:focus{outline:none;border-color:var(--green)}
+input.err{border-color:var(--red)}
+.err-msg{color:var(--red);font-size:14px;font-weight:600;margin-top:4px;display:none}
+.err-msg.show{display:block}
+
+/* whatsapp message preview */
+.msg-preview{display:none;margin-top:22px}
+.msg-preview.show{display:block}
+.wa{background:#e7f0e4;border:1px solid #c6ddc9;border-radius:16px;padding:14px}
+@media (prefers-color-scheme: dark){.wa{background:#10231a;border-color:#1f4d35}}
+.wa-head{font-weight:700;font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:8px;color:#12351f}
+@media (prefers-color-scheme: dark){.wa-head{color:#dff2e4}}
+.bubble{background:#dcf8c6;color:#12351f;border-radius:12px;border-top-right-radius:2px;
+  padding:12px 14px 7px;max-width:480px;margin-left:auto;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+@media (prefers-color-scheme: dark){.bubble{background:#14532d;color:#e6f5ea}}
+.bubble pre{white-space:pre-wrap;font-family:inherit;margin:0;font-size:15.5px;line-height:1.65}
+.bubble .tick{text-align:right;font-size:12px;color:#4a7a5c;margin-top:3px}
+@media (prefers-color-scheme: dark){.bubble .tick{color:#9fd3ae}}
+.copy-btn{margin-top:11px;border:2px solid var(--green);background:transparent;
+  color:var(--green2);border-radius:999px;padding:8px 20px;font-weight:700;
+  font-size:15px;min-height:44px}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin:26px 0 6px}
+
+/* bottom bar */
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);
+  border-top:1px solid var(--line);
+  padding:11px 14px calc(11px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bottombar-inner{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:13px}
+.total{flex:1;min-width:0}
+.total small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;color:var(--muted);font-size:12.5px;line-height:1.35;overflow-wrap:break-word}
+.total b{font-size:22px;color:var(--green2);white-space:nowrap;line-height:1.2}
+.order-btn{background:#1faa55;color:#fff;border:none;border-radius:999px;
+  padding:14px 24px;font-size:17.5px;font-weight:700;min-height:54px;
+  display:flex;align-items:center;gap:8px;flex:none;text-decoration:none}
+.order-btn:active{transform:scale(.98)}
+.order-btn:disabled{opacity:.75;cursor:default}
+.order-btn:disabled:active{transform:none}
+/* অর্ডারে কিছু বাকি থাকলে বাটনের ঠিক ওপরে পরিষ্কার করে বলে দেওয়া হয় */
+.order-toast{position:fixed;left:50%;transform:translate(-50%,8px);z-index:70;
+  bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  width:max-content;max-width:min(92vw,480px);text-align:center;pointer-events:none;
+  background:#12351f;color:#fff;border-radius:14px;padding:11px 18px;
+  font-size:16px;font-weight:700;line-height:1.45;
+  box-shadow:0 10px 24px rgba(0,0,0,.28);opacity:0;transition:opacity .2s ease,transform .2s ease}
+.order-toast.show{opacity:1;transform:translate(-50%,0)}
+.order-toast.err{background:#a93226}
+/* অর্ডারের মেসেজ দেখা গেলে হটলাইন বলটা সরে থাকে, মেসেজের ওপরে ওঠে না */
+.hotline-ball.hidden{display:none}
+/* বাক্সের স্টাইল: গোল কোণা, হালকা ছায়া, বাছলে সবুজ বর্ডার + টিক */
+:root{
+  --box-shadow:0 4px 14px rgba(20,35,26,.08);
+  --box-shadow-sel:0 6px 18px rgba(11,110,63,.20);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --box-shadow:0 4px 14px rgba(0,0,0,.35);
+    --box-shadow-sel:0 6px 18px rgba(47,191,113,.22);
+  }
+}
+.sample{position:relative;border-radius:18px;box-shadow:var(--box-shadow);
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.sample .phone{border-radius:12px}
+.sample.sel{border-color:var(--green);box-shadow:var(--box-shadow-sel)}
+.sample.sel::after{content:"✓";position:absolute;top:-9px;right:-6px;z-index:2;
+  width:27px;height:27px;border-radius:50%;background:var(--green);color:#fff;
+  border:2.5px solid var(--bg);font-size:15px;font-weight:700;line-height:22px;
+  text-align:center;box-shadow:0 3px 8px rgba(11,110,63,.35)}
+@media (prefers-color-scheme: dark){
+  .sample.sel::after{color:#0b2417}
+}
+.chip{box-shadow:var(--box-shadow);
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.chip.sel{border-color:var(--green);box-shadow:var(--box-shadow-sel)}
+.chip.sel::before{content:"✓";margin-right:6px;font-weight:700;color:var(--green2)}
+.card{border-radius:20px;box-shadow:var(--box-shadow)}
+input{border-radius:14px;box-shadow:var(--box-shadow);
+  transition:border-color .18s ease,box-shadow .18s ease}
+input:focus{border-color:var(--green);
+  box-shadow:0 0 0 3px var(--green-soft),var(--box-shadow)}
+.wa{border-radius:20px;box-shadow:var(--box-shadow)}
+.sample:focus-visible,.chip:focus-visible{
+  outline:3px solid var(--green-soft);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){
+  .sample.sel::after{animation:tickPop .28s ease-out}
+  @keyframes tickPop{0%{transform:scale(.4)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+}
+
+/* ৩ নম্বর ধাপ — স্টাইলিশ প্ল্যান কার্ড: বড় সংখ্যা, ছাড়ের সোনালি ব্যাজ,
+   বাছলে সবুজ গ্রেডিয়েন্ট + সোনালি টিক, উপরের লাইভ বোর্ডের রঙের সাথে মিলিয়ে */
+.sec3 .plan-card{background:linear-gradient(160deg,var(--card),var(--green-soft));
+  border:1.5px solid var(--green-soft);padding:16px 14px 15px}
+.sec3 .group{margin-bottom:17px}
+.sec3 .group:last-child{margin-bottom:0}
+.sec3 .group-label{display:flex;align-items:center;gap:8px;
+  font-weight:700;font-size:16px;color:var(--ink);margin-bottom:10px}
+.sec3 .group-label .g-ico{flex:none;width:30px;height:30px;border-radius:10px;
+  display:grid;place-items:center;background:var(--green-soft);color:var(--green2);
+  box-shadow:inset 0 0 0 1.5px var(--line)}
+.sec3 .group-label .g-ico svg{display:block}
+.sec3 .chips{display:grid;gap:9px}
+#durations{grid-template-columns:repeat(6,1fr)}
+#durations .chip{grid-column:span 2}
+#durations .chip:nth-child(4),#durations .chip:nth-child(5){grid-column:span 3}
+#perday{grid-template-columns:repeat(3,1fr)}
+.sec3 .chip{position:relative;overflow:hidden;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px;text-align:center;
+  border-radius:18px;padding:15px 6px 13px;min-height:98px;background:var(--card);
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease,transform .18s ease}
+.sec3 .chip:active{transform:scale(.97)}
+.sec3 .dur-big,.sec3 .per-big{font-size:31px;font-weight:700;line-height:1.1;
+  color:var(--green2);font-variant-numeric:tabular-nums}
+.sec3 .dur-unit,.sec3 .per-unit{font-size:15.5px;font-weight:700;line-height:1.25;color:var(--ink)}
+.sec3 .chip small{margin:4px 0 0;padding:1px 11px;border-radius:999px;
+  background:linear-gradient(135deg,#ffd166,#f5a623);color:#402a00;
+  font-size:12.5px;font-weight:700;line-height:1.55;
+  box-shadow:0 3px 7px rgba(242,168,29,.4)}
+.sec3 .play-dots{display:flex;gap:5px;margin-top:5px}
+.sec3 .play-dots i{position:relative;width:23px;height:23px;border-radius:50%;
+  background:var(--green-soft);box-shadow:inset 0 0 0 1.5px var(--line)}
+.sec3 .play-dots i::after{content:"";position:absolute;top:50%;left:54%;
+  transform:translate(-50%,-50%);border-style:solid;border-width:4.5px 0 4.5px 7.5px;
+  border-color:transparent transparent transparent var(--green2)}
+.sec3 .chip.sel{border-color:transparent;color:#fff;transform:translateY(-2px);
+  background:linear-gradient(150deg,#17a75c,#0b6e3f 62%,#085c34);
+  box-shadow:0 10px 22px rgba(11,110,63,.35),inset 0 1px 2px rgba(255,255,255,.45)}
+.sec3 .chip.sel:active{transform:translateY(-2px) scale(.97)}
+.sec3 .chip.sel .dur-big,.sec3 .chip.sel .per-big{color:#fff}
+.sec3 .chip.sel .dur-unit,.sec3 .chip.sel .per-unit{color:rgba(255,255,255,.92)}
+.sec3 .chip.sel small{color:#402a00}
+.sec3 .chip.sel .play-dots i{background:rgba(255,255,255,.22);box-shadow:none}
+.sec3 .chip.sel .play-dots i::after{border-left-color:#fff}
+.sec3 .chip.sel::before{content:"✓";position:absolute;top:8px;right:8px;z-index:2;
+  width:25px;height:25px;margin:0;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,#ffd166,#f5a623);color:#402a00;
+  font-size:14.5px;font-weight:700;line-height:1;
+  box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 1px 2px rgba(255,255,255,.65)}
+.sec3 .chip.sel::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:42%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:skewX(-18deg);pointer-events:none}
+@media (prefers-color-scheme:dark){
+  .sec3 .chip{background:#0f1a13}
+  .sec3 .chip.sel{background:linear-gradient(150deg,#1d9e5f,#0e7a45 62%,#0a5c34)}
+}
+@media(max-width:420px){
+  .sec3 .plan-card{padding:14px 11px 13px}
+  .sec3 .chips{gap:7px}
+  .sec3 .chip{min-height:92px;padding:13px 4px 11px;border-radius:16px}
+  .sec3 .dur-big,.sec3 .per-big{font-size:27px}
+  .sec3 .dur-unit,.sec3 .per-unit{font-size:14.5px}
+  .sec3 .chip small{font-size:12px;padding:1px 9px}
+  .sec3 .play-dots i{width:21px;height:21px}
+  .sec3 .chip.sel::before{width:23px;height:23px;top:7px;right:7px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .sec3 .chip.sel::before{animation:tickPop .28s ease-out}
+  .sec3 .chip.sel::after{animation:planShine 3.2s ease-in-out infinite}
+  @keyframes planShine{0%,55%{left:-60%}90%,100%{left:125%}}
+}
+
+/* ৪ নম্বর ধাপ — ৩ নম্বরের প্ল্যান কার্ডের সাথে মিলিয়ে স্টাইলিশ ফর্ম:
+   গ্রেডিয়েন্ট কার্ড, আইকনসহ লেবেল, ঘরের ভেতরে আইকন,
+   ছুঁলেই সবুজ আভা আর আইকন সবুজ হয়ে ওঠে */
+.sec4 .form-card{background:linear-gradient(160deg,var(--card),var(--green-soft));
+  border:1.5px solid var(--green-soft);padding:18px 16px 16px}
+.sec4 .field{margin-bottom:16px}
+.sec4 .field:last-child{margin-bottom:0}
+.sec4 label{display:flex;align-items:center;gap:8px;font-size:16px;margin-bottom:9px}
+.sec4 label .g-ico{flex:none;width:30px;height:30px;border-radius:10px;
+  display:grid;place-items:center;background:var(--green-soft);color:var(--green2);
+  box-shadow:inset 0 0 0 1.5px var(--line);
+  transition:background .18s ease,color .18s ease,transform .18s ease}
+.sec4 label .g-ico svg{display:block}
+.sec4 .field:focus-within label .g-ico{color:#fff;transform:translateY(-1px);
+  background:linear-gradient(150deg,#17a75c,#0b6e3f 62%,#085c34);
+  box-shadow:0 6px 14px rgba(11,110,63,.35),inset 0 1px 2px rgba(255,255,255,.45)}
+.sec4 .input-wrap{position:relative}
+.sec4 .input-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  background:var(--green-soft);color:var(--green2);pointer-events:none;z-index:1;
+  transition:background .18s ease,color .18s ease,transform .18s ease}
+.sec4 .input-ico svg{display:block}
+.sec4 .input-wrap:focus-within .input-ico{color:#fff;
+  transform:translateY(-50%) scale(1.08);
+  background:linear-gradient(150deg,#17a75c,#0b6e3f 62%,#085c34);
+  box-shadow:0 4px 10px rgba(11,110,63,.4)}
+.sec4 input{min-height:56px;border-radius:16px;background:var(--card);
+  padding:13px 14px 13px 50px;font-size:17.5px;font-weight:600;
+  box-shadow:0 4px 12px rgba(20,35,26,.07)}
+.sec4 input::placeholder{color:var(--muted);font-weight:500;opacity:.75}
+.sec4 input:focus{border-color:var(--green);
+  box-shadow:0 0 0 4px var(--green-soft),0 8px 18px rgba(11,110,63,.18)}
+.sec4 input.err{border-color:var(--red);
+  box-shadow:0 0 0 4px rgba(192,57,43,.12),0 4px 12px rgba(20,35,26,.07)}
+.sec4 .input-wrap:has(input.err) .input-ico{background:#fdecea;color:var(--red)}
+.sec4 .err-msg{margin-top:7px;padding-left:4px}
+/* বিস্তারিত লেখার বড় বাক্স — একই স্টাইল, আইকনটা ওপরের বাঁয়ে */
+.sec4 textarea{width:100%;min-height:118px;border:2px solid var(--line);
+  border-radius:16px;background:var(--card);color:var(--ink);
+  font-family:inherit;font-size:17px;font-weight:600;line-height:1.6;
+  padding:13px 14px 13px 50px;resize:vertical;
+  box-shadow:0 4px 12px rgba(20,35,26,.07);
+  transition:border-color .18s ease,box-shadow .18s ease}
+.sec4 textarea::placeholder{color:var(--muted);font-weight:500;opacity:.75}
+.sec4 textarea:focus{outline:none;border-color:var(--green);
+  box-shadow:0 0 0 4px var(--green-soft),0 8px 18px rgba(11,110,63,.18)}
+.sec4 .input-wrap.area-wrap .input-ico{top:13px;transform:none}
+.sec4 .input-wrap.area-wrap:focus-within .input-ico{transform:scale(1.08)}
+@media (prefers-color-scheme:dark){
+  .sec4 input,.sec4 textarea{background:#0f1a13}
+  .sec4 .input-wrap:has(input.err) .input-ico{background:#3a1d1a}
+}
+@media(max-width:420px){
+  .sec4 .form-card{padding:16px 12px 14px}
+  .sec4 label{font-size:15.5px}
+  .sec4 input{padding-left:48px;font-size:17px}
+}
+
+/* ফর্মের বাক্সগুলোর নিচে — অর্ডার বাটনে ক্লিক করার নির্দেশনা */
+.order-hint{display:flex;align-items:center;justify-content:center;gap:10px;
+  margin:16px auto 0;padding:13px 18px;border-radius:999px;width:fit-content;max-width:100%;
+  background:linear-gradient(160deg,var(--card),var(--green-soft));
+  border:1.5px solid var(--green-soft);
+  box-shadow:0 6px 16px rgba(11,110,63,.14);
+  font-size:clamp(15px,4.4vw,18px);font-weight:700;line-height:1.45;
+  color:var(--ink);text-align:center}
+.order-hint .hl{color:var(--green)}
+.order-hint .down{flex:none;width:27px;height:27px;border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(160deg,#25d366,#1faa55 62%,#128c4a);color:#fff;
+  font-size:16px;font-weight:700;line-height:1;
+  box-shadow:0 3px 8px rgba(18,140,74,.4)}
+@media (prefers-reduced-motion:no-preference){
+  .order-hint .down{animation:downBob 1.1s ease-in-out infinite}
+  @keyframes downBob{0%,100%{transform:translateY(-1px)}50%{transform:translateY(2.5px)}}
+}
+
+/* হটলাইন — ছোট গোল বল, স্ক্রিনে ভাসে; আঙুল দিয়ে টেনে
+   উপরে-নিচে, যেখানে খুশি রাখা যায়, সেখানেই থাকে।
+   শুধু ট্যাপ করলেই সরাসরি হোয়াটসঅ্যাপে যায়। */
+.hotline-ball{position:fixed;right:14px;z-index:60;
+  bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  width:68px;height:68px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  background:linear-gradient(150deg,#25d366,#1faa55 62%,#128c4a);color:#fff;
+  text-decoration:none;font-size:11.5px;font-weight:700;line-height:1.2;
+  box-shadow:0 8px 20px rgba(18,140,74,.45),
+    inset 0 1px 2px rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.15);
+  touch-action:none;cursor:grab;
+  -webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.hotline-ball svg{display:block;flex:none;pointer-events:none}
+.hotline-ball span{pointer-events:none}
+.hotline-ball::after{content:"";position:absolute;inset:0;border-radius:50%;
+  border:2px solid rgba(37,211,102,.55);pointer-events:none}
+.hotline-ball.dragging{cursor:grabbing;transform:scale(1.08);
+  box-shadow:0 14px 28px rgba(18,140,74,.5),
+    inset 0 1px 2px rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.15)}
+.hotline-ball.dragging::after{animation:none;opacity:0}
+.hotline-ball:focus-visible{outline:3px solid var(--green-soft);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+  .hotline-ball::after{animation:hotlinePing 2s ease-out infinite}
+  @keyframes hotlinePing{
+    0%{transform:scale(1);opacity:.9}
+    70%,100%{transform:scale(1.38);opacity:0}}
+}
+/* অর্ডারের মেসেজের নিচে হোয়াটসঅ্যাপে পাঠানোর বড় বাটন */
+.wa-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  margin-top:14px}
+.wa-send-btn{display:inline-flex;align-items:center;gap:9px;
+  background:linear-gradient(150deg,#25d366,#1faa55 62%,#128c4a);color:#fff;
+  text-decoration:none;border-radius:999px;padding:13px 26px;
+  font-size:17px;font-weight:700;min-height:54px;
+  box-shadow:0 8px 18px rgba(31,170,85,.4),inset 0 1px 2px rgba(255,255,255,.45)}
+.wa-send-btn:active{transform:scale(.98)}
+.wa-send-btn:focus-visible{outline:3px solid var(--green-soft);outline-offset:2px}
+.wa-actions .copy-btn{margin-top:0;min-height:54px;padding:13px 22px}
+@media(max-width:420px){
+  .wa-send-btn,.wa-actions .copy-btn{flex:1 1 100%;justify-content:center}
+}
+
+/* ===== এডিটর পেজ ===== */
+#editor{display:none}
+body.mode-editor #editor{display:block}
+body.mode-editor #real{display:none}
+body.mode-real #real{display:block}
+body.mode-real #editor{display:none}
+.ed-wrap{max-width:720px;margin:0 auto;padding:16px 14px 120px}
+.ed-hero{background:linear-gradient(155deg,#17a75c,#0b6e3f 60%,#085c34);color:#fff;
+  border-radius:24px;padding:22px 18px 18px;box-shadow:0 12px 26px rgba(11,110,63,.30)}
+.ed-hero h1{font-size:clamp(25px,6.5vw,34px);margin:0 0 6px;line-height:1.3;text-align:left}
+.ed-hero p{margin:0;font-size:16px;line-height:1.65;color:rgba(255,255,255,.92)}
+.ed-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}
+.ed-shortcut{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;
+  background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);color:#fff;
+  text-decoration:none;border-radius:16px;padding:13px 6px 11px;font-weight:700;
+  font-size:15px;line-height:1.35;min-height:76px;justify-content:center}
+.ed-shortcut .n{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,#ffd166,#f5a623);color:#402a00;font-size:15px}
+.ed-shortcut:active{transform:scale(.97)}
+.ed-sec{margin-top:26px}
+.ed-sec>h2{font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:9px}
+.ed-sec>h2 .no{background:var(--green);color:#fff;font-size:14px;font-weight:700;
+  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none}
+.ed-sec>.sub{color:var(--muted);font-size:14.5px;margin:0 0 12px 35px;line-height:1.55}
+.ed-card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;
+  padding:14px;box-shadow:var(--box-shadow);margin-bottom:12px}
+.ed-card-top{display:flex;gap:12px;align-items:flex-start}
+.ed-thumb{flex:none;width:76px;aspect-ratio:9/12;border-radius:12px;overflow:hidden;
+  background:linear-gradient(160deg,#17a75c,#085c34);position:relative;
+  display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;text-align:center}
+.ed-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ed-thumb .play{position:relative;width:30px;height:30px;border-radius:50%;
+  background:rgba(255,255,255,.93);display:grid;place-items:center}
+.ed-fields{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ed-field{display:block;margin:0}
+.ed-field.wide{grid-column:1/-1}
+.ed-field span{display:block;font-weight:700;font-size:13.5px;color:var(--muted);margin-bottom:4px}
+.ed-field input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;
+  background:var(--bg);color:var(--ink);font-family:inherit;font-size:16.5px;font-weight:600;
+  padding:9px 12px;box-shadow:none}
+.ed-field input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.ed-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ed-btn{border:2px solid var(--green);background:transparent;color:var(--green2);
+  border-radius:999px;padding:9px 18px;font-weight:700;font-size:15px;min-height:46px;
+  font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.ed-btn:active{transform:scale(.97)}
+.ed-btn.danger{border-color:var(--line);color:var(--red)}
+.ed-btn.solid{background:linear-gradient(150deg,#25d366,#1faa55 62%,#128c4a);
+  border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(31,170,85,.38)}
+.ed-add{width:100%;justify-content:center;border-style:dashed;font-size:16.5px;min-height:56px}
+.ed-linkbox{background:linear-gradient(160deg,var(--card),var(--green-soft));
+  border:1.5px solid var(--green-soft);border-radius:20px;padding:16px 14px;
+  box-shadow:var(--box-shadow)}
+.ed-linkbox textarea{width:100%;min-height:74px;border:2px solid var(--line);border-radius:14px;
+  background:var(--card);color:var(--green2);font-family:ui-monospace,monospace;
+  font-size:16px;line-height:1.5;padding:11px 12px;resize:vertical;word-break:break-all}
+.ed-linkbox textarea:focus{outline:none;border-color:var(--green)}
+.ed-link-note{color:var(--muted);font-size:14px;margin:9px 2px 0;line-height:1.6}
+.ed-link-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}
+.ed-link-actions .ed-btn{flex:1;justify-content:center;min-height:54px;font-size:16.5px;
+  text-decoration:none}
+.ed-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);
+  border-top:1px solid var(--line);
+  padding:11px 14px calc(11px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.ed-bar-inner{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.ed-bar .st{flex:1;min-width:0;font-size:14px;font-weight:700;color:var(--green2);line-height:1.4}
+.ed-bar .st small{display:block;color:var(--muted);font-weight:600;font-size:12.5px}
+.ed-open{flex:none;background:linear-gradient(150deg,#25d366,#1faa55 62%,#128c4a);color:#fff;
+  text-decoration:none;border-radius:999px;padding:14px 22px;font-size:17px;font-weight:700;
+  min-height:54px;display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 8px 18px rgba(31,170,85,.4)}
+.ed-open:active{transform:scale(.97)}
+/* কাস্টমারের পেজে এডিটরে যাওয়ার কোনো বাটন নেই। মালিক নিজে
+   এডিটরে ফিরতে বড় শিরোনামে পরপর ৫ বার ট্যাপ করেন — পেজে
+   এর কোনো লেখা বা ইঙ্গিত থাকে না। */
+#page-title{-webkit-user-select:none;user-select:none;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:480px){
+  .ed-fields{grid-template-columns:1fr 1fr}
+  .ed-thumb{width:62px}
+  .ed-shortcut{font-size:13.5px}
+  .ed-bar .st small{display:none}
+}
+
+/* ডেমো ভিডিও — কার্ডের ভেতরেই চলে, থাম্বনেইল থাকে ভিডিওর উপরে;
+   প্লে চাপলে থাম্বনেইল সরে গিয়ে ভিডিও চলে, শেষ হলে থাম্বনেইল ফিরে আসে */
+.sample{cursor:pointer}
+.phone video.demo-video{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:block;background:transparent}
+.phone .thumb{z-index:2;transition:opacity .25s ease}
+.phone .play{z-index:3;border:none;padding:0;cursor:pointer;
+  transition:opacity .25s ease}
+.phone.started .thumb{opacity:0;pointer-events:none}
+.phone.playing .play{opacity:0;pointer-events:none}
+.phone .vprog{position:absolute;left:0;bottom:0;height:4px;width:0;z-index:4;
+  background:var(--amber);border-radius:0 4px 4px 0;pointer-events:none}
+.demo-note{color:var(--muted);font-size:14px;margin:9px 2px 0;text-align:center}
+.demo-note b{color:var(--green2)}
+/* এডিটরের ছোট্ট প্রিভিউতেও একই ব্যবস্থা: ভিডিও নিচে, থাম্বনেইল উপরে */
+.ed-thumb video{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:block;background:transparent}
+.ed-thumb img{z-index:2;transition:opacity .25s ease}
+.ed-thumb .play{border:none;padding:0;cursor:pointer;z-index:3;
+  transition:opacity .25s ease}
+.ed-thumb.started img{opacity:0;pointer-events:none}
+.ed-thumb.playing .play{opacity:0;pointer-events:none}
+.ed-video-status{display:block;margin-top:9px;font-size:14px;font-weight:700;
+  color:var(--green2);line-height:1.5}
+.ed-video-status:empty{display:none}
+.ed-video-status.warn{color:var(--red)}
+.ed-card.processing .ed-btn{opacity:.55;pointer-events:none}
+</style>
+</head>
+<body>
+
+<template id="editor-template">
+<div id="editor">
+  <div class="ed-wrap">
+    <div class="ed-hero">
+      <h1>এডিটর পেজ</h1>
+      <p>এখানে ডেমো ভিডিও, থাম্বনেইল, দাম আর মিনিট বসান — নিচে কাস্টমারকে পাঠানোর লিংক তৈরি হবে। ওই লিংকে ক্লিক করলেই সরাসরি অর্ডারের পেজটা খুলবে, আর ডেমো ভিডিও ওই পেজের কার্ডের ভেতরেই চলবে। কাস্টমারের পেজে এডিটর বাটন থাকবে না — নিজে এডিটরে ফিরতে অর্ডার পেজের বড় শিরোনামে পরপর ৫ বার ট্যাপ করুন।</p>
+      <nav class="ed-shortcuts" aria-label="সরাসরি যান">
+        <a class="ed-shortcut" href="#ed-cards"><span class="n">১</span>কার্ড, ভিডিও ও থাম্বনেইল</a>
+        <a class="ed-shortcut" href="#ed-settings"><span class="n">২</span>শিরোনাম ও নম্বর</a>
+        <a class="ed-shortcut" href="#ed-link"><span class="n">৩</span>লিংক তৈরি</a>
+      </nav>
+    </div>
+
+    <section class="ed-sec" id="ed-cards">
+      <h2><span class="no">১</span>ভিডিওর কার্ডগুলো বসান</h2>
+      <p class="sub">প্রতিটা কার্ডে নাম, দাম, সর্বনিম্ন মিনিট আর বাড়তি প্রতি মিনিটের দাম দিন। ডেমো ভিডিও সরাসরি ফোন থেকে আপলোড করুন, আর ওই ভিডিওর উপরে থাম্বনেইল ছবি বসান — অর্ডার পেজে প্লে চাপলেই থাম্বনেইল সরে ভিডিওটা কার্ডের ভেতরেই চলবে। ছোট ডেমো (১০–৩০ সেকেন্ড) দিলে লিংকটা ছোট থাকবে আর তাড়াতাড়ি খুলবে।</p>
+      <div id="ed-card-list"></div>
+      <button class="ed-btn ed-add" id="ed-add" type="button">＋ নতুন কার্ড যোগ করুন</button>
+    </section>
+
+    <section class="ed-sec" id="ed-settings">
+      <h2><span class="no">২</span>শিরোনাম আর হোয়াটসঅ্যাপ নম্বর</h2>
+      <p class="sub">রিয়েল পেজের উপরের বড় লেখা আর অর্ডার যাবে যে নম্বরে।</p>
+      <div class="ed-card">
+        <div class="ed-fields">
+          <label class="ed-field wide"><span>শিরোনাম — প্রথম লাইন</span>
+            <input id="ed-title1" type="text" maxlength="90"></label>
+          <label class="ed-field wide"><span>শিরোনাম — দ্বিতীয় লাইন (সবুজ)</span>
+            <input id="ed-title2" type="text" maxlength="90"></label>
+          <label class="ed-field wide"><span>প্রতিশ্রুতি — প্রথম লাইন</span>
+            <input id="ed-promise1" type="text" maxlength="90"></label>
+          <label class="ed-field wide"><span>প্রতিশ্রুতি — দ্বিতীয় লাইন (সবুজ)</span>
+            <input id="ed-promise2" type="text" maxlength="90"></label>
+          <label class="ed-field wide"><span>হটলাইন হোয়াটসঅ্যাপ নম্বর (01… বা 8801… যেভাবেই হোক)</span>
+            <input id="ed-wa" type="tel" inputmode="tel" maxlength="20" autocomplete="tel"></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="ed-sec" id="ed-link">
+      <h2><span class="no">৩</span>কাস্টমারকে পাঠানোর লিংক</h2>
+      <p class="sub">এই পুরো লিংকটা কপি করে কাস্টমারকে পাঠান। ক্লিক করলেই অর্ডারের পেজ খুলবে — এডিটর পেজ না।</p>
+      <div class="ed-linkbox">
+        <textarea id="ed-link-text" readonly aria-label="তৈরি হওয়া লিংক"></textarea>
+        <p class="ed-link-note" id="ed-link-note"></p>
+        <div class="ed-link-actions">
+          <a class="ed-btn solid" id="ed-open-2" href="#real=">অর্ডারের পেজ দেখুন →</a>
+          <button class="ed-btn" id="ed-copy" type="button">লিংক কপি করুন</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="ed-bar">
+    <div class="ed-bar-inner">
+      <div class="st" id="ed-status">লিংক তৈরি ✓<small>এডিট করলেই লিংক বদলে যাবে</small></div>
+      <a class="ed-open" id="ed-open" href="#real=">অর্ডারের পেজ দেখুন →</a>
+    </div>
+  </div>
+</div>
+</template>
+
+<div id="real">
+
+<div class="wrap">
+
+  <header>
+    <h1 id="page-title">আজই ইনকাম শুরু করুন<br><span class="hl">ফেসবুক ও ইউটিউব থেকে!</span></h1>
+    <div class="earn-board" id="earn-board" role="group" aria-label="ফেসবুক ও ইউটিউবে ভিউ আর আয় লাইভ বাড়ছে">
+      <span class="vl-live" aria-hidden="true"><i></i>লাইভ</span>
+      <div class="earn-cards">
+        <div class="earn-card fb">
+          <div class="earn-head">
+            <span class="plat-logo fb-logo" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="100%" height="100%">
+                <circle cx="24" cy="24" r="23" fill="#1877f2"/>
+                <path d="M31.5 24.5h-4.6v15h-6.2v-15h-3.4v-5.4h3.4v-3.6c0-4.4 2.3-6.8 6.6-6.8h3.2v5.2h-2.4c-1.6 0-2 .7-2 2.2v3h4.9z" fill="#fff"/>
+              </svg>
+              <span class="coin-badge">৳</span>
+            </span>
+            <span><span class="plat-name">ফেসবুক</span><span class="plat-sub">পেজের আয়</span></span>
+          </div>
+          <div class="earn-row"><span class="earn-label">ভিউ</span><b id="fb-views" aria-hidden="true">৫,৯৯,৪০০</b></div>
+          <div class="earn-row money"><span class="earn-label">আয়</span><b id="fb-taka" aria-hidden="true">৳৫,৯৯৪</b></div>
+          <div class="mini-chart" aria-hidden="true"><i style="height:10px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:23px"></i><i style="height:30px"></i></div>
+        </div>
+        <div class="earn-card yt">
+          <div class="earn-head">
+            <span class="plat-logo yt-logo" aria-hidden="true">
+              <svg viewBox="0 0 56 48" width="100%" height="100%">
+                <rect x="2" y="7" width="52" height="34" rx="9" fill="#e62117"/>
+                <path d="M23 16.5 L38 24 L23 31.5 Z" fill="#fff"/>
+              </svg>
+              <span class="coin-badge">৳</span>
+            </span>
+            <span><span class="plat-name">ইউটিউব</span><span class="plat-sub">চ্যানেলের আয়</span></span>
+          </div>
+          <div class="earn-row"><span class="earn-label">ভিউ</span><b id="yt-views" aria-hidden="true">৩,৯৯,৬০০</b></div>
+          <div class="earn-row money"><span class="earn-label">আয়</span><b id="yt-taka" aria-hidden="true">৳৩,৯৯৬</b></div>
+          <div class="mini-chart" aria-hidden="true"><i style="height:9px"></i><i style="height:13px"></i><i style="height:17px"></i><i style="height:24px"></i><i style="height:30px"></i></div>
+        </div>
+      </div>
+      <p class="live-line"><span class="dot" aria-hidden="true"></span><span class="txt">ক্লায়েন্টের <span class="vw">ভিউ</span> ও <span class="hl">আয়</span> <span class="hr">প্রতি ঘণ্টায়</span> গণনা হচ্ছে</span><span class="up" aria-hidden="true">↑</span></p>
+    </div>
+  </header>
+
+  <div class="promise">
+    <p id="promise-text"><span class="pline">ভিডিও বানানোর ঝামেলা ছাড়াই,</span><span class="pline"><span class="hl">প্রতিদিন নতুন ভিডিও</span> আপলোড করুন!</span></p>
+  </div>
+
+  <!-- ১. ভিডিওর ধরন (ক্যাটাগরি) — টপিকসহ বিস্তারিত পরে হোয়াটসঅ্যাপে -->
+  <section class="sec1">
+    <h2><span class="no">১</span>কোন ধরনের ভিডিও চান?</h2>
+    <div class="samples" id="samples"></div>
+  </section>
+
+  <!-- ২. মিনিটের হ্যান্ডেল — আলাদা ধাপ -->
+  <section>
+    <h2><span class="no">২</span>কত মিনিটের ভিডিও?</h2>
+    <div class="minute-box" id="minute-box">
+      <div class="minute-line" aria-live="polite">
+        <span class="minute-val" id="calc-minutes">০ মিনিট</span>
+        <span class="minute-price" id="calc-price">৳০</span>
+      </div>
+      <input class="minute-range" id="minute-range" type="range" min="0" max="60" step="1" value="0"
+        aria-label="মিনিট সেট করুন" aria-valuetext="০ মিনিট, দাম ৳০" aria-disabled="true">
+    </div>
+  </section>
+
+  <!-- ৩. মেয়াদ ও প্রতিদিন কয়টা — স্টাইলিশ প্ল্যান কার্ড -->
+  <section class="sec3">
+    <h2><span class="no">৩</span>কয়দিন, প্রতিদিন কয়টা?</h2>
+    <div class="card plan-card">
+      <div class="group">
+        <span class="group-label"><span class="g-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>কয়দিন নেবেন</span>
+        <div class="chips" id="durations"></div>
+      </div>
+      <div class="group">
+        <span class="group-label"><span class="g-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>প্রতিদিন কয়টা</span>
+        <div class="chips" id="perday"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ৪. নাম ও নম্বর — স্টাইলিশ ফর্ম কার্ড -->
+  <section class="sec4">
+    <h2><span class="no">৪</span>নাম আর হোয়াটসঅ্যাপ নম্বর</h2>
+    <div class="card form-card">
+      <div class="field">
+        <label for="f-name"><span class="g-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg></span>আপনার নাম</label>
+        <div class="input-wrap">
+          <span class="input-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg></span>
+          <input id="f-name" type="text" placeholder="যেমন: মোঃ রহিম উদ্দিন" autocomplete="name">
+        </div>
+        <div class="err-msg" id="e-name">নামটা লিখুন</div>
+      </div>
+      <div class="field">
+        <label for="f-phone"><span class="g-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span>হোয়াটসঅ্যাপ নম্বর</label>
+        <div class="input-wrap">
+          <span class="input-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span>
+          <input id="f-phone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel">
+        </div>
+        <div class="err-msg" id="e-phone">সঠিক নম্বর দিন (১১ সংখ্যা)</div>
+      </div>
+      <div class="field">
+        <label for="f-area"><span class="g-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg></span>ঠিকানা</label>
+        <div class="input-wrap">
+          <span class="input-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg></span>
+          <input id="f-area" type="text" placeholder="আপনার ঠিকানা লিখুন" autocomplete="street-address">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-details"><span class="g-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg></span>আর কিছু বলতে চান?</label>
+        <div class="input-wrap area-wrap">
+          <span class="input-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg></span>
+          <textarea id="f-details" rows="4" placeholder="ভিডিও নিয়ে যা বলতে চান, এখানে লিখুন..."></textarea>
+        </div>
+      </div>
+    </div>
+    <p class="order-hint"><span>সব ঠিক থাকলে নিচের <span class="hl">অর্ডার বাটনে চাপ দিন</span> — অর্ডার জমা হয়ে যাবে</span><span class="down" aria-hidden="true">↓</span></p>
+  </section>
+
+  <!-- অর্ডারের মেসেজ -->
+  <div class="msg-preview" id="msg-preview">
+    <div class="wa">
+      <div class="wa-head">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#1faa55"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+        আপনার অর্ডার
+      </div>
+      <div class="bubble">
+        <pre id="wa-text"></pre>
+        <div class="tick">✓✓</div>
+      </div>
+    </div>
+    <div class="wa-actions">
+      <button class="copy-btn" id="copy-btn" type="button">অর্ডারটা কপি করে রাখুন</button>
+    </div>
+    <p class="note" id="preview-note">অর্ডার জমা হয়েছে — আমরা হোয়াটসঅ্যাপে যোগাযোগ করব।</p>
+  </div>
+
+</div>
+
+<!-- হটলাইন বল — স্ক্রিনে ভাসে, আঙুল দিয়ে টেনে যেখানে খুশি রাখা যায়;
+     ট্যাপ করলেই সরাসরি হোয়াটসঅ্যাপ -->
+<a class="hotline-ball" id="hotline-ball" href="https://wa.me/8801881007123?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%AD%E0%A6%BF%E0%A6%A1%E0%A6%BF%E0%A6%93%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" rel="noopener"
+  aria-label="হটলাইন, ট্যাপ করলে হোয়াটসঅ্যাপে যাবে, টেনে সরানো যায়" draggable="false">
+  <svg width="27" height="27" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+  <span>হটলাইন</span>
+</a>
+
+<div class="order-toast" id="order-toast" role="alert" aria-live="polite"></div>
+
+<div class="bottombar">
+  <div class="bottombar-inner">
+    <div class="total"><small id="bar-label">আগে ভিডিওর ধরন বাছুন</small><b id="bar-total">৳০</b></div>
+    <!-- এই এক বাটনেই অর্ডার সরাসরি গুগল ফর্মে জমা হয় -->
+    <button class="order-btn" id="order-btn" type="button">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+      <span id="order-btn-text">অর্ডার পাঠান</span>
+    </button>
+  </div>
+</div>
+
+
+</div>
+<script>
+/* কোন পেজ দেখাবে: সাধারণত অর্ডারের (রিয়েল) পেজ, শুধু #edit
+   থাকলে এডিটর পেজ। এডিটরে বসানো সবকিছু লিংকের ভেতরেই থাকে। */
+function safeThumb(v){
+  v = String(v == null ? "" : v).trim();
+  if (/["'<>\s]/.test(v)) return "";
+  if (/^https:\/\//i.test(v)) return v;
+  if (/^data:image\/(png|jpe?g|gif|webp);base64,[a-z0-9+/=]+$/i.test(v)) return v;
+  return "";
+}
+/* ডেমো ভিডিও সরাসরি ফাইল থেকে আসে, লিংকের ভেতরেই বসে থাকে —
+   শুধু নিরাপদ ভিডিও ডেটাই নেওয়া হয় */
+function safeVideo(v){
+  v = String(v == null ? "" : v).trim();
+  if (v.length > 14000000) return "";
+  if (/^data:video\/(mp4|webm|quicktime);base64,[a-z0-9+/=]+$/i.test(v)) return v;
+  return "";
+}
+/* হোয়াটসঅ্যাপ নম্বর যেভাবেই বসানো হোক — 01…, +880…, 00880…,
+   বাংলা সংখ্যা, স্পেস/ড্যাশসহ — wa.me-তে চলার মতো আকারে নেওয়া হয়।
+   ভুল/ছোট নম্বর হলে খালি থাকে, তখন ডিফল্ট নম্বরটাই ব্যবহার হয়,
+   যাতে অর্ডার ভুল নম্বরে না যায়। */
+function normalizeWa(v){
+  var digits = String(v == null ? "" : v).replace(/[০-৯]/g, function(d){
+    return String("০১২৩৪৫৬৭৮৯".indexOf(d));
+  }).replace(/[^0-9]/g, "");
+  if (digits.indexOf("00880") === 0) digits = digits.slice(2);
+  if (/^01[3-9][0-9]{8}$/.test(digits)) digits = "880" + digits.slice(1);
+  if (!/^[1-9][0-9]{9,14}$/.test(digits)) return "";
+  return digits;
+}
+function cleanData(d){
+  if (!d || typeof d !== "object") return null;
+  function s(v, max){ return String(v == null ? "" : v).slice(0, max || 300); }
+  function n(v, max){
+    var x = parseInt(String(v == null ? "" : v).replace(/[০-৯]/g, function(d){
+      return String("০১২৩৪৫৬৭৮৯".indexOf(d));
+    }), 10);
+    return isNaN(x) ? 0 : Math.max(0, Math.min(x, max || 100000));
+  }
+  function cleanName(v, max){
+    return s(v, max).replace(/নমুনা\s*/g, "").replace(/\s{2,}/g, " ").trim();
+  }
+  var out = { title1:cleanName(d.title1, 120), title2:cleanName(d.title2, 120),
+    promise1:cleanName(d.promise1, 120), promise2:cleanName(d.promise2, 120),
+    wa:normalizeWa(d.wa), types:[] };
+  (Array.isArray(d.types) ? d.types.slice(0, 24) : []).forEach(function(t){
+    if (!t || typeof t !== "object") return;
+    out.types.push({ name:cleanName(t.name, 80) || "ভিডিও", price:n(t.price),
+      min:Math.max(1, Math.min(60, n(t.min, 60))), rate:n(t.rate),
+      thumb:safeThumb(t.thumb), video:safeVideo(t.video) });
+  });
+  return out;
+}
+function decodeData(hash){
+  try{
+    var b64 = hash.replace(/-/g,"+").replace(/_/g,"/");
+    while (b64.length % 4) b64 += "=";
+    var bin = atob(b64), json;
+    if (window.TextDecoder){
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      json = new TextDecoder().decode(bytes);
+    } else {
+      json = decodeURIComponent(escape(bin));
+    }
+    var parsed = JSON.parse(json);
+    if (Array.isArray(parsed)){
+      /* ছোট আকারের লিংক: [শিরোনাম১, শিরোনাম২, প্রতিশ্রুতি১, প্রতিশ্রুতি২,
+         হোয়াটসঅ্যাপ, [[নাম, দাম, সর্বনিম্ন, বাড়তি দাম, থাম্বনেইল, ডেমো ভিডিও], …]] */
+      parsed = { title1:parsed[0], title2:parsed[1], promise1:parsed[2],
+        promise2:parsed[3], wa:parsed[4],
+        types:(Array.isArray(parsed[5]) ? parsed[5] : []).map(function(t){
+          t = Array.isArray(t) ? t : [];
+          return { name:t[0], price:t[1], min:t[2], rate:t[3], thumb:t[4], video:t[5] };
+        }) };
+    }
+    return cleanData(parsed);
+  }catch(e){ return null; }
+}
+function encodeData(data){
+  var compact = [data.title1 || "", data.title2 || "",
+    data.promise1 || "", data.promise2 || "", data.wa || "",
+    (data.types || []).map(function(t){
+      return [t.name || "", t.price || 0, t.min || 1, t.rate || 0,
+        t.thumb || "", t.video || ""];
+    })];
+  var json = JSON.stringify(compact), bin;
+  if (window.TextEncoder){
+    var bytes = new TextEncoder().encode(json), parts = [];
+    for (var i = 0; i < bytes.length; i += 32768)
+      parts.push(String.fromCharCode.apply(null, bytes.subarray(i, i + 32768)));
+    bin = parts.join("");
+  } else {
+    bin = unescape(encodeURIComponent(json));
+  }
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+/* লিংক খুললেই সরাসরি অর্ডারের (রিয়েল) পেজ — কাস্টমার এডিটর
+   দেখবেও না, ঢুকতেও পারবে না: ওই পেজে এডিটরের কোনো বাটন নেই,
+   এডিটরের অংশটাই পেজ থেকে সরিয়ে দেওয়া হয়। এডিটর খুলবে শুধু
+   #edit থাকলে — মালিক বড় শিরোনামে পরপর ৫ বার ট্যাপ করলে সেটা বসে।
+   বসানো ডেটা লিংকের ?real=… বা #real=… অংশে থাকতে পারে। */
+var MODE = "real";
+(function(){
+  var h = location.hash || "";
+  var data = null;
+  if (h === "#edit" || h.indexOf("#edit=") === 0){
+    MODE = "editor";
+    if (h.indexOf("#edit=") === 0) data = decodeData(h.slice(6));
+  } else if (h.indexOf("#real=") === 0){
+    data = decodeData(h.slice(6));
+  }
+  if (!data){
+    var q = /[?&](real|edit)=([^&]+)/.exec(location.search || "");
+    if (q){
+      data = decodeData(decodeURIComponent(q[2]));
+      if (q[1] === "edit") MODE = "editor";
+    }
+  }
+  window.__PAGE_DATA = data;
+  document.body.classList.add(MODE === "real" ? "mode-real" : "mode-editor");
+  /* এডিটরের অংশটা template-এ থাকে: কাস্টমারের পেজে ওটা DOM-এই
+     আসে না, তাই "এডিটর পেজ" লেখা কোথাও দেখা/খুঁজে পাওয়া যায় না।
+     শুধু এডিটর মোডেই template থেকে বসানো হয়। */
+  var tpl = document.getElementById("editor-template");
+  if (tpl){
+    if (MODE === "editor")
+      tpl.parentNode.insertBefore(tpl.content.cloneNode(true), tpl);
+    tpl.remove();
+  }
+  /* এডিটরে ঢোকার পর ঠিকানা থেকে #edit অংশটা সরিয়ে দেওয়া হয় —
+     নাহলে ওই ঠিকানা আবার খুললে/শেয়ার হলে এডিটরই দেখাত।
+     রিফ্রেশ করলে অর্ডারের পেজ আসবে, শিরোনামে ৫ ট্যাপে আবার এডিটর। */
+  if ((MODE === "editor" && (h === "#edit" || h.indexOf("#edit=") === 0)) ||
+      (MODE === "real" && h.indexOf("#ed-") === 0)){
+    try { history.replaceState(null, "", location.pathname + location.search); }
+    catch (err) {}
+  }
+  /* ওয়েবসাইটের নাম কাস্টমারের কাছেও "ভিডিও অর্ডার করুন" — অন্য কোনো
+     লেখা নামে যাবে না। শুধু মালিক এডিটরে ঢুকলে ট্যাবে এডিটর
+     নামটা দেখায়, যাতে নিজে চিনতে পারেন। */
+  document.title = "ভিডিও অর্ডার করুন";
+  if (data){
+    if (data.wa) window.__WA = data.wa;
+    var t = document.getElementById("page-title");
+    if (t && (data.title1 || data.title2))
+      t.innerHTML = (data.title1 ? esc(data.title1) : "") +
+        (data.title1 && data.title2 ? "<br>" : "") +
+        (data.title2 ? "<span class=\"hl\">" + esc(data.title2) + "</span>" : "");
+    var p = document.getElementById("promise-text");
+    if (p && (data.promise1 || data.promise2))
+      p.innerHTML =
+        (data.promise1 ? "<span class=\"pline\">" + esc(data.promise1) + "</span>" : "") +
+        (data.promise2 ? "<span class=\"pline\"><span class=\"hl\">" + esc(data.promise2) + "</span></span>" : "");
+    if (window.__WA){
+      document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
+        a.href = a.href.replace(/wa\.me\/[0-9]+/, "wa.me/" + window.__WA);
+      });
+    }
+  }
+  if (MODE === "real"){
+    /* মালিকের লুকানো পথ: বড় শিরোনামে ২ সেকেন্ডের মধ্যে পরপর
+       ৫ বার ট্যাপ — ধীরে ধীরে ট্যাপ করলে এডিটর খুলবে না */
+    var titleEl = document.getElementById("page-title");
+    if (titleEl){
+      var taps = 0, firstTap = 0;
+      titleEl.addEventListener("click", function(){
+        var now = Date.now();
+        if (now - firstTap > 2000){ taps = 0; firstTap = now; }
+        taps++;
+        if (taps >= 5){
+          taps = 0;
+          location.hash = data ? "#edit=" + encodeData(data) : "#edit";
+        }
+      });
+    }
+  }
+  /* এডিটর থেকে রিয়েল পেজে (বা উল্টোটা) গেলে পেজটা নতুন করে লোড হয়,
+     যাতে বসানো ডেটা পুরোপুরি বসে যায় */
+  window.addEventListener("hashchange", function(){
+    var nh = location.hash || "";
+    var nm = null;
+    if (nh === "#edit" || nh.indexOf("#edit=") === 0 || nh.indexOf("#ed-") === 0) nm = "editor";
+    else if (nh.indexOf("#real=") === 0) nm = "real";
+    if (nm && nm !== MODE) location.reload();
+  });
+})();
+</script>
+<script>
+/* ===== এডিটর: বসালেই নিচে লিংক তৈরি ===== */
+(function(){
+  if (MODE !== "editor") return;
+  var DEFAULTS = {
+    title1:"আজই ইনকাম শুরু করুন", title2:"ফেসবুক ও ইউটিউব থেকে!",
+    promise1:"ভিডিও বানানোর ঝামেলা ছাড়াই,", promise2:"প্রতিদিন নতুন ভিডিও আপলোড করুন!",
+    wa:"8801881007123",
+    types:[
+      {name:"নির্বাচনী প্রচার ভিডিও", price:500, min:2, rate:80,  thumb:""},
+      {name:"মানচিত্র ভিডিও",        price:400, min:1, rate:100, thumb:""},
+      {name:"কোড অ্যানিমেশন",       price:800, min:3, rate:100, thumb:""},
+      {name:"কার্টুন গল্প ভিডিও",   price:600, min:5, rate:60,  thumb:""},
+      {name:"তথ্য / ফ্যাক্ট ভিডিও",  price:400, min:3, rate:70,  thumb:""},
+      {name:"ফেসবুক বিজ্ঞাপন চালানো", price:300, min:1, rate:50, thumb:""}
+    ]
+  };
+  var data = window.__PAGE_DATA && window.__PAGE_DATA.types
+    ? JSON.parse(JSON.stringify(window.__PAGE_DATA)) : JSON.parse(JSON.stringify(DEFAULTS));
+  ["title1","title2","promise1","promise2","wa"].forEach(function(k){
+    if (!data[k]) data[k] = DEFAULTS[k];
+  });
+  if (!data.types || !data.types.length) data.types = DEFAULTS.types;
+
+  var BN = "০১২৩৪৫৬৭৮৯";
+  function bn(n){ return String(n).replace(/[0-9]/g, function(d){ return BN[+d]; }); }
+  function num(v){
+    var digits = String(v).replace(/[০-৯]/g, function(d){
+      return String("০১২৩৪৫৬৭৮৯".indexOf(d));
+    }).replace(/[^0-9]/g, "");
+    var n = parseInt(digits, 10);
+    return isNaN(n) ? 0 : n;
+  }
+  var statusTimer = null;
+  function edStatus(msg){
+    var st = document.getElementById("ed-status");
+    if (!st) return;
+    if (!st.dataset.orig) st.dataset.orig = st.innerHTML;
+    st.textContent = msg;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(function(){ st.innerHTML = st.dataset.orig; }, 2800);
+  }
+
+  var list = document.getElementById("ed-card-list");
+
+  /* কাস্টমারকে পাঠানোর পুরো লিংক — শুধু #real=… অংশটা কপি হলে
+     সেটা লিংক হয় না, কোথাও খোলে না। তাই পুরো ঠিকানাসহ দেওয়া হয়। */
+  var PUBLIC_URL = "https://muse.ai/s/bhiddio-arddaar-eddittr-pej-xhxu7pxhxkxxqxbxah/LjwC0U-LRFAVWheECl2aiQVueIXVibMz00HROx_Qq40";
+  var refreshTimer = null;
+  function refreshLink(){
+    /* টাইপ করার সময় প্রতি অক্ষরে পুরো লিংক (ভিডিওসহ) আবার বানালে
+       ফোন আটকে যায় — একটু থামলেই লিংকটা তৈরি হয় */
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(refreshLinkNow, 300);
+  }
+  function flushRefreshLink(){
+    if (refreshTimer){ clearTimeout(refreshTimer); refreshTimer = null; refreshLinkNow(); }
+  }
+  function refreshLinkNow(){
+    refreshTimer = null;
+    var waNorm = normalizeWa(data.wa);
+    var encData = { title1:data.title1, title2:data.title2,
+      promise1:data.promise1, promise2:data.promise2, wa:waNorm, types:data.types };
+    var encoded = encodeData(encData);
+    var link = "#real=" + encoded;
+    var fullLink = PUBLIC_URL + "?real=" + encoded;
+    document.getElementById("ed-open").href = link;
+    document.getElementById("ed-open-2").href = link;
+    document.getElementById("ed-link-text").value = fullLink;
+    var hasVideo = data.types.some(function(t){ return !!t.video; });
+    document.getElementById("ed-link-note").textContent =
+      (data.wa && !waNorm)
+        ? "হোয়াটসঅ্যাপ নম্বরটা ঠিক নেই — 01 দিয়ে শুরু ১১ সংখ্যার নম্বর দিন। এখন লিংকে আগের নম্বরটাই যাবে।"
+        : fullLink.length > 2500000
+        ? "ভিডিও বড় বলে লিংকটা অনেক লম্বা হয়েছে — হোয়াটসঅ্যাপে নাও খুলতে পারে। আরও ছোট ডেমো ভিডিও (১০–২০ সেকেন্ড) বসান।"
+        : hasVideo
+          ? "ডেমো ভিডিওসহ লিংক তৈরি ✓ এই পুরো লিংকটা কপি করে হোয়াটসঅ্যাপ/ফেসবুকে পাঠান — ক্লিক করলেই অর্ডারের পেজ খুলবে, ভিডিও কার্ডের ভেতরেই চলবে।"
+          : fullLink.length > 30000
+            ? "থাম্বনেইল ছবি বড় বলে লিংকটা অনেক লম্বা হয়েছে — ছবির লিংক বসালে লিংক ছোট থাকবে।"
+            : "এই লিংকটা কপি করে হোয়াটসঅ্যাপ/ফেসবুকে পাঠান — ক্লিক করলেই অর্ডারের পেজ খুলবে।";
+  }
+
+  function videoKB(t){
+    return t.video ? Math.round(t.video.length * 3 / 4 / 1024) : 0;
+  }
+  function cardHTML(t, i){
+    var img = safeThumb(t.thumb)
+      ? '<img src="' + esc(safeThumb(t.thumb)) + '" alt="">' : "";
+    /* ভিডিও নিচে, থাম্বনেইল তার উপরে — প্লে চাপলে থাম্বনেইল সরে ভিডিও চলে */
+    var vid = safeVideo(t.video)
+      ? '<video class="ed-video" src="' + esc(safeVideo(t.video)) +
+        '" preload="metadata" playsinline></video>' : "";
+    var status = t._processing
+      ? "ভিডিও ছোট করে বসানো হচ্ছে… একটু অপেক্ষা করুন"
+      : t.video
+        ? "ডেমো ভিডিও বসানো আছে ✓ (প্রায় " + bn(videoKB(t)) + " KB)" +
+          (t._note ? " — " + t._note : "")
+        : "";
+    return '<div class="ed-card' + (t._processing ? " processing" : "") + '" data-i="' + i + '">' +
+      '<div class="ed-card-top">' +
+        '<div class="ed-thumb">' + vid + img +
+          '<button class="play ed-play" type="button" aria-label="' +
+            (t.video ? "ডেমো ভিডিও চালান" : "এখনো ডেমো ভিডিও বসানো হয়নি") + '">' +
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="#0b6e3f"><path d="M6 3l16 9-16 9z"/></svg></button>' +
+        '</div>' +
+        '<div class="ed-fields">' +
+          '<label class="ed-field wide"><span>কার্ডের নাম</span>' +
+            '<input type="text" data-k="name" maxlength="60" aria-label="কার্ডের নাম" value="' + esc(t.name) + '"></label>' +
+          '<label class="ed-field"><span>দাম (৳)</span>' +
+            '<input type="number" inputmode="numeric" min="0" max="100000" data-k="price" aria-label="দাম (টাকা)" value="' + esc(t.price) + '"></label>' +
+          '<label class="ed-field"><span>সর্বনিম্ন মিনিট</span>' +
+            '<input type="number" inputmode="numeric" min="1" max="60" data-k="min" aria-label="সর্বনিম্ন মিনিট" value="' + esc(t.min) + '"></label>' +
+          '<label class="ed-field"><span>বাড়তি প্রতি মিনিট (৳)</span>' +
+            '<input type="number" inputmode="numeric" min="0" max="100000" data-k="rate" aria-label="বাড়তি প্রতি মিনিটের দাম (টাকা)" value="' + esc(t.rate) + '"></label>' +
+          '<label class="ed-field"><span>থাম্বনেইল ছবির লিংক</span>' +
+            '<input type="url" data-k="thumbUrl" aria-label="থাম্বনেইল ছবির লিংক" placeholder="https://…" value="' +
+              esc(t.thumb && t.thumb.indexOf("data:") !== 0 ? t.thumb : "") + '"></label>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ed-card-actions">' +
+        '<label class="ed-btn solid">▶ ডেমো ভিডিও আপলোড' +
+          '<input type="file" accept="video/*" data-k="videoFile" hidden></label>' +
+        '<label class="ed-btn">থাম্বনেইল ছবি আপলোড' +
+          '<input type="file" accept="image/*" data-k="thumbFile" hidden></label>' +
+        (t.video ? '<button class="ed-btn" type="button" data-act="clear-video">ভিডিও মুছুন</button>' : "") +
+        (t.thumb ? '<button class="ed-btn" type="button" data-act="clear-thumb">ছবি মুছুন</button>' : "") +
+        '<button class="ed-btn danger" type="button" data-act="delete">কার্ড মুছুন</button>' +
+      '</div>' +
+      '<span class="ed-video-status' + (t._warn ? " warn" : "") + '">' + esc(status) + '</span>' +
+    '</div>';
+  }
+
+  function renderCards(){
+    /* আবার সাজানোর সময় যেখানে টাইপ হচ্ছিল, কার্সরটা সেখানেই ফিরিয়ে দেওয়া */
+    var active = document.activeElement, focusInfo = null;
+    if (active && list.contains(active) && active.dataset && active.dataset.k){
+      var ac = active.closest(".ed-card");
+      if (ac) focusInfo = { i:ac.dataset.i, k:active.dataset.k,
+        pos:(typeof active.selectionStart === "number") ? active.selectionStart : null };
+    }
+    list.innerHTML = data.types.map(cardHTML).join("");
+    list.querySelectorAll(".ed-thumb img").forEach(function(img){
+      img.addEventListener("error", function(){ img.remove(); });
+    });
+    list.querySelectorAll("video.ed-video").forEach(function(v){
+      v.addEventListener("error", function(){
+        var box = v.closest(".ed-thumb");
+        if (box) box.classList.remove("started", "playing");
+        v.remove();
+      }, true);
+    });
+    if (focusInfo){
+      var inp = list.querySelector('[data-i="' + focusInfo.i + '"] [data-k="' + focusInfo.k + '"]');
+      if (inp){
+        inp.focus({preventScroll:true});
+        if (focusInfo.pos !== null && inp.setSelectionRange){
+          try { inp.setSelectionRange(focusInfo.pos, focusInfo.pos); } catch (err) {}
+        }
+      }
+    }
+    refreshLink();
+  }
+
+  list.addEventListener("input", function(e){
+    var card = e.target.closest(".ed-card");
+    if (!card) return;
+    var t = data.types[+card.dataset.i], k = e.target.dataset.k;
+    if (!t || !k) return;
+    if (k === "name") t.name = e.target.value;
+    else if (k === "thumbUrl"){ t.thumb = e.target.value.trim(); refreshLink(); return; }
+    else if (k === "min") t.min = Math.max(1, Math.min(60, num(e.target.value) || 1));
+    else t[k] = Math.min(100000, num(e.target.value));
+    refreshLink();
+  });
+
+  /* ===== ডেমো ভিডিও: সরাসরি ফোনের ফাইল থেকে =====
+     ভিডিওটা লিংকের ভেতরেই থাকে, তাই বসানোর সময় নিজে নিজে ছোট
+     (হালকা) করে নেওয়া হয় — নাহলে লিংক এত লম্বা হবে যে খুলবেই না।
+     ছোট ফাইল হলে যেমন আছে তেমনই বসে। */
+  function readAsDataURL(blob){
+    return new Promise(function(resolve, reject){
+      var r = new FileReader();
+      r.onload = function(){ resolve(r.result); };
+      r.onerror = reject;
+      r.readAsDataURL(blob);
+    });
+  }
+  function setStatus(t, text, warn){
+    var i = data.types.indexOf(t);
+    var elx = list.querySelector('[data-i="' + i + '"] .ed-video-status');
+    if (elx){ elx.textContent = text; elx.classList.toggle("warn", !!warn); }
+  }
+  function shrinkVideo(file, t){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(file);
+      var v = document.createElement("video");
+      v.src = url; v.playsInline = true; v.preload = "auto";
+      v.onloadedmetadata = function(){
+        var dur = v.duration || 0;
+        if (!dur || !isFinite(dur)){ cleanup(); reject(new Error("dur")); return; }
+        var cap = Math.min(dur, 60);
+        var scale = Math.min(1, 360 / (v.videoWidth || 360));
+        var w = Math.max(2, Math.round((v.videoWidth || 360) * scale / 2) * 2);
+        var h = Math.max(2, Math.round((v.videoHeight || 480) * scale / 2) * 2);
+        var canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        var ctx2d = canvas.getContext("2d");
+        if (!canvas.captureStream || typeof MediaRecorder === "undefined"){
+          cleanup(); reject(new Error("unsupported")); return;
+        }
+        var stream = canvas.captureStream(30);
+        /* শব্দও থাকবে, কিন্তু ছোট করার সময় ফোনে বাজবে না */
+        var audioCtx = null;
+        try{
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (AC){
+            audioCtx = new AC();
+            var src = audioCtx.createMediaElementSource(v);
+            var dest = audioCtx.createMediaStreamDestination();
+            src.connect(dest);
+            dest.stream.getAudioTracks().forEach(function(tr){ stream.addTrack(tr); });
+          }
+        }catch(err){ audioCtx = null; }
+        var mime = "";
+        ["video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus",
+         "video/webm"].forEach(function(m){
+          if (!mime && MediaRecorder.isTypeSupported(m)) mime = m;
+        });
+        /* মোটামুটি ১.২ MB-এর মধ্যে রাখার হিসাব */
+        var vBitrate = Math.max(140000,
+          Math.min(450000, Math.round(9600000 / cap) - 64000));
+        var rec;
+        try{
+          rec = new MediaRecorder(stream, mime
+            ? { mimeType:mime, videoBitsPerSecond:vBitrate, audioBitsPerSecond:64000 }
+            : { videoBitsPerSecond:vBitrate, audioBitsPerSecond:64000 });
+        }catch(err){ cleanup(); reject(err); return; }
+        var chunks = [], stopped = false;
+        rec.ondataavailable = function(ev){ if (ev.data && ev.data.size) chunks.push(ev.data); };
+        rec.onstop = function(){
+          cleanup();
+          var blob = new Blob(chunks, { type:(mime || "video/webm").split(";")[0] });
+          if (!blob.size){ reject(new Error("empty")); return; }
+          resolve({ blob:blob, capped:dur > 60 });
+        };
+        function cleanup(){
+          URL.revokeObjectURL(url);
+          if (audioCtx) audioCtx.close().catch(function(){});
+        }
+        function draw(){
+          if (stopped) return;
+          ctx2d.drawImage(v, 0, 0, w, h);
+          if (v.currentTime >= cap || v.ended){ finish(); return; }
+          setStatus(t, "ভিডিও ছোট করে বসানো হচ্ছে… " +
+            bn(Math.min(100, Math.round(v.currentTime / cap * 100))) + "%");
+          requestAnimationFrame(draw);
+        }
+        function finish(){
+          if (stopped) return;
+          stopped = true;
+          try{ v.pause(); }catch(err){}
+          if (rec.state !== "inactive") rec.stop();
+        }
+        v.onended = finish;
+        rec.start(500);
+        if (audioCtx && audioCtx.resume) audioCtx.resume();
+        v.play().then(function(){ requestAnimationFrame(draw); },
+          function(err){ stopped = true; cleanup(); reject(err); });
+      };
+      v.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("load")); };
+    });
+  }
+  function isPlayableVideoFile(file){
+    return /^video\/(mp4|webm)$/.test(file.type) ||
+      /\.(mp4|webm)$/i.test(file.name || "");
+  }
+  function handleVideoFile(file, t){
+    t._warn = false; t._note = "";
+    var directOk = isPlayableVideoFile(file) && file.size <= 700 * 1024;
+    if (directOk){
+      readAsDataURL(file).then(function(dataUrl){
+        t.video = dataUrl; renderCards();
+      }).catch(function(){
+        t._warn = true; renderCards();
+        setStatus(t, "ভিডিওটা পড়া যায়নি — আবার বসান।", true);
+      });
+      return;
+    }
+    t._processing = true;
+    renderCards();
+    shrinkVideo(file, t).then(function(out){
+      return readAsDataURL(out.blob).then(function(dataUrl){
+        t.video = dataUrl;
+        if (out.capped) t._note = "প্রথম ৬০ সেকেন্ড বসানো হয়েছে";
+      });
+    }).catch(function(){
+      /* ছোট করা না গেলে মাঝারি ফাইল যেমন আছে তেমনই বসে,
+         এর চেয়ে বড় হলে লিংক খুলবে না বলে বসানো হয় না */
+      if (isPlayableVideoFile(file) && file.size <= 2500 * 1024){
+        return readAsDataURL(file).then(function(dataUrl){ t.video = dataUrl; });
+      }
+      t._warn = true;
+      t._note = "";
+      t._warnText = isPlayableVideoFile(file)
+        ? "এই ভিডিওটা অনেক বড় — ছোট ডেমো ভিডিও (১০–৩০ সেকেন্ড) বসান।"
+        : "এই ফরম্যাটের ভিডিও সব ফোনে চলবে না — MP4 ভিডিও বসান।";
+    }).then(function(){
+      t._processing = false;
+      renderCards();
+      if (t._warn)
+        setStatus(t, t._warnText || "ভিডিওটা বসানো যায়নি — আবার চেষ্টা করুন।", true);
+    });
+  }
+
+  list.addEventListener("change", function(e){
+    if (e.target.dataset.k === "thumbUrl"){
+      var uCard = e.target.closest(".ed-card");
+      var uT = data.types[+uCard.dataset.i];
+      var uVal = e.target.value.trim();
+      renderCards();
+      if (uVal && !safeThumb(uVal))
+        setStatus(uT, "ছবির লিংকটা ঠিক নেই — https:// দিয়ে শুরু হওয়া ছবির লিংক দিন।", true);
+      return;
+    }
+    if (e.target.dataset.k === "videoFile" && e.target.files && e.target.files[0]){
+      var vCard = e.target.closest(".ed-card");
+      handleVideoFile(e.target.files[0], data.types[+vCard.dataset.i]);
+      return;
+    }
+    if (e.target.dataset.k !== "thumbFile" || !e.target.files || !e.target.files[0]) return;
+    var card = e.target.closest(".ed-card");
+    var t = data.types[+card.dataset.i];
+    var url = URL.createObjectURL(e.target.files[0]);
+    var img = new Image();
+    img.onerror = function(){
+      URL.revokeObjectURL(url);
+      setStatus(t, "এই ছবিটা পড়া যায়নি — অন্য ছবি (JPG/PNG) বসান।", true);
+    };
+    img.onload = function(){
+      if (!img.naturalWidth || !img.naturalHeight){ img.onerror(); return; }
+      /* ছবি ছোট করে লিংকের ভেতরে বসানো হয়, যাতে লিংক বেশি লম্বা না হয় */
+      var w = Math.min(360, img.naturalWidth);
+      var h = Math.round(img.naturalHeight * w / img.naturalWidth);
+      var c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      t.thumb = c.toDataURL("image/jpeg", 0.62);
+      URL.revokeObjectURL(url);
+      renderCards();
+    };
+    img.src = url;
+  });
+
+  list.addEventListener("click", function(e){
+    /* এডিটরের প্রিভিউতে প্লে চাপলে থাম্বনেইল সরে ভিডিও চলে */
+    var playBtn = e.target.closest(".ed-play");
+    var thumbBox = e.target.closest(".ed-thumb");
+    if (thumbBox){
+      var pv = thumbBox.querySelector("video.ed-video");
+      if (pv){
+        if (pv.paused){
+          list.querySelectorAll("video.ed-video").forEach(function(o){
+            if (o !== pv){
+              o.pause();
+              var ob = o.closest(".ed-thumb");
+              if (ob) ob.classList.remove("playing");
+            }
+          });
+          thumbBox.classList.add("started", "playing");
+          pv.play().catch(function(){
+            thumbBox.classList.remove("started", "playing");
+          });
+        } else {
+          pv.pause();
+          thumbBox.classList.remove("playing");
+        }
+        pv.onended = function(){
+          thumbBox.classList.remove("started", "playing");
+        };
+        return;
+      }
+      if (playBtn) return;
+    }
+    var btn = e.target.closest("[data-act]");
+    if (!btn) return;
+    var i = +btn.closest(".ed-card").dataset.i;
+    if (btn.dataset.act === "delete"){
+      if (data.types.length <= 1){ edStatus("অন্তত একটা কার্ড থাকতে হবে"); return; }
+      data.types.splice(i, 1);
+    } else if (btn.dataset.act === "clear-thumb"){
+      data.types[i].thumb = "";
+    } else if (btn.dataset.act === "clear-video"){
+      data.types[i].video = "";
+      data.types[i]._note = "";
+    }
+    renderCards();
+  });
+
+  document.getElementById("ed-add").addEventListener("click", function(){
+    if (data.types.length >= 12){ edStatus("সর্বোচ্চ ১২টা কার্ড রাখা যাবে"); return; }
+    data.types.push({name:"নতুন ভিডিও", price:500, min:2, rate:80, thumb:"", video:""});
+    renderCards();
+    list.lastElementChild.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  [["ed-title1","title1"],["ed-title2","title2"],["ed-promise1","promise1"],
+   ["ed-promise2","promise2"],["ed-wa","wa"]].forEach(function(pair){
+    var input = document.getElementById(pair[0]);
+    input.value = data[pair[1]] || "";
+    input.addEventListener("input", function(){
+      data[pair[1]] = input.value;
+      refreshLink();
+    });
+    if (pair[1] === "wa"){
+      input.addEventListener("change", function(){
+        var norm = normalizeWa(input.value);
+        if (norm){ input.value = norm; data.wa = norm; refreshLink(); }
+      });
+    }
+  });
+
+  ["ed-open", "ed-open-2"].forEach(function(id){
+    document.getElementById(id).addEventListener("click", flushRefreshLink);
+  });
+  document.getElementById("ed-copy").addEventListener("click", function(){
+    flushRefreshLink();
+    var btn = this, text = document.getElementById("ed-link-text").value;
+    function done(ok){
+      btn.textContent = ok ? "কপি হয়ে গেছে ✓" : "লিংকটা সিলেক্ট করা আছে — কপি করুন";
+      setTimeout(function(){ btn.textContent = "লিংক কপি করুন"; }, 2600);
+    }
+    function fallback(){
+      var ta = document.getElementById("ed-link-text");
+      ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) {}
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+    else fallback();
+  });
+
+  renderCards();
+  flushRefreshLink();
+})();
+</script>
+<script>
+/* অর্ডারের পেজের সব কাজ — এডিটর মোডে এটা চলেই না */
+if (MODE === "real") {
+var BN = "০১২৩৪৫৬৭৮৯";
+function bn(n){ return String(n).replace(/[0-9]/g, function(d){ return BN[+d]; }); }
+function taka(n){ return "৳" + bn(n.toLocaleString("en-IN")); }
+function el(id){ return document.getElementById(id); }
+
+/* থাম্বনেইল রেডি করা আছে: থাম্বনেইল পেলে নিচে ওই ভিডিওর thumb-এর ভেতরে
+   ছবির পথ বসালেই (যেমন assets/thumb-nirbachon.jpg) সেটা সরাসরি
+   ভিডিওর ওপরে দেখাবে। ততদিন thumb খালি থাকলে নিচের আঁকা ছবিটাই দেখায়। */
+var DEFAULT_TYPES = [
+  { name:"নির্বাচনী প্রচার ভিডিও", price:500, min:2, rate:80, thumb:"",
+    scene:'<svg viewBox="0 0 100 134" preserveAspectRatio="none" style="width:100%;height:100%"><rect width="100" height="134" fill="#0b6e3f"/><circle cx="50" cy="42" r="30" fill="#f2a81d" opacity=".9"/><rect x="14" y="86" width="72" height="9" rx="4.5" fill="#fff" opacity=".85"/><rect x="24" y="101" width="52" height="7" rx="3.5" fill="#fff" opacity=".55"/></svg>' },
+  { name:"মানচিত্র ভিডিও", price:400, min:1, rate:100, thumb:"",
+    scene:'<svg viewBox="0 0 100 134" preserveAspectRatio="none" style="width:100%;height:100%"><rect width="100" height="134" fill="#10243a"/><path d="M18 24 L52 13 L84 34 L76 76 L40 90 L16 63 Z" fill="#1d4e79" stroke="#57b6ff" stroke-width="2"/><circle cx="50" cy="52" r="6" fill="#f2a81d"/><circle cx="50" cy="52" r="13" fill="none" stroke="#f2a81d" stroke-width="2" opacity=".6"/></svg>' },
+  { name:"কোড অ্যানিমেশন", price:800, min:3, rate:100, thumb:"",
+    scene:'<svg viewBox="0 0 100 134" preserveAspectRatio="none" style="width:100%;height:100%"><rect width="100" height="134" fill="#7a2d6d"/><circle cx="72" cy="30" r="20" fill="#f5b93f" opacity=".85"/><path d="M0 102 Q25 82 50 102 T100 102 V134 H0 Z" fill="#4c1a44"/><rect x="16" y="112" width="68" height="8" rx="4" fill="#fff" opacity=".8"/></svg>' },
+  { name:"কার্টুন গল্প ভিডিও", price:600, min:5, rate:60, thumb:"",
+    scene:'<svg viewBox="0 0 100 134" preserveAspectRatio="none" style="width:100%;height:100%"><rect width="100" height="134" fill="#8fd0f2"/><rect y="98" width="100" height="36" fill="#5cb85c"/><circle cx="50" cy="56" r="22" fill="#ffd9a0"/><circle cx="42" cy="52" r="4" fill="#222"/><circle cx="58" cy="52" r="4" fill="#222"/><path d="M40 66 Q50 74 60 66" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/></svg>' },
+  { name:"তথ্য / ফ্যাক্ট ভিডিও", price:400, min:3, rate:70, thumb:"",
+    scene:'<svg viewBox="0 0 100 134" preserveAspectRatio="none" style="width:100%;height:100%"><rect width="100" height="134" fill="#1a1a2e"/><rect x="14" y="24" width="72" height="13" rx="4" fill="#f2a81d"/><rect x="14" y="46" width="54" height="9" rx="4" fill="#fff" opacity=".8"/><rect x="14" y="62" width="62" height="9" rx="4" fill="#fff" opacity=".5"/><circle cx="50" cy="102" r="14" fill="none" stroke="#57b6ff" stroke-width="3"/></svg>' },
+  { name:"ফেসবুক বিজ্ঞাপন চালানো", price:300, min:1, rate:50, thumb:"",
+    scene:'<svg viewBox="0 0 100 134" preserveAspectRatio="none" style="width:100%;height:100%"><rect width="100" height="134" fill="#1877f2"/><rect x="14" y="20" width="72" height="60" rx="8" fill="#fff"/><circle cx="34" cy="38" r="9" fill="#1877f2"/><rect x="48" y="32" width="30" height="7" rx="3.5" fill="#c9d6e8"/><rect x="48" y="44" width="22" height="7" rx="3.5" fill="#c9d6e8"/><rect x="24" y="62" width="52" height="11" rx="5.5" fill="#f2a81d"/></svg>' }
+];
+var TYPES = (window.__PAGE_DATA && window.__PAGE_DATA.types && window.__PAGE_DATA.types.length) ? window.__PAGE_DATA.types : DEFAULT_TYPES;
+var DURATIONS = [
+  { label:"৭ দিন", big:"৭", unit:"দিন", days:7, off:0 },
+  { label:"১৫ দিন", big:"১৫", unit:"দিন", days:15, off:10 },
+  { label:"১ মাস", big:"১", unit:"মাস", days:30, off:20 },
+  { label:"২ মাস", big:"২", unit:"মাস", days:60, off:25 },
+  { label:"৩ মাস", big:"৩", unit:"মাস", days:90, off:30 }
+];
+var PERDAY = [
+  {label:"দিনে ১টা", big:"১টা", n:1},
+  {label:"দিনে ২টা", big:"২টা", n:2},
+  {label:"দিনে ৩টা", big:"৩টা", n:3}
+];
+/* প্রথমে সব শূন্য: ধরন বাছা হয়নি, মিনিট ০, দাম ৳০।
+   ধরন বাছলেই ওই ধরনের সর্বনিম্ন মিনিট হ্যান্ডেলে নিজে নিজে বসে,
+   আর সর্বনিম্নের দামটাই প্রথম দাম। তারপর হ্যান্ডেল ডানদিকে টানলে
+   মিনিট বাড়ে, সাথে বাড়তি প্রতি মিনিটের হারে দামও বাড়ে —
+   ধরন অনুযায়ী সর্বনিম্ন মিনিট আর বাড়তি মিনিটের দাম আলাদা। */
+var sel = { type:null, minutes:0, dur:DURATIONS[2], perday:PERDAY[0] };
+var MAX_MINUTES = 60;
+function perVideoPrice(){
+  if (!sel.type) return 0;
+  return sel.type.price + Math.max(0, sel.minutes - sel.type.min) * sel.type.rate;
+}
+
+TYPES.forEach(function(t, idx){
+  var b = document.createElement("div");
+  b.className = "sample";
+  var safeT = safeThumb(t.thumb);
+  var safeV = safeVideo(t.video);
+  var scene = (DEFAULT_TYPES[idx] && DEFAULT_TYPES[idx].scene) || '<svg viewBox="0 0 100 134" preserveAspectRatio="none" style="width:100%;height:100%"><rect width="100" height="134" fill="#0b6e3f"/><circle cx="50" cy="52" r="24" fill="#f2a81d" opacity=".9"/></svg>';
+  /* ডেমো ভিডিও নিচে, থাম্বনেইল তার উপরে — প্লে চাপলে থাম্বনেইল
+     সরে গিয়ে ভিডিওটা এই কার্ডের ভেতরেই চলে */
+  /* আঁকা ছবিটা সবসময় নিচে থাকে — থাম্বনেইল/ভিডিও লোড না হলে
+     কার্ডটা খালি/ভাঙা দেখায় না */
+  var media = '<div class="scene">' + scene + '</div>';
+  if (safeV)
+    media += '<video class="demo-video" src="' + esc(safeV) +
+      '" preload="metadata" playsinline></video>';
+  if (safeT) media += '<img class="thumb" src="' + esc(safeT) + '" alt="">';
+  b.innerHTML =
+    '<div class="phone">' + media +
+    '<button class="play" type="button" aria-pressed="false" aria-label="' +
+    esc(t.name) + (safeV ? " — ডেমো ভিডিও চালান" : " — এই ভিডিওটা বাছুন") + '">' +
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="#0b6e3f"><path d="M6 3l16 9-16 9z"/></svg></button>' +
+    (safeV ? '<span class="vprog"></span>' : "") +
+    '</div>' +
+    '<div class="name">' + esc(t.name) + '</div>' +
+    '<div class="price">' + taka(t.price) + '</div>';
+  function selectCard(){
+    var already = sel.type === t;
+    sel.type = t;
+    document.querySelectorAll(".sample").forEach(function(s){
+      s.classList.remove("sel");
+      var pb = s.querySelector(".play");
+      if (pb) pb.setAttribute("aria-pressed","false");
+    });
+    b.classList.add("sel");
+    b.querySelector(".play").setAttribute("aria-pressed","true");
+    el("samples").classList.remove("pulse");
+    if (already){
+      /* একই কার্ডে আবার ট্যাপ / ডেমো আবার চালালে বসানো মিনিট
+         রিসেট হবে না */
+      if (sel.minutes < t.min){ sel.minutes = t.min; }
+      update();
+      return;
+    }
+    animateMinutesTo(t.min);
+  }
+  b.addEventListener("click", selectCard);
+  var phone = b.querySelector(".phone");
+  var video = b.querySelector("video.demo-video");
+  var playBtn = b.querySelector(".play");
+  var thumbImg = b.querySelector("img.thumb");
+  if (thumbImg)
+    thumbImg.addEventListener("error", function(){ thumbImg.remove(); });
+  if (video){
+    var prog = b.querySelector(".vprog");
+    video.addEventListener("error", function(){
+      /* ভিডিও চললে না থাম্বনেইল/আঁকা ছবিটাই ফিরে আসে, কালো বাক্স থাকে না */
+      phone.classList.remove("started", "playing");
+      video.remove();
+    }, true);
+    video.addEventListener("loadedmetadata", function(){
+      if (!thumbImg && video.paused && video.duration > 0.2){
+        try{ video.currentTime = 0.1; }catch(err){}
+      }
+    });
+    video.addEventListener("timeupdate", function(){
+      if (prog && video.duration)
+        prog.style.width = (video.currentTime / video.duration * 100) + "%";
+    });
+    video.addEventListener("ended", function(){
+      phone.classList.remove("started", "playing");
+      if (prog) prog.style.width = "0";
+    });
+    playBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      selectCard();
+      document.querySelectorAll("video.demo-video").forEach(function(o){
+        if (o !== video && !o.paused){
+          o.pause();
+          var op = o.closest(".phone");
+          if (op) op.classList.remove("playing");
+        }
+      });
+      phone.classList.add("started", "playing");
+      video.play().catch(function(){
+        phone.classList.remove("started", "playing");
+      });
+    });
+    /* ভিডিওতে ট্যাপ করলেই থামে/চলে */
+    video.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (!video.paused){
+        video.pause();
+        phone.classList.remove("playing");
+      } else if (phone.classList.contains("started")){
+        selectCard();
+        phone.classList.add("playing");
+        video.play().catch(function(){
+          phone.classList.remove("started", "playing");
+        });
+      }
+    });
+    /* কার্ড স্ক্রিনের বাইরে গেলে ডেমো নিজে নিজে থামে —
+       ফর্ম ভরার সময় শব্দ চলতে থাকে না */
+    if ("IntersectionObserver" in window){
+      new IntersectionObserver(function(entries){
+        if (!entries[0].isIntersecting && !video.paused){
+          video.pause();
+          phone.classList.remove("playing");
+        }
+      }, {threshold:0}).observe(phone);
+    }
+  } else {
+    playBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      selectCard();
+    });
+  }
+  el("samples").appendChild(b);
+});
+if (TYPES.some(function(t){ return !!safeVideo(t.video); })){
+  var demoNote = document.createElement("p");
+  demoNote.className = "demo-note";
+  demoNote.innerHTML = "প্লে বাটনে চাপ দিলে <b>ডেমো ভিডিও এখানেই চলবে</b>";
+  el("samples").after(demoNote);
+}
+
+function chipGroup(id, items, labelFn, subFn, isSel, onPick){
+  items.forEach(function(it){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (isSel(it) ? " sel" : "");
+    b.setAttribute("aria-pressed", isSel(it) ? "true" : "false");
+    b.innerHTML = labelFn(it) + (subFn && subFn(it) ? "<small>" + subFn(it) + "</small>" : "");
+    b.addEventListener("click", function(){
+      onPick(it);
+      b.parentNode.querySelectorAll(".chip").forEach(function(c){
+        c.classList.remove("sel"); c.setAttribute("aria-pressed","false"); });
+      b.classList.add("sel"); b.setAttribute("aria-pressed","true");
+      update();
+    });
+    el(id).appendChild(b);
+  });
+}
+chipGroup("durations", DURATIONS,
+  function(d){ return '<span class="dur-big">' + d.big + '</span>' +
+    '<span class="dur-unit">' + d.unit + '</span>'; },
+  function(d){ return d.off ? bn(d.off) + "% ছাড়" : ""; },
+  function(d){ return d===sel.dur; }, function(d){ sel.dur=d; });
+chipGroup("perday", PERDAY,
+  function(p){
+    var dots = "";
+    for (var i = 0; i < p.n; i++) dots += "<i></i>";
+    return '<span class="per-big">' + p.big + '</span>' +
+      '<span class="per-unit">প্রতিদিন</span>' +
+      '<span class="play-dots" aria-hidden="true">' + dots + '</span>';
+  }, null,
+  function(p){ return p===sel.perday; }, function(p){ sel.perday=p; });
+
+function calc(){
+  var videos = sel.dur.days * sel.perday.n;
+  var gross = videos * perVideoPrice();
+  var total = Math.round(gross * (100 - sel.dur.off) / 100);
+  return { videos:videos, total:total };
+}
+function update(){
+  var c = calc();
+  el("bar-label").textContent = sel.type
+    ? sel.type.name + " · " + bn(sel.minutes) + " মিনিট · " + sel.dur.label +
+      " · মোট " + bn(c.videos) + "টা ভিডিও"
+    : "আগে ভিডিওর ধরন বাছুন";
+  el("bar-total").textContent = taka(c.total);
+  updateMinuteUI();
+  if (typeof refreshOrderLink === "function") refreshOrderLink();
+}
+
+/* মিনিটের ক্যালকুলেটর: হ্যান্ডেল, ডিসপ্লে, হিসাবের লাইন একসাথে নড়ে */
+var slider = el("minute-range"), minuteBox = el("minute-box");
+var VIEWS_PER_MINUTE = 41667 / 60;
+var animatingMinutes = false, animateToken = 0;
+function updateMinuteUI(){
+  var t = sel.type, m = sel.minutes;
+  slider.value = m;
+  slider.disabled = false;
+  slider.setAttribute("aria-disabled", t ? "false" : "true");
+  slider.style.setProperty("--fill", (m / MAX_MINUTES * 100) + "%");
+  slider.style.setProperty("--minpct", (t ? t.min / MAX_MINUTES * 100 : 0) + "%");
+  minuteBox.classList.toggle("ready", !!t);
+  el("calc-minutes").textContent = bn(m) + " মিনিট";
+  el("calc-price").textContent = taka(perVideoPrice());
+  slider.setAttribute("aria-valuetext",
+    bn(m) + " মিনিট, প্রতি ভিডিওর দাম " + taka(perVideoPrice()));
+}
+/* ধরন বাছলে হ্যান্ডেল নিজে নিজে সর্বনিম্ন মিনিটে গিয়ে থামে,
+   সংখ্যা আর দাম গুনতে গুনতে ওঠে (উপরের লাইভ বক্সেও যোগ হয়) */
+function animateMinutesTo(target){
+  var token = ++animateToken;
+  var from = sel.minutes;
+  minuteBox.classList.remove("flash");
+  void minuteBox.offsetWidth;
+  minuteBox.classList.add("flash");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || from === target){
+    sel.minutes = target;
+    update();
+    slider.dispatchEvent(new Event("input"));
+    return;
+  }
+  animatingMinutes = true;
+  var start = null, dur = 650;
+  function step(now){
+    if (token !== animateToken) return; /* নতুন বাছাই এলে পুরোনো অ্যানিমেশন থামে */
+    if (start === null) start = now;
+    var p = Math.min(1, (now - start) / dur);
+    var eased = 1 - Math.pow(1 - p, 3);
+    sel.minutes = Math.round(from + (target - from) * eased);
+    update();
+    slider.dispatchEvent(new Event("input"));
+    if (p < 1) requestAnimationFrame(step);
+    else { animatingMinutes = false; sel.minutes = target; update(); }
+  }
+  requestAnimationFrame(step);
+}
+slider.addEventListener("input", function(){
+  if (animatingMinutes) return;
+  if (!sel.type){
+    /* ধরন বাছা না হলে হ্যান্ডেল নড়বে না — ০-তেই ফিরে যাবে */
+    slider.value = 0;
+    sel.minutes = 0;
+    updateMinuteUI();
+    return;
+  }
+  /* সর্বনিম্নের নিচে টানলে হ্যান্ডেল সর্বনিম্নেই আটকে থাকে */
+  sel.minutes = Math.max(sel.type.min, Math.min(MAX_MINUTES, +slider.value));
+  update();
+});
+minuteBox.addEventListener("click", function(){
+  if (!sel.type){
+    var samples = el("samples");
+    samples.classList.remove("pulse");
+    void samples.offsetWidth;
+    samples.classList.add("pulse");
+    samples.scrollIntoView({behavior:"smooth", block:"center"});
+    showToast("আগে ১ নম্বরে ভিডিওর ধরন বাছুন", true);
+  }
+});
+update();
+
+/* প্রতিশ্রুতির লাইন: যেকোনো ফোনেই ঠিক দুই লাইন — লম্বা লাইনটা
+   স্ক্রিনের প্রস্থে না ধরলে ফন্ট নিজে নিজে একটু ছোট হয়ে ধরে যায়,
+   ধরলে যত বড় সম্ভব (সর্বোচ্চ ২৩px) তত বড়ই থাকে। */
+(function(){
+  var p = el("promise-text");
+  if (!p) return;
+  var lines = p.querySelectorAll(".pline");
+  function fit(){
+    var size = 23;
+    p.style.fontSize = size + "px";
+    var avail = p.clientWidth;
+    while (size > 11){
+      var widest = 0;
+      lines.forEach(function(l){ widest = Math.max(widest, l.scrollWidth); });
+      if (widest <= avail) break;
+      size -= 0.5;
+      p.style.fontSize = size + "px";
+    }
+  }
+  fit();
+  window.addEventListener("resize", fit);
+  window.addEventListener("orientationchange", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+
+/* নম্বর যেভাবেই লেখা হোক — বাংলা সংখ্যা, +880, স্পেস/ড্যাশসহ —
+   সবই 01XXXXXXXXX আকারে নেওয়া হয়, যাতে ঠিক নম্বর দিলেও
+   অর্ডার আটকে না যায় */
+function normalizePhone(v){
+  var digits = String(v || "").replace(/[০-৯]/g, function(d){
+    return String("০১২৩৪৫৬৭৮৯".indexOf(d));
+  }).replace(/[^0-9]/g, "");
+  if (digits.indexOf("00880") === 0) digits = "0" + digits.slice(5);
+  else if (digits.indexOf("880") === 0) digits = "0" + digits.slice(3);
+  return digits;
+}
+function phoneIsOk(){ return /^01[3-9][0-9]{8}$/.test(normalizePhone(el("f-phone").value)); }
+function orderReady(){
+  return !!sel.type && !!el("f-name").value.trim() && phoneIsOk();
+}
+/* ফর্মের "অর্ডারের বিস্তারিত" ঘরে যাবে পুরো হিসাবটা */
+function buildOrderDetails(){
+  var c = calc();
+  var lines = [
+    "ভিডিওর ধরন: " + sel.type.name,
+    "প্রতি ভিডিও: " + bn(sel.minutes) + " মিনিট · " + taka(perVideoPrice()),
+    "মেয়াদ: " + sel.dur.label + (sel.dur.off ? " (" + bn(sel.dur.off) + "% ছাড়)" : ""),
+    "প্রতিদিন: " + sel.perday.label.replace("দিনে ", "") + " (মোট " + bn(c.videos) + "টা ভিডিও)",
+    "মোট টাকা: " + taka(c.total)
+  ];
+  return lines.join("\n");
+}
+function buildMessage(){
+  var lines = [
+    "নাম: " + el("f-name").value.trim(),
+    "হোয়াটসঅ্যাপ: " + bn(normalizePhone(el("f-phone").value))
+  ];
+  var area = el("f-area").value.trim();
+  if (area) lines.push("ঠিকানা: " + area);
+  lines.push("——————————", buildOrderDetails());
+  var details = el("f-details").value.trim();
+  if (details) lines.push("——————————", "আর কিছু: " + details);
+  return lines.join("\n");
+}
+
+/* অর্ডার জমা হয় গুগল ফর্মে — কাস্টমারকে আলাদা করে ফর্ম পূরণ
+   করতে হয় না, পেজের তথ্যই সরাসরি ফর্মের ঘরে ঘরে বসে যায়।
+   হটলাইন বাটন আগের মতোই হোয়াটসঅ্যাপে যায়। */
+var ORDER_FORM_ACTION =
+  "https://docs.google.com/forms/d/e/1FAIpQLSfSm83vZJ-lMgiV6XmYyCybBfFDBvjthcgunxvrXoOrjKV5Tw/formResponse";
+var ORDER_FORM_ENTRIES = {
+  name:"entry.1417845205",       /* ১) নাম */
+  phone:"entry.767702152",       /* ২) WhatsApp নম্বর */
+  area:"entry.948505483",        /* ৩) ঠিকানা */
+  details:"entry.1358324935",    /* ৪) অর্ডারের বিস্তারিত */
+  extra:"entry.1399727774"       /* ৫) আর কিছু বলতে চান? */
+};
+var submittingOrder = false, orderSubmitted = false;
+function setOrderBtn(state){
+  var btn = el("order-btn"), txt = el("order-btn-text");
+  if (state === "sending"){ btn.disabled = true; txt.textContent = "জমা হচ্ছে…"; }
+  else if (state === "done"){ btn.disabled = true; txt.textContent = "অর্ডার জমা হয়েছে ✓"; }
+  else { btn.disabled = false; txt.textContent = "অর্ডার পাঠান"; }
+}
+function refreshOrderLink(){
+  if (orderReady()) el("wa-text").textContent = buildMessage();
+  /* জমা হওয়ার পর কিছু বদলালে আবার অর্ডার পাঠানো যাবে */
+  if (orderSubmitted && !submittingOrder){
+    orderSubmitted = false;
+    setOrderBtn("ready");
+  }
+}
+function submitOrder(){
+  if (submittingOrder || orderSubmitted) return;
+  submittingOrder = true;
+  setOrderBtn("sending");
+  el("wa-text").textContent = buildMessage();
+  var body = new URLSearchParams();
+  body.append(ORDER_FORM_ENTRIES.name, el("f-name").value.trim());
+  body.append(ORDER_FORM_ENTRIES.phone, normalizePhone(el("f-phone").value));
+  body.append(ORDER_FORM_ENTRIES.area, el("f-area").value.trim());
+  body.append(ORDER_FORM_ENTRIES.details, buildOrderDetails());
+  body.append(ORDER_FORM_ENTRIES.extra, el("f-details").value.trim());
+  var controller = ("AbortController" in window) ? new AbortController() : null;
+  var timer = setTimeout(function(){
+    if (controller) controller.abort();
+  }, 20000);
+  fetch(ORDER_FORM_ACTION, { method:"POST", mode:"no-cors", body:body,
+      signal: controller ? controller.signal : undefined })
+    .then(function(){
+      clearTimeout(timer);
+      submittingOrder = false;
+      orderSubmitted = true;
+      setOrderBtn("done");
+      el("msg-preview").classList.add("show");
+      el("preview-note").textContent =
+        "অর্ডার জমা হয়েছে ✓ আমরা আপনার হোয়াটসঅ্যাপ নম্বরে যোগাযোগ করব।";
+      showToast("অর্ডার জমা হয়েছে ✓", false);
+      setTimeout(function(){
+        el("msg-preview").scrollIntoView({behavior:"smooth", block:"center"});
+      }, 350);
+    })
+    .catch(function(){
+      clearTimeout(timer);
+      submittingOrder = false;
+      setOrderBtn("ready");
+      el("msg-preview").classList.add("show");
+      el("preview-note").textContent =
+        "জমা হয়নি — ইন্টারনেট দেখে আবার অর্ডার বাটনে চাপ দিন, অথবা হটলাইনে যোগাযোগ করুন।";
+      showToast("অর্ডার জমা হয়নি — আবার চেষ্টা করুন", true);
+      setTimeout(function(){
+        el("msg-preview").scrollIntoView({behavior:"smooth", block:"center"});
+      }, 350);
+    });
+}
+["f-name","f-phone","f-area","f-details"].forEach(function(id){
+  el(id).addEventListener("input", function(){
+    el(id).classList.remove("err");
+    el(id).removeAttribute("aria-invalid");
+    if (id === "f-name") el("e-name").classList.remove("show");
+    if (id === "f-phone") el("e-phone").classList.remove("show");
+    refreshOrderLink();
+  });
+  if (id !== "f-details"){
+    el(id).addEventListener("keydown", function(e){
+      if (e.key === "Enter"){
+        e.preventDefault();
+        el("order-btn").click();
+      }
+    });
+  }
+});
+var toastTimer = null;
+function showToast(text, isErr){
+  var t = el("order-toast");
+  t.textContent = text;
+  t.classList.toggle("err", !!isErr);
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 4200);
+}
+/* হোয়াটসঅ্যাপ খোলা: নতুন ট্যাব আটকে গেলে (ফেসবুক/অ্যাপের ভেতরের
+   ব্রাউজারে হয়) একই পেজ থেকেই খুলে দেওয়া হয়, যাতে ট্যাপে
+   কিছুই না হওয়ার ঘটনা না ঘটে */
+function openWhatsApp(url){
+  var w = null;
+  try { w = window.open(url, "_blank"); } catch (err) { w = null; }
+  if (!w) window.location.assign(url);
+}
+function validateOrder(){
+  if (!sel.type){
+    showToast("আগে ১ নম্বরে ভিডিওর ধরন বাছুন", true);
+    var samples = el("samples");
+    samples.classList.remove("pulse");
+    void samples.offsetWidth;
+    samples.classList.add("pulse");
+    samples.scrollIntoView({behavior:"smooth", block:"center"});
+    return false;
+  }
+  var name = el("f-name").value.trim();
+  var phoneOk = phoneIsOk();
+  el("f-name").classList.toggle("err", !name);
+  el("f-name").setAttribute("aria-invalid", name ? "false" : "true");
+  el("e-name").classList.toggle("show", !name);
+  el("f-phone").classList.toggle("err", !phoneOk);
+  el("f-phone").setAttribute("aria-invalid", phoneOk ? "false" : "true");
+  el("e-phone").classList.toggle("show", !phoneOk);
+  if (!name || !phoneOk){
+    showToast(!name ? "আপনার নামটা লিখুন" : "সঠিক হোয়াটসঅ্যাপ নম্বর দিন (১১ সংখ্যা)", true);
+    var missing = !name ? el("f-name") : el("f-phone");
+    missing.scrollIntoView({behavior:"smooth", block:"center"});
+    setTimeout(function(){ try { missing.focus({preventScroll:true}); } catch (err) { missing.focus(); } }, 450);
+    return false;
+  }
+  return true;
+}
+el("order-btn").addEventListener("click", function(){
+  if (!validateOrder()) return;
+  submitOrder();
+});
+refreshOrderLink();
+
+el("copy-btn").addEventListener("click", function(){
+  var btn = el("copy-btn");
+  function done(ok){
+    btn.textContent = ok ? "কপি হয়ে গেছে ✓" : "কপি হয়নি — অর্ডারটা চেপে ধরে কপি করুন";
+    setTimeout(function(){ btn.textContent = "অর্ডারটা কপি করে রাখুন"; }, 2600);
+  }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = el("wa-text").textContent;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) {}
+    ta.remove();
+    done(ok);
+  }
+  if (!el("wa-text").textContent){ done(false); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(el("wa-text").textContent)
+      .then(function(){ done(true); }, fallback);
+  } else { fallback(); }
+});
+
+/* লাইভ গণনা: মোট ভিউ প্রতি ঘণ্টায় +৪১,৬৬৭ হারে বাড়তেই থাকে
+   (১০ লাখ ভিউ ≈ ৳১০,০০০, অর্থাৎ প্রতি ১০০ ভিউতে ৳১)।
+   ভিউয়ের ৬০% ফেসবুকে, ৪০% ইউটিউবে দেখায়।
+   আয় একটানা বাড়ে না — মূল হিসাবের আশপাশে কয়েক টাকা করে
+   বাড়ে-কমে, বাড়ে-কমে ওঠানামা করে।
+   নিচের মিনিটের হ্যান্ডেল ডানদিকে টানলে মিনিট বাড়ে, আর সেই
+   মিনিটের ভিউ ও টাকা উপরের ফেসবুক-ইউটিউব বক্সে লাইভ যোগ হয়;
+   বাঁদিকে টানলে কমে যায়। ৬০ মিনিটে +৪১,৬৬৭ ভিউ ≈ +৳৪১৭। */
+(function(){
+  var fbViewsEl = el("fb-views"), ytViewsEl = el("yt-views");
+  var fbTakaEl = el("fb-taka"), ytTakaEl = el("yt-taka");
+  var board = el("earn-board");
+  var START_VIEWS = 999000;
+  var VIEWS_PER_HOUR = 41667;
+  var VIEWS_PER_MINUTE = VIEWS_PER_HOUR / 60;
+  var incomeOffset = 0; /* আয়ের ওঠানামা: মূল হিসাব থেকে ±৪৮ টাকার মধ্যে */
+  var baseViews = START_VIEWS; /* লাইভ গণনার ভিউ, হ্যান্ডেলের মিনিট ছাড়া */
+  var sliderMinutes = 0;
+  function totalViews(){ return baseViews + sliderMinutes * VIEWS_PER_MINUTE; }
+  function render(){
+    var views = totalViews();
+    var fbViews = Math.floor(views * 0.6);
+    var ytViews = Math.floor(views) - fbViews;
+    var fbOffset = Math.round(incomeOffset * 0.6);
+    fbViewsEl.textContent = bn(fbViews.toLocaleString("en-IN"));
+    ytViewsEl.textContent = bn(ytViews.toLocaleString("en-IN"));
+    fbTakaEl.textContent = taka(Math.floor(fbViews / 100) + fbOffset);
+    ytTakaEl.textContent = taka(Math.floor(ytViews / 100) + (incomeOffset - fbOffset));
+  }
+  function updateSlider(){
+    sliderMinutes = +slider.value;
+    render();
+  }
+  slider.addEventListener("input", updateSlider);
+  function setDragging(on){
+    board.classList.toggle("dragging", on);
+    minuteBox.classList.toggle("dragging", on);
+  }
+  slider.addEventListener("pointerdown", function(){ setDragging(true); });
+  window.addEventListener("pointerup", function(){ setDragging(false); });
+  window.addEventListener("pointercancel", function(){ setDragging(false); });
+  slider.addEventListener("blur", function(){ setDragging(false); });
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    baseViews = 1000000;
+    updateSlider();
+    return;
+  }
+  var start = null, lastShown = -1, lastStep = 0;
+  function frame(now){
+    if (start === null) start = now;
+    var elapsed = now - start;
+    baseViews = START_VIEWS + elapsed / 3600000 * VIEWS_PER_HOUR;
+    var stepped = false;
+    if (elapsed - lastStep >= 850){
+      /* প্রতি ~০.৯ সেকেন্ডে আয় কয়েক টাকা বাড়ে বা কমে;
+         বেশি ওপরে উঠলে নিচের দিকে, বেশি নিচে নামলে ওপরের দিকে টানে */
+      lastStep = elapsed;
+      var delta = Math.round(Math.random() * 17) - 8; /* −৮ … +৯ টাকা */
+      if (incomeOffset > 34) delta -= 7;
+      else if (incomeOffset < -34) delta += 7;
+      if (delta === 0) delta = incomeOffset > 0 ? -3 : 3;
+      incomeOffset = Math.max(-48, Math.min(48, incomeOffset + delta));
+      stepped = true;
+    }
+    if (stepped || Math.floor(totalViews()) !== lastShown){
+      lastShown = Math.floor(totalViews());
+      render();
+    }
+    requestAnimationFrame(frame);
+  }
+  updateSlider();
+  requestAnimationFrame(frame);
+})();
+
+/* হটলাইন বল টেনে সরানো: আঙুল/মাউস দিয়ে ধরে স্ক্রিনের যেখানে
+   খুশি নেওয়া যায়, ছেড়ে দিলে ঠিক সেখানেই থাকে (স্ক্রিনের বাইরে
+   যাবে না)। টেনে সরালে হোয়াটসঅ্যাপ খুলবে না — শুধু ট্যাপ/ক্লিক
+   করলেই খুলবে। পেজ স্ক্রল করলেও বলটা স্ক্রিনেই ভেসে থাকে। */
+(function(){
+  var ball = el("hotline-ball");
+  if (!ball) return;
+  var MARGIN = 10;
+  var dragging = false, moved = false, suppressClick = false, placed = false;
+  var pointerId = null, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+  function place(left, top){
+    placed = true;
+    var maxLeft = window.innerWidth - ball.offsetWidth - MARGIN;
+    var maxTop = window.innerHeight - ball.offsetHeight - MARGIN;
+    ball.style.left = Math.max(MARGIN, Math.min(left, maxLeft)) + "px";
+    ball.style.top = Math.max(MARGIN, Math.min(top, maxTop)) + "px";
+    ball.style.right = "auto";
+    ball.style.bottom = "auto";
+  }
+  /* বলটা নিজে না সরানো পর্যন্ত CSS-এর জায়গাতেই থাকে (ডানদিকে,
+     নিচের বারের ওপরে) — কিবোর্ড/স্ক্রিন বদলালে নিজে নিজে সরে না */
+  ball.addEventListener("pointerdown", function(e){
+    if (e.button !== undefined && e.button > 0) return;
+    pointerId = e.pointerId;
+    dragging = true;
+    moved = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    var r = ball.getBoundingClientRect();
+    origLeft = r.left;
+    origTop = r.top;
+    /* পয়েন্টার ধরা (capture) হয় না — নাহলে কিছু ফোনে ক্লিকটাই
+       আটকে গিয়ে হোয়াটসঅ্যাপ খোলে না। টানার হিসাব window-তে শোনা
+       হয়, যাতে আঙুল দ্রুত সরলেও টানাটা হারিয়ে না যায়। */
+  });
+  window.addEventListener("pointermove", function(e){
+    if (!dragging || e.pointerId !== pointerId) return;
+    var dx = e.clientX - startX, dy = e.clientY - startY;
+    if (!moved && Math.hypot(dx, dy) > 10){
+      moved = true;
+      ball.classList.add("dragging");
+    }
+    if (moved){
+      e.preventDefault();
+      place(origLeft + dx, origTop + dy);
+    }
+  }, {passive:false});
+  function endDrag(e){
+    if (!dragging || (e.pointerId !== undefined && e.pointerId !== pointerId)) return;
+    dragging = false;
+    pointerId = null;
+    ball.classList.remove("dragging");
+    if (moved){
+      /* টেনে সরানো শেষের ক্লিকটা আটকানো, যাতে হোয়াটসঅ্যাপ না খোলে */
+      suppressClick = true;
+      setTimeout(function(){ suppressClick = false; }, 350);
+    }
+    moved = false;
+  }
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+  ball.addEventListener("click", function(e){
+    e.preventDefault();
+    if (suppressClick){
+      e.stopPropagation();
+      suppressClick = false;
+      return;
+    }
+    openWhatsApp(ball.href);
+  });
+  ball.addEventListener("dragstart", function(e){ e.preventDefault(); });
+  /* অর্ডারের মেসেজটা স্ক্রিনে এলে বলটা সরে থাকে — মেসেজের ওপরে
+     উঠে পাঠানোর বাটনে ডিস্টার্ব করবে না; ওপরে উঠলেই আবার আসে */
+  var preview = el("msg-preview");
+  if (preview && "IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      ball.classList.toggle("hidden", entries[0].isIntersecting);
+    }, {threshold: 0.05}).observe(preview);
+  }
+  /* স্ক্রিন ঘোরালে/আকার বদলালে বলটা স্ক্রিনের ভেতরেই রাখা */
+  var lastWidth = window.innerWidth;
+  window.addEventListener("resize", function(){
+    /* কিবোর্ড খুললে শুধু উচ্চতা বদলায় — তখন বলটা নাড়ানো হয় না,
+       নাহলে কিবোর্ড বন্ধের পর বলটা মাঝস্ক্রিনে আটকে থাকত */
+    if (!placed || window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    var r = ball.getBoundingClientRect();
+    place(r.left, r.top);
+  });
+  window.addEventListener("orientationchange", function(){
+    if (!placed) return;
+    setTimeout(function(){
+      lastWidth = window.innerWidth;
+      var r = ball.getBoundingClientRect();
+      place(r.left, r.top);
+    }, 250);
+  });
+})();
+}
+</script>
+</body>
+</html>
