@@ -642,8 +642,10 @@ body.mode-real #editor{display:none}
   box-shadow:0 8px 18px rgba(31,170,85,.4)}
 .ed-open:active{transform:scale(.97)}
 /* কাস্টমারের পেজে এডিটরে যাওয়ার কোনো বাটন নেই। মালিক নিজে
-   এডিটরে ফিরতে বড় শিরোনামে পরপর ৫ বার ট্যাপ করেন — পেজে
-   এর কোনো লেখা বা ইঙ্গিত থাকে না। */
+   এডিটরে ফিরতে বড় শিরোনামে পরপর ৫ বার ট্যাপ করেন, তারপর
+   পাসওয়ার্ড দিলে এডিটর খোলে — পেজে এর কোনো লেখা বা ইঙ্গিত
+   থাকে না। পাসওয়ার্ড পেজের ভেতরেই বসানো, তাই যেকোনো ফোনে
+   লিংক খুললেই একই পাসওয়ার্ডে এডিটর খুলবে। */
 #page-title{-webkit-user-select:none;user-select:none;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @media(max-width:480px){
@@ -754,6 +756,48 @@ body.mode-editor{background:linear-gradient(180deg,var(--green-soft) 0,var(--bg)
   .ed-badges{margin-left:0;width:100%}
   .ed-card-actions .ed-btn{font-size:14.5px;padding:9px 12px}
 }
+
+/* ===== পাসওয়ার্ডের বাক্স — শিরোনামে ৫ ট্যাপের পর আসে,
+   ঠিক পাসওয়ার্ড দিলেই এডিটর খোলে ===== */
+body.pw-locked{overflow:hidden}
+body.pw-locked #editor,body.pw-locked .ed-bar{visibility:hidden}
+.pw-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;
+  padding:18px;background:rgba(8,28,17,.62);
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.pw-overlay[hidden]{display:none}
+.pw-card{width:min(380px,100%);background:var(--card);color:var(--ink);
+  border:1.5px solid var(--line);border-radius:24px;padding:26px 22px 20px;
+  text-align:center;box-shadow:0 22px 48px rgba(0,0,0,.38)}
+.pw-lock{width:62px;height:62px;margin:0 auto 12px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;
+  background:linear-gradient(150deg,#17a75c,#0b6e3f 62%,#085c34);
+  box-shadow:0 10px 22px rgba(11,110,63,.4),inset 0 1px 2px rgba(255,255,255,.45)}
+.pw-card h2{justify-content:center;font-size:22px;margin:0 0 4px}
+.pw-card p{color:var(--muted);font-size:15px;margin:0 0 16px;line-height:1.55}
+.pw-input{width:100%;min-height:62px;text-align:center;font-size:30px;font-weight:700;
+  letter-spacing:.45em;text-indent:.45em;border-radius:16px;background:var(--bg);
+  font-variant-numeric:tabular-nums}
+.pw-input::placeholder{color:var(--muted);opacity:.55}
+.pw-input.err{border-color:var(--red);box-shadow:0 0 0 4px rgba(192,57,43,.14)}
+.pw-err{color:var(--red);font-size:14.5px;font-weight:700;margin:9px 0 0;display:none}
+.pw-err.show{display:block}
+.pw-actions{display:flex;gap:10px;margin-top:16px}
+.pw-open{flex:1;border:none;border-radius:999px;padding:14px 20px;min-height:54px;
+  background:linear-gradient(150deg,#25d366,#1faa55 62%,#128c4a);color:#fff;
+  font-size:17.5px;font-weight:700;box-shadow:0 8px 18px rgba(31,170,85,.4)}
+.pw-open:active{transform:scale(.98)}
+.pw-cancel{flex:none;border:2px solid var(--line);background:transparent;
+  color:var(--muted);border-radius:999px;padding:14px 20px;min-height:54px;
+  font-size:16px;font-weight:700}
+.pw-cancel:active{transform:scale(.98)}
+@media (prefers-reduced-motion:no-preference){
+  .pw-card{animation:pwPop .22s ease-out}
+  @keyframes pwPop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+  .pw-card.shake{animation:pwShake .4s ease}
+  @keyframes pwShake{0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-9px)}40%{transform:translateX(9px)}
+    60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+}
 </style>
 </head>
 <body>
@@ -767,7 +811,7 @@ body.mode-editor{background:linear-gradient(180deg,var(--green-soft) 0,var(--bg)
         <span class="ed-hero-ver">VIDEO ORDER · EDITOR</span>
       </div>
       <h1>এডিটর পেজ</h1>
-      <p>ডেমো ভিডিও, থাম্বনেইল, দাম আর মিনিট বসান — নিচে কাস্টমারকে পাঠানোর লিংক তৈরি হবে। ওই লিংকে ক্লিক করলেই সরাসরি অর্ডারের পেজ খুলবে, ডেমো ভিডিও কার্ডের ভেতরেই চলবে। কাস্টমারের পেজে এডিটর বাটন থাকবে না — নিজে ফিরতে অর্ডার পেজের বড় শিরোনামে পরপর ৫ বার ট্যাপ করুন।</p>
+      <p>ডেমো ভিডিও, থাম্বনেইল, দাম আর মিনিট বসান — নিচে কাস্টমারকে পাঠানোর লিংক তৈরি হবে। ওই লিংকে ক্লিক করলেই সরাসরি অর্ডারের পেজ খুলবে, ডেমো ভিডিও কার্ডের ভেতরেই চলবে। কাস্টমারের পেজে এডিটর বাটন থাকবে না — নিজে ফিরতে অর্ডার পেজের বড় শিরোনামে পরপর ৫ বার ট্যাপ করে পাসওয়ার্ড দিন। যেকোনো ফোনেই একই পাসওয়ার্ডে খুলবে।</p>
       <div class="ed-stats" aria-label="বর্তমান অবস্থা">
         <div class="ed-stat"><b id="ed-stat-cards">০</b><span>ভিডিওর কার্ড</span></div>
         <div class="ed-stat"><b id="ed-stat-videos">০</b><span>ডেমো ভিডিও বসানো</span></div>
@@ -996,6 +1040,26 @@ body.mode-editor{background:linear-gradient(180deg,var(--green-soft) 0,var(--bg)
 
 
 </div>
+
+<!-- পাসওয়ার্ডের বাক্স — শিরোনামে ৫ ট্যাপ করলে আসে -->
+<div class="pw-overlay" id="pw-overlay" hidden>
+  <form class="pw-card" id="pw-form" novalidate>
+    <div class="pw-lock" aria-hidden="true">
+      <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="#fff" stroke="none"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.7" fill="#0b6e3f" stroke="none"/></svg>
+    </div>
+    <h2>পাসওয়ার্ড দিন</h2>
+    <p>এডিটর পেজ খুলতে ৬ সংখ্যার পাসওয়ার্ডটা দিন</p>
+    <input class="pw-input" id="pw-input" type="password" inputmode="numeric"
+      pattern="[0-9০-৯]*" maxlength="6" autocomplete="off"
+      placeholder="••••••" aria-label="৬ সংখ্যার পাসওয়ার্ড">
+    <p class="pw-err" id="pw-err" role="alert">ভুল পাসওয়ার্ড — আবার চেষ্টা করুন</p>
+    <div class="pw-actions">
+      <button class="pw-open" type="submit">খুলুন</button>
+      <button class="pw-cancel" id="pw-cancel" type="button">বাতিল</button>
+    </div>
+  </form>
+</div>
+
 <script>
 /* কোন পেজ দেখাবে: সাধারণত অর্ডারের (রিয়েল) পেজ, শুধু #edit
    থাকলে এডিটর পেজ। এডিটরে বসানো সবকিছু লিংকের ভেতরেই থাকে। */
@@ -1102,7 +1166,8 @@ function esc(s){
 /* লিংক খুললেই সরাসরি অর্ডারের (রিয়েল) পেজ — কাস্টমার এডিটর
    দেখবেও না, ঢুকতেও পারবে না: ওই পেজে এডিটরের কোনো বাটন নেই,
    এডিটরের অংশটাই পেজ থেকে সরিয়ে দেওয়া হয়। এডিটর খুলবে শুধু
-   #edit থাকলে — মালিক বড় শিরোনামে পরপর ৫ বার ট্যাপ করলে সেটা বসে।
+   #edit থাকলে — মালিক বড় শিরোনামে পরপর ৫ বার ট্যাপ করে
+   পাসওয়ার্ড দিলে সেটা বসে।
    বসানো ডেটা লিংকের ?real=… বা #real=… অংশে থাকতে পারে। */
 var MODE = "real";
 (function(){
@@ -1134,7 +1199,7 @@ var MODE = "real";
   }
   /* এডিটরে ঢোকার পর ঠিকানা থেকে #edit অংশটা সরিয়ে দেওয়া হয় —
      নাহলে ওই ঠিকানা আবার খুললে/শেয়ার হলে এডিটরই দেখাত।
-     রিফ্রেশ করলে অর্ডারের পেজ আসবে, শিরোনামে ৫ ট্যাপে আবার এডিটর। */
+     রিফ্রেশ করলে অর্ডারের পেজ আসবে, শিরোনামে ৫ ট্যাপ + পাসওয়ার্ডে আবার এডিটর। */
   if ((MODE === "editor" && (h === "#edit" || h.indexOf("#edit=") === 0)) ||
       (MODE === "real" && h.indexOf("#ed-") === 0)){
     try { history.replaceState(null, "", location.pathname + location.search); }
@@ -1162,19 +1227,136 @@ var MODE = "real";
       });
     }
   }
+  /* ===== পাসওয়ার্ডের তালা =====
+     পাসওয়ার্ডটা পেজের ভেতরেই বসানো (সরাসরি লেখা নেই, মিলিয়ে
+     দেখার সংখ্যাটা আছে) — তাই যেকোনো ফোনে লিংক খুললেই একই
+     পাসওয়ার্ডে এডিটর খুলবে, আলাদা করে কিছু সেট করতে হবে না। */
+  var PW_CHECK = 3181010530;
+  function pwOk(v){
+    var h = 2166136261;
+    for (var i = 0; i < v.length; i++){
+      h ^= v.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return v.length === 6 && h === PW_CHECK;
+  }
+  var pwOverlay = document.getElementById("pw-overlay");
+  var pwForm = document.getElementById("pw-form");
+  var pwInput = document.getElementById("pw-input");
+  var pwErr = document.getElementById("pw-err");
+  var pwDone = null, pwCancel = null;
+  function pwClose(){
+    pwOverlay.hidden = true;
+    pwInput.value = "";
+    pwInput.classList.remove("err");
+    pwErr.classList.remove("show");
+    pwDone = null; pwCancel = null;
+  }
+  function pwAsk(onDone, onCancel){
+    pwDone = onDone; pwCancel = onCancel || null;
+    pwInput.value = "";
+    pwInput.classList.remove("err");
+    pwErr.classList.remove("show");
+    pwOverlay.hidden = false;
+    setTimeout(function(){ try { pwInput.focus(); } catch (e) {} }, 60);
+  }
+  function pwTry(){
+    var v = pwInput.value.replace(/[০-৯]/g, function(d){
+      return String("০১২৩৪৫৬৭৮৯".indexOf(d));
+    }).replace(/[^0-9]/g, "");
+    if (pwOk(v)){
+      var done = pwDone;
+      pwClose();
+      if (done) done();
+    } else {
+      pwErr.classList.add("show");
+      pwInput.classList.add("err");
+      pwInput.value = "";
+      var card = pwForm;
+      card.classList.remove("shake");
+      void card.offsetWidth;
+      card.classList.add("shake");
+      try { pwInput.focus(); } catch (e) {}
+    }
+  }
+  if (pwForm){
+    pwForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      pwTry();
+    });
+    pwInput.addEventListener("input", function(){
+      var v = pwInput.value.replace(/[০-৯]/g, function(d){
+        return String("০১২৩৪৫৬৭৮৯".indexOf(d));
+      }).replace(/[^0-9]/g, "").slice(0, 6);
+      if (pwInput.value !== v) pwInput.value = v;
+      pwInput.classList.remove("err");
+      pwErr.classList.remove("show");
+      /* ৬ সংখ্যা পুরো হলেই নিজে নিজে মিলিয়ে দেখে */
+      if (v.length === 6) setTimeout(pwTry, 140);
+    });
+    document.getElementById("pw-cancel").addEventListener("click", function(){
+      var cancel = pwCancel;
+      pwClose();
+      if (cancel) cancel();
+    });
+    pwOverlay.addEventListener("click", function(e){
+      if (e.target !== pwOverlay) return;
+      var cancel = pwCancel;
+      pwClose();
+      if (cancel) cancel();
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key !== "Escape" || pwOverlay.hidden) return;
+      var cancel = pwCancel;
+      pwClose();
+      if (cancel) cancel();
+    });
+  }
+
+  if (MODE === "editor"){
+    /* সরাসরি #edit লিংক খুললেও পাসওয়ার্ড ছাড়া এডিটর দেখা যাবে না।
+       শিরোনামে ট্যাপ করে পাসওয়ার্ড দিয়ে এলে দ্বিতীয়বার চাইবে না —
+       ওই একবারের অনুমতিটা শুধু এই ট্যাবেই থাকে, ব্যবহার হলেই মুছে যায়। */
+    var unlocked = false;
+    try {
+      unlocked = sessionStorage.getItem("vo-editor-unlocked") === "1";
+      sessionStorage.removeItem("vo-editor-unlocked");
+    } catch (e) {}
+    if (!unlocked){
+      document.body.classList.add("pw-locked");
+      pwAsk(function(){
+        document.body.classList.remove("pw-locked");
+      }, function(){
+        /* বাতিল করলে কাস্টমারের অর্ডার পেজে ফিরে যায় */
+        if (data) location.hash = "#real=" + encodeData(data);
+        else {
+          try { history.replaceState(null, "", location.pathname + location.search); }
+          catch (e) {}
+          location.reload();
+        }
+      });
+    }
+  }
+
   if (MODE === "real"){
     /* মালিকের লুকানো পথ: বড় শিরোনামে ২ সেকেন্ডের মধ্যে পরপর
-       ৫ বার ট্যাপ — ধীরে ধীরে ট্যাপ করলে এডিটর খুলবে না */
+       ৫ বার ট্যাপ — তারপর পাসওয়ার্ডের বাক্স আসে, ঠিক পাসওয়ার্ড
+       দিলেই এডিটর খোলে। ধীরে ধীরে ট্যাপ করলে কিছুই হবে না। */
     var titleEl = document.getElementById("page-title");
     if (titleEl){
       var taps = 0, firstTap = 0;
       titleEl.addEventListener("click", function(){
+        if (!pwOverlay.hidden) return;
         var now = Date.now();
         if (now - firstTap > 2000){ taps = 0; firstTap = now; }
         taps++;
         if (taps >= 5){
           taps = 0;
-          location.hash = data ? "#edit=" + encodeData(data) : "#edit";
+          pwAsk(function(){
+            try { sessionStorage.setItem("vo-editor-unlocked", "1"); }
+            catch (e) {}
+            location.hash = data ? "#edit=" + encodeData(data) : "#edit";
+          });
         }
       });
     }
