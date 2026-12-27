@@ -2505,14 +2505,61 @@ function safeThumb(v){
 }
 /* ডেমো ভিডিও দুইভাবে আসতে পারে: ওয়েবসাইটের নিজের ফোল্ডারের
    ফাইল (assets/…), অথবা এডিটর থেকে আপলোড করা ফাইল লিংকের
-   ভেতরে বসানো — শুধু নিরাপদ ভিডিওই নেওয়া হয় */
+   ভেতরে বসানো — শুধু নিরাপদ ভিডিওই নেওয়া হয়।
+   সাবধান: পেজটা একক HTML ফাইল হিসেবে এক্সপোর্ট/আপলোড হলে
+   assets/… ভিডিও ফাইলটা ফাইলের ভেতরে base64 হয়ে বসে, কিন্তু
+   নামটা video/mp4 না হয়ে data:application/octet-stream হয়ে
+   যায়। ওই নামে বাতিল করে দিলে লাইভ সাইটে ভিডিও এলিমেন্টই
+   তৈরি হয় না — থাম্বনেইলে টিপ দিলে শুধু কার্ড সিলেক্ট হয়,
+   ভিডিও চলে না (ঠিক এই গণ্ডগোলটাই হয়েছিল)। তাই octet-stream
+   নামে এলেও ভেতরের ফাইলের মাথা (mp4-র ftyp / webm-এর EBML
+   চিহ্ন) মিলিয়ে দেখে আসল video নামে ফিরিয়ে দেওয়া হয় —
+   মাথা না মিললে বাতিল, যাতে যেকোনো ফাইল ভিডিও বলে ঢুকতে
+   না পারে। */
 function safeVideo(v){
   v = String(v == null ? "" : v).trim();
   if (v.length > 14000000) return "";
   if (/^assets\/[a-z0-9][a-z0-9._\/-]*\.(mp4|webm)$/i.test(v) &&
       v.indexOf("..") < 0) return v;
   if (/^data:video\/(mp4|webm|quicktime);base64,[a-z0-9+/=]+$/i.test(v)) return v;
+  var m = /^data:application\/octet-stream;base64,([a-z0-9+/=]+)$/i.exec(v);
+  if (m){
+    try{
+      var head = atob(m[1].slice(0, 24));
+      /* mp4/mov: ৫–৮ নম্বর বাইটে "ftyp" লেখা থাকে */
+      if (head.slice(4, 8) === "ftyp")
+        return "data:video/mp4;base64," + m[1];
+      /* webm: ফাইল শুরু হয় EBML চিহ্ন 1A 45 DF A3 দিয়ে */
+      if (head.charCodeAt(0) === 0x1a && head.charCodeAt(1) === 0x45 &&
+          head.charCodeAt(2) === 0xdf && head.charCodeAt(3) === 0xa3)
+        return "data:video/webm;base64," + m[1];
+    }catch(err){}
+  }
   return "";
+}
+/* ভিডিও চালানোর ঠিকানা: ফাইলের ভেতরে বসানো (data:) ভিডিও
+   সরাসরি src-তে দিলে অনেক ফোনে/অ্যাপের ভেতরের ব্রাউজারে
+   (বিশেষ করে iPhone-এ) চলেই না। তাই ওটা একবার Blob বানিয়ে
+   তার ঠিকানা (blob:…) দেওয়া হয় — ওই ঠিকানায় সব ফোনেই
+   কার্ডের ভেতরে ভিডিও চলে। assets/… ফাইল যেমন আছে তেমনই
+   থাকে। একই ভিডিও বারবার বানানো হয় না, মনে রাখা হয়। */
+var _videoBlobCache = {};
+function videoPlayableSrc(v){
+  v = safeVideo(v);
+  if (!v || v.indexOf("data:") !== 0) return v;
+  if (_videoBlobCache[v]) return _videoBlobCache[v];
+  try{
+    var comma = v.indexOf(",");
+    var mime = v.slice(5, comma).replace(/;base64$/i, "");
+    var bin = atob(v.slice(comma + 1));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var url = URL.createObjectURL(new Blob([bytes], { type:mime }));
+    _videoBlobCache[v] = url;
+    return url;
+  }catch(err){
+    return v;
+  }
 }
 /* হোয়াটসঅ্যাপ নম্বর যেভাবেই বসানো হোক — 01…, +880…, 00880…,
    বাংলা সংখ্যা, স্পেস/ড্যাশসহ — wa.me-তে চলার মতো আকারে নেওয়া হয়।
@@ -2973,7 +3020,7 @@ var MODE = "real";
       ? '<img src="' + esc(safeThumb(t.thumb)) + '" alt="">' : "";
     /* ভিডিও নিচে, থাম্বনেইল তার উপরে — প্লে চাপলে থাম্বনেইল সরে ভিডিও চলে */
     var vid = safeVideo(t.video)
-      ? '<video class="ed-video" src="' + esc(safeVideo(t.video)) +
+      ? '<video class="ed-video" src="' + esc(videoPlayableSrc(t.video)) +
         '" preload="none" playsinline webkit-playsinline></video>' : "";
     var status = t._processing
       ? "ভিডিও ছোট করে বসানো হচ্ছে… একটু অপেক্ষা করুন"
@@ -3406,7 +3453,9 @@ var MODE = "real";
   });
 
   function downloadVideo(t, i){
-    var m = /^data:video\/([a-z]+);base64,(.+)$/.exec(t.video || "");
+    /* এক্সপোর্ট করা ফাইলে ভিডিওটা octet-stream নামে থাকতে পারে —
+       safeVideo সেটাকে আসল video নামে ফিরিয়ে দেয় */
+    var m = /^data:video\/([a-z]+);base64,(.+)$/.exec(safeVideo(t.video) || "");
     if (!m) return;
     var bin = atob(m[2]), bytes = new Uint8Array(bin.length);
     for (var j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
@@ -3584,7 +3633,7 @@ TYPES.forEach(function(t, idx){
      দেরি না করে কার্ডের ভেতরেই চালু হয়। playsinline-এ কোনো
      ফোনেই ফুলস্ক্রিনে ছুটে যায় না, কার্ডের ভেতরেই চলে */
   if (safeV)
-    media += '<video class="demo-video" src="' + esc(safeV) +
+    media += '<video class="demo-video" src="' + esc(videoPlayableSrc(safeV)) +
       '" preload="metadata" playsinline webkit-playsinline x5-playsinline></video>';
   /* থাম্বনেইল জেনেরিক — নির্দিষ্ট একটা ডেমো ভিডিওর গল্প/প্রশ্ন নয়,
      ওই ধরনের সব ভিডিও বোঝায় (কার্টুন গল্প / মানচিত্র) */
