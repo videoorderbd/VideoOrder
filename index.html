@@ -714,18 +714,56 @@ body.mode-real #editor{display:none}
   .ed-bar .st small{display:none}
 }
 
-/* ডেমো ভিডিও — কার্ডের ভেতরেই চলে, থাম্বনেইল থাকে ভিডিওর উপরে;
-   প্লে চাপলে থাম্বনেইল সরে গিয়ে ভিডিও চলে, শেষ হলে থাম্বনেইল ফিরে আসে */
+/* ডেমো ভিডিও — কার্ডের ভেতরেই চলে, থাম্বনেইল থাকে ভিডিওর উপরে।
+   পুরো থাম্বনেইলটাই টিপের জায়গা: থাম্বনেইলের যেকোনো জায়গায়
+   (প্লে বাটনসহ) টিপ দিলেই ভিডিও চালু/থামে, কার্ড সিলেক্ট হয় না।
+   কার্ড সিলেক্ট আলাদা — নাম/দামের জায়গায় টিপ দিলে শুধু সিলেক্ট।
+   ভিডিও শেষ হলে থাম্বনেইল ফিরে আসে */
 .sample{cursor:pointer}
+.phone.has-video{cursor:pointer}
 .phone video.demo-video{position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;display:block;background:transparent}
-.phone .thumb{z-index:2;transition:opacity .25s ease}
-.phone .play{z-index:3;border:none;padding:0;cursor:pointer;
-  transition:opacity .25s ease}
+.phone .scene,.phone .thumb{pointer-events:none}
+.phone .thumb{z-index:2;transition:opacity .25s ease;
+  -webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.sample .offer-badge{pointer-events:none}
+/* প্লে বাটনটা পুরো থাম্বনেইল জুড়ে — মাঝখানের ছোট্ট গোলটায়
+   ঠিকমতো টিপ না পড়লেও ভিডিও চালু হবে, সব ফোনে */
+.phone .play{position:absolute;inset:0;top:0;left:0;transform:none;
+  width:100%;height:100%;z-index:3;border:none;padding:0;cursor:pointer;
+  background:transparent;border-radius:inherit;
+  display:grid;place-items:center;transition:opacity .25s ease}
+.phone .play:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
+.phone .play-ico{position:relative;width:54px;height:54px;border-radius:50%;
+  background:rgba(255,255,255,.95);display:grid;place-items:center;
+  box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.phone .play-ico svg{margin-left:4px}
 .phone.started .thumb{opacity:0;pointer-events:none}
 .phone.playing .play{opacity:0;pointer-events:none}
 .phone .vprog{position:absolute;left:0;bottom:0;height:4px;width:0;z-index:4;
   background:var(--amber);border-radius:0 4px 4px 0;pointer-events:none}
+/* কোনো ফোনে শব্দসহ চালু আটকালে ভিডিওটা নিঃশব্দে চলে,
+   এই ব্যাজে টিপ দিলেই শব্দ চালু হয় */
+.phone .sound-badge{position:absolute;left:50%;bottom:12px;z-index:5;
+  transform:translateX(-50%);display:none;pointer-events:none;
+  background:rgba(10,25,16,.85);color:#fff;border-radius:999px;
+  padding:5px 14px;font-size:13.5px;font-weight:700;line-height:1.45;
+  white-space:nowrap}
+.phone.muted-fallback .sound-badge{display:block}
+/* লোডের সময় পরিষ্কার লেখা — ধীর নেটেও বোঝা যায় টিপটা লেগেছে */
+.phone.loading::after{content:"ভিডিও লোড হচ্ছে…";
+  position:absolute;left:50%;bottom:12px;z-index:6;
+  transform:translateX(-50%);pointer-events:none;
+  background:rgba(10,25,16,.85);color:#fff;border-radius:999px;
+  padding:5px 14px;font-size:13.5px;font-weight:700;line-height:1.45;
+  white-space:nowrap}
+/* নাম/দামের জায়গাটাই কার্ড বাছার বাটন — দেখতে আগের মতোই,
+   থাম্বনেইলের ভিডিও চালু থেকে পুরো আলাদা */
+.sample .select-area{display:block;width:100%;background:none;border:none;
+  padding:2px 2px 4px;color:inherit;font:inherit;cursor:pointer;
+  border-radius:10px;-webkit-tap-highlight-color:transparent}
+.sample .select-area:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+.sample .select-area .name,.sample .select-area .price{display:block}
 .demo-note{color:var(--muted);font-size:14px;margin:9px 2px 0;text-align:center}
 .demo-note b{color:var(--green2)}
 /* এডিটরের ছোট্ট প্রিভিউতেও একই ব্যবস্থা: ভিডিও নিচে, থাম্বনেইল উপরে */
@@ -738,14 +776,14 @@ body.mode-real #editor{display:none}
 .ed-thumb.playing .play{opacity:0;pointer-events:none}
 /* ভিডিও লোড হওয়ার সময় প্লে বাটনের চারপাশে ঘূর্ণি — টিপ দেওয়ার
    পর থাম্বনেইল থাকে, ভিডিও সত্যি চললেই থাম্বনেইল সরে যায় */
-.phone.loading .play svg,.ed-thumb.loading .play svg{opacity:.25}
-.phone.loading .play::after,.ed-thumb.loading .play::after{content:"";
+.phone.loading .play-ico svg,.ed-thumb.loading .play svg{opacity:.25}
+.phone.loading .play-ico::after,.ed-thumb.loading .play::after{content:"";
   position:absolute;inset:-3px;border-radius:50%;
   border:3px solid rgba(11,110,63,.25);border-top-color:var(--green2);
   animation:demo-spin .8s linear infinite}
 @keyframes demo-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){
-  .phone.loading .play::after,.ed-thumb.loading .play::after{animation:none}
+  .phone.loading .play-ico::after,.ed-thumb.loading .play::after{animation:none}
 }
 .ed-video-status{display:block;margin-top:9px;font-size:14px;font-weight:700;
   color:var(--green2);line-height:1.5}
@@ -3541,14 +3579,16 @@ TYPES.forEach(function(t, idx){
   /* আঁকা ছবিটা সবসময় নিচে থাকে — থাম্বনেইল/ভিডিও লোড না হলে
      কার্ডটা খালি/ভাঙা দেখায় না */
   var media = '<div class="scene">' + scene + '</div>';
-  /* preload="none": পেজ খুললেই ভিডিও নামে না, পেজ হালকা থাকে —
-     প্লে টিপ দিলেই আলাদা ফাইলটা লোড হয়ে চলে */
+  /* preload="metadata": পেজ খুললে শুধু ভিডিওর মাথার তথ্যটুকু
+     নামে (ফাইল হালকা, মাথা সামনেই আছে) — থাম্বনেইলে টিপ দিলেই
+     দেরি না করে কার্ডের ভেতরেই চালু হয়। playsinline-এ কোনো
+     ফোনেই ফুলস্ক্রিনে ছুটে যায় না, কার্ডের ভেতরেই চলে */
   if (safeV)
     media += '<video class="demo-video" src="' + esc(safeV) +
-      '" preload="none" playsinline webkit-playsinline></video>';
+      '" preload="metadata" playsinline webkit-playsinline x5-playsinline></video>';
   /* থাম্বনেইল জেনেরিক — নির্দিষ্ট একটা ডেমো ভিডিওর গল্প/প্রশ্ন নয়,
      ওই ধরনের সব ভিডিও বোঝায় (কার্টুন গল্প / মানচিত্র) */
-  if (safeT) media += '<img class="thumb" src="' + esc(safeT) +
+  if (safeT) media += '<img class="thumb" draggable="false" src="' + esc(safeT) +
     '" alt="' + esc(t.name) + ' থাম্বনেইল">';
   /* দামের লাইন: প্রতি মিনিটের দাম হলে "/মিনিট"সহ, অফারে আসল
      দাম কাটা (কোড অ্যানিমেশন ৳২০০ → ৳৪০, মানচিত্র ৳৫০ → ৳২০),
@@ -3578,26 +3618,32 @@ TYPES.forEach(function(t, idx){
   b.innerHTML =
     (t.offer && !t.soon ? '<span class="offer-badge">অফার</span>' : "") +
     soonSign +
-    '<div class="phone">' + media +
+    '<div class="phone' + (safeV && !t.soon ? " has-video" : "") + '">' + media +
     (t.soon ? "" :
       '<button class="play" type="button" aria-pressed="false" aria-label="' +
       esc(t.name) + (safeV ? " — ডেমো ভিডিও চালান" : " — এই ভিডিওটা বাছুন") + '">' +
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="#0b6e3f"><path d="M6 3l16 9-16 9z"/></svg></button>') +
-    (safeV && !t.soon ? '<span class="vprog"></span>' : "") +
+      '<span class="play-ico" aria-hidden="true">' +
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="#0b6e3f"><path d="M6 3l16 9-16 9z"/></svg></span></button>') +
+    (safeV && !t.soon
+      ? '<span class="sound-badge">শব্দ চালু করতে টিপ দিন</span><span class="vprog"></span>'
+      : "") +
     '</div>' +
-    '<div class="name">' + esc(t.name) + '</div>' +
-    '<div class="price">' + priceHtml + '</div>';
+    '<button class="select-area" type="button" aria-pressed="false" aria-label="' +
+    esc(t.name) + (t.soon ? " — Coming soon, শীঘ্রই আসছে" : " বাছুন") + '">' +
+    '<span class="name">' + esc(t.name) + '</span>' +
+    '<span class="price">' + priceHtml + '</span></button>';
   function selectCard(){
     if (t.soon) return;
     var already = sel.type === t;
     sel.type = t;
     document.querySelectorAll(".sample").forEach(function(s){
       s.classList.remove("sel");
-      var pb = s.querySelector(".play");
-      if (pb) pb.setAttribute("aria-pressed","false");
+      var sa = s.querySelector(".select-area");
+      if (sa) sa.setAttribute("aria-pressed", "false");
     });
     b.classList.add("sel");
-    b.querySelector(".play").setAttribute("aria-pressed","true");
+    var ownSa = b.querySelector(".select-area");
+    if (ownSa) ownSa.setAttribute("aria-pressed", "true");
     el("samples").classList.remove("pulse");
     if (already){
       /* একই কার্ডে আবার ট্যাপ / ডেমো আবার চালালে বসানো দৈর্ঘ্য
@@ -3623,16 +3669,37 @@ TYPES.forEach(function(t, idx){
     thumbImg.addEventListener("error", function(){ thumbImg.remove(); });
   if (video){
     var prog = b.querySelector(".vprog");
+    var mutedFallback = false;
+    var playToken = 0;
+    function setPlayState(){
+      if (!playBtn) return;
+      playBtn.setAttribute("aria-pressed", video.paused ? "false" : "true");
+      playBtn.setAttribute("aria-label",
+        t.name + (video.paused ? " — ডেমো ভিডিও চালান" : " — ডেমো ভিডিও থামান"));
+    }
+    function failDemo(token){
+      if (token !== playToken) return;
+      phone.classList.remove("started", "playing", "loading");
+      setPlayState();
+      showToast("ভিডিওটা চালু হয়নি — আবার থাম্বনেইলে টিপ দিন", true);
+    }
     video.addEventListener("error", function(){
       /* লোডে গণ্ডগোল হলে থাম্বনেইল ফিরে আসে, কিন্তু ভিডিওটা
          মুছে ফেলা হয় না — আবার টিপ দিলে নতুন করে লোড হয়ে চলবে */
       phone.classList.remove("started", "playing", "loading");
+      setPlayState();
     }, true);
     /* ভিডিও সত্যি চলতে শুরু করলেই থাম্বনেইল সরে — তার আগে
-       থাম্বনেইলের ওপর ঘূর্ণি দেখায়, কালো বাক্স দেখায় না */
+       থাম্বনেইলের ওপর ঘূর্ণি আর "লোড হচ্ছে" লেখা থাকে,
+       কালো বাক্স দেখায় না */
     video.addEventListener("playing", function(){
       phone.classList.remove("loading");
       phone.classList.add("started", "playing");
+      setPlayState();
+    });
+    video.addEventListener("pause", function(){
+      phone.classList.remove("playing", "loading");
+      setPlayState();
     });
     video.addEventListener("waiting", function(){
       if (!video.paused){
@@ -3641,33 +3708,50 @@ TYPES.forEach(function(t, idx){
       }
     });
     function startDemo(){
-      selectCard();
+      /* থাম্বনেইলে টিপ মানেই শুধু ভিডিও — কার্ড সিলেক্ট আলাদা,
+         ওটা নাম/দামের জায়গায় টিপ দিলেই হবে */
+      var token = ++playToken;
       document.querySelectorAll("video.demo-video").forEach(function(o){
-        if (o !== video && !o.paused){
-          o.pause();
-          var op = o.closest(".phone");
-          if (op) op.classList.remove("playing", "loading");
-        }
+        if (o !== video && !o.paused) o.pause();
       });
       phone.classList.add("loading");
-      if (video.error) video.load();
-      var p = video.play();
-      if (p && p.catch) p.catch(function(){
-        /* একবার ব্যর্থ হলে নতুন করে লোড করে আরেকবার চেষ্টা —
-           ধীর নেটে প্রথম টিপেই যাতে চলে */
-        if (!video.dataset.retried){
-          video.dataset.retried = "1";
-          video.load();
-          var p2 = video.play();
+      if (video.error){ try{ video.load(); }catch(err){} }
+      var p;
+      try{ p = video.play(); }catch(err){ failDemo(token); return; }
+      if (p && p.catch) p.catch(function(err){
+        if (token !== playToken) return;
+        /* কোনো ফোন/অ্যাপের ভেতরের ব্রাউজার শব্দসহ চালু আটকালে
+           ভিডিওটা নিঃশব্দে চালু হয়, ব্যাজে টিপ দিলেই শব্দ আসে —
+           কোনো ফোনেই টিপটা বৃথা যায় না */
+        if (err && err.name === "NotAllowedError" && !video.muted){
+          video.muted = true;
+          mutedFallback = true;
+          phone.classList.add("muted-fallback");
+          var p2;
+          try{ p2 = video.play(); }catch(err2){ failDemo(token); return; }
           if (p2 && p2.catch) p2.catch(function(){
-            video.dataset.retried = "";
-            phone.classList.remove("started", "playing", "loading");
+            if (video.paused) failDemo(token);
           });
-        } else {
-          video.dataset.retried = "";
-          phone.classList.remove("started", "playing", "loading");
+        } else if (video.paused){
+          failDemo(token);
         }
       });
+    }
+    function toggleDemo(){
+      if (mutedFallback && !video.paused){
+        video.muted = false;
+        mutedFallback = false;
+        phone.classList.remove("muted-fallback");
+        return;
+      }
+      if (!video.paused || phone.classList.contains("loading")){
+        playToken++;
+        video.pause();
+        phone.classList.remove("playing", "loading");
+        setPlayState();
+        return;
+      }
+      startDemo();
     }
     video.addEventListener("loadedmetadata", function(){
       if (!thumbImg && video.paused && video.duration > 0.2){
@@ -3679,31 +3763,24 @@ TYPES.forEach(function(t, idx){
         prog.style.width = (video.currentTime / video.duration * 100) + "%";
     });
     video.addEventListener("ended", function(){
-      phone.classList.remove("started", "playing", "loading");
+      phone.classList.remove("started", "playing", "loading", "muted-fallback");
+      video.muted = false;
+      mutedFallback = false;
       if (prog) prog.style.width = "0";
+      setPlayState();
     });
-    playBtn.addEventListener("click", function(e){
+    /* পুরো থাম্বনেইলটাই টিপের জায়গা — প্লে বাটন, থাম্বনেইলের
+       যেকোনো কোণ, চলন্ত ভিডিও, সব টিপ এখানেই আসে আর কার্ড
+       সিলেক্টের দিকে যায় না */
+    phone.addEventListener("click", function(e){
       e.stopPropagation();
-      startDemo();
-    });
-    /* ভিডিওতে ট্যাপ করলেই থামে/চলে */
-    video.addEventListener("click", function(e){
-      e.stopPropagation();
-      if (!video.paused){
-        video.pause();
-        phone.classList.remove("playing", "loading");
-      } else if (phone.classList.contains("started")){
-        startDemo();
-      }
+      toggleDemo();
     });
     /* কার্ড স্ক্রিনের বাইরে গেলে ডেমো নিজে নিজে থামে —
        ফর্ম ভরার সময় শব্দ চলতে থাকে না */
     if ("IntersectionObserver" in window){
       new IntersectionObserver(function(entries){
-        if (!entries[0].isIntersecting && !video.paused){
-          video.pause();
-          phone.classList.remove("playing", "loading");
-        }
+        if (!entries[0].isIntersecting && !video.paused) video.pause();
       }, {threshold:0}).observe(phone);
     }
   } else if (playBtn) {
@@ -3717,7 +3794,7 @@ TYPES.forEach(function(t, idx){
 if (TYPES.some(function(t){ return !!safeVideo(t.video); })){
   var demoNote = document.createElement("p");
   demoNote.className = "demo-note";
-  demoNote.innerHTML = "প্লে বাটনে চাপ দিলে <b>ডেমো ভিডিও এখানেই চলবে</b>";
+  demoNote.innerHTML = "থাম্বনেইলে টিপ দিলে <b>ডেমো ভিডিও এখানেই চলবে</b> — নামে টিপ দিলে কার্ড বাছা হবে";
   el("samples").after(demoNote);
 }
 
