@@ -4048,17 +4048,42 @@ function buildMessage(){
   return lines.join("\n");
 }
 
-/* অর্ডার জমা হয় গুগল ফর্মে — কাস্টমারকে আলাদা করে ফর্ম পূরণ
-   করতে হয় না, পেজের তথ্যই সরাসরি ফর্মের ঘরে ঘরে বসে যায়।
+/* জমা হয় তিনটা আলাদা গুগল ফর্ম ফাইলে — ভিডিও অর্ডার,
+   নির্বাচনী গান আর সরাসরি চ্যাট, প্রতিটা নিজের ফাইলে।
+   কাস্টমারকে আলাদা করে ফর্ম পূরণ করতে হয় না, পেজের তথ্যই
+   সরাসরি ফর্মের ঘরে ঘরে বসে যায়। প্রতিটা ফর্মেই ঘরের
+   ক্রম এক: ১) নাম ২) WhatsApp নম্বর ৩) ঠিকানা
+   ৪) বিস্তারিত ৫) আর কিছু বলতে চান?
    হটলাইন বাটন আগের মতোই হোয়াটসঅ্যাপে যায়। */
+/* ১) ভিডিও অর্ডারের ফাইল */
 var ORDER_FORM_ACTION =
-  "https://docs.google.com/forms/d/e/1FAIpQLSfSm83vZJ-lMgiV6XmYyCybBfFDBvjthcgunxvrXoOrjKV5Tw/formResponse";
+  "https://docs.google.com/forms/d/e/1FAIpQLSfAJnYtTzazouZbZpOeIF9YqpoOYv52xUpHxmN6rSIq4acYAQ/formResponse";
 var ORDER_FORM_ENTRIES = {
-  name:"entry.1417845205",       /* ১) নাম */
-  phone:"entry.767702152",       /* ২) WhatsApp নম্বর */
-  area:"entry.948505483",        /* ৩) ঠিকানা */
-  details:"entry.1358324935",    /* ৪) অর্ডারের বিস্তারিত */
-  extra:"entry.1399727774"       /* ৫) আর কিছু বলতে চান? */
+  name:"entry.859538469",        /* ১) নাম */
+  phone:"entry.1119481277",      /* ২) WhatsApp নম্বর */
+  area:"entry.790219763",        /* ৩) ঠিকানা */
+  details:"entry.2055892470",    /* ৪) অর্ডারের বিস্তারিত */
+  extra:"entry.681797083"        /* ৫) আর কিছু বলতে চান? */
+};
+/* ২) নির্বাচনী গানের ফাইল */
+var SONG_FORM_ACTION =
+  "https://docs.google.com/forms/d/e/1FAIpQLSf6BvvBbhJEYnzcisvh634Qs_V_BL3TT0wZqL8j8LuqdyPRWw/formResponse";
+var SONG_FORM_ENTRIES = {
+  name:"entry.969706941",        /* ১) নাম */
+  phone:"entry.2110860050",      /* ২) WhatsApp নম্বর */
+  area:"entry.1723805040",       /* ৩) ঠিকানা */
+  details:"entry.996808699",     /* ৪) বিস্তারিত */
+  extra:"entry.594849312"        /* ৫) আর কিছু বলতে চান? */
+};
+/* ৩) সরাসরি চ্যাটের ফাইল */
+var CHAT_FORM_ACTION =
+  "https://docs.google.com/forms/d/e/1FAIpQLSd158iPquWH-8WqdFqaIVuCvUMjqf4TgOIvNPG77ejglbItIQ/formResponse";
+var CHAT_FORM_ENTRIES = {
+  name:"entry.1458925601",       /* ১) নাম */
+  phone:"entry.585740990",       /* ২) WhatsApp নম্বর */
+  area:"entry.256278521",        /* ৩) ঠিকানা */
+  details:"entry.1569461312",    /* ৪) বিস্তারিত */
+  extra:"entry.1589519175"       /* ৫) আর কিছু বলতে চান? */
 };
 var submittingOrder = false, orderSubmitted = false;
 function setOrderBtn(state){
@@ -4486,9 +4511,9 @@ el("copy-btn").addEventListener("click", function(){
     homeToastTimer = setTimeout(function(){ t.classList.remove("show"); }, 4200);
   }
   /* সরাসরি চ্যাট — ওয়েবসাইটের ভেতরেই মেসেজের বাক্স খোলে।
-     নাম, হোয়াটসঅ্যাপ নম্বর আর মেসেজ অর্ডারের একই গুগল ফর্ম
-     ফাইলে জমা হয়; বিস্তারিতের ঘরে "ওয়েবসাইট চ্যাট মেসেজ"
-     লিখে দেওয়া হয়, যাতে অর্ডার থেকে আলাদা করে চেনা যায়। */
+     নাম, হোয়াটসঅ্যাপ নম্বর আর মেসেজ সরাসরি চ্যাটের নিজের
+     আলাদা গুগল ফর্ম ফাইলে জমা হয়; বিস্তারিতের ঘরে
+     "ওয়েবসাইট চ্যাট মেসেজ" লিখে দেওয়া হয়। */
   var chatPanel = el("chat-panel"), chatOpenBtn = el("chat-open");
   var chatSending = false;
   function setChatOpen(open){
@@ -4549,18 +4574,18 @@ el("copy-btn").addEventListener("click", function(){
     sendText.textContent = "পাঠানো হচ্ছে…";
     el("chat-ok").classList.remove("show");
     var body = new URLSearchParams();
-    body.append(ORDER_FORM_ENTRIES.name, name);
-    body.append(ORDER_FORM_ENTRIES.phone, phone);
-    body.append(ORDER_FORM_ENTRIES.area, "ওয়েবসাইট চ্যাট");
-    body.append(ORDER_FORM_ENTRIES.details,
+    body.append(CHAT_FORM_ENTRIES.name, name);
+    body.append(CHAT_FORM_ENTRIES.phone, phone);
+    body.append(CHAT_FORM_ENTRIES.area, "ওয়েবসাইট চ্যাট");
+    body.append(CHAT_FORM_ENTRIES.details,
       "ওয়েবসাইট চ্যাট মেসেজ:\n" + message);
-    body.append(ORDER_FORM_ENTRIES.extra,
+    body.append(CHAT_FORM_ENTRIES.extra,
       "ওয়েবসাইট থেকে সরাসরি চ্যাটে পাঠানো মেসেজ");
     var controller = ("AbortController" in window) ? new AbortController() : null;
     var timer = setTimeout(function(){
       if (controller) controller.abort();
     }, 20000);
-    fetch(ORDER_FORM_ACTION, { method:"POST", mode:"no-cors", body:body,
+    fetch(CHAT_FORM_ACTION, { method:"POST", mode:"no-cors", body:body,
         signal: controller ? controller.signal : undefined })
       .then(function(){
         clearTimeout(timer);
@@ -4593,8 +4618,8 @@ el("copy-btn").addEventListener("click", function(){
 })();
 
 /* ===== নির্বাচনী গান — সব অপশন বেছে শেষে পাঠান চাপলেই
-   পুরো তথ্য ভিডিও অর্ডারের একই গুগল ফর্ম ফাইলে জমা হয়;
-   হোয়াটসঅ্যাপে যায় না। জমা হলেই ধন্যবাদ পপআপ ওঠে ===== */
+   পুরো তথ্য নির্বাচনী গানের নিজের আলাদা গুগল ফর্ম ফাইলে
+   জমা হয়; হোয়াটসঅ্যাপে যায় না। জমা হলেই ধন্যবাদ পপআপ ওঠে ===== */
 (function(){
   var form = el("song-form");
   if (!form) return;
@@ -4823,23 +4848,23 @@ el("copy-btn").addEventListener("click", function(){
       }
       return;
     }
-    /* ভিডিও অর্ডারের মতোই একই গুগল ফর্ম ফাইলে জমা হয় —
+    /* নির্বাচনী গানের নিজের আলাদা গুগল ফর্ম ফাইলে জমা হয় —
        নাম আর হোয়াটসঅ্যাপ নম্বর ঠিক ঘরে, ঠিকানা ঠিকানার ঘরে,
        আর পুরো নির্বাচনী গানের তথ্য সিরিয়ালে বিস্তারিতের ঘরে */
     songSending = true;
     setSongBtn("sending");
     var body = new URLSearchParams();
-    body.append(ORDER_FORM_ENTRIES.name, val("s-contact-name"));
-    body.append(ORDER_FORM_ENTRIES.phone,
+    body.append(SONG_FORM_ENTRIES.name, val("s-contact-name"));
+    body.append(SONG_FORM_ENTRIES.phone,
       normalizePhone(el("s-contact-phone").value));
-    body.append(ORDER_FORM_ENTRIES.area, val("s-contact-area"));
-    body.append(ORDER_FORM_ENTRIES.details, buildSongMessage());
-    body.append(ORDER_FORM_ENTRIES.extra, val("s-extra"));
+    body.append(SONG_FORM_ENTRIES.area, val("s-contact-area"));
+    body.append(SONG_FORM_ENTRIES.details, buildSongMessage());
+    body.append(SONG_FORM_ENTRIES.extra, val("s-extra"));
     var controller = ("AbortController" in window) ? new AbortController() : null;
     var timer = setTimeout(function(){
       if (controller) controller.abort();
     }, 20000);
-    fetch(ORDER_FORM_ACTION, { method:"POST", mode:"no-cors", body:body,
+    fetch(SONG_FORM_ACTION, { method:"POST", mode:"no-cors", body:body,
         signal: controller ? controller.signal : undefined })
       .then(function(){
         clearTimeout(timer);
