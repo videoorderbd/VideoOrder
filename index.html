@@ -4505,7 +4505,11 @@ body:not(.mode-editor) .skill-track{will-change:auto}
 function load(u){if(!cache[u])cache[u]=fetch(u).then(function(r){return r.text()}).then(function(t){var b=atob(t.trim()),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);var type=u.indexOf('.mp4')>-1?'video/mp4':(u.indexOf('.png')>-1?'image/png':'image/jpeg');return URL.createObjectURL(new Blob([a],{type:type}))});return cache[u]}
 function patch(proto){var d=Object.getOwnPropertyDescriptor(proto,'src');if(!d||!d.set)return;Object.defineProperty(proto,'src',{get:d.get,set:function(v){if(typeof v==='string'&&/\.b64($|\?)/.test(v)){var el=this;load(v).then(function(u){d.set.call(el,u)}).catch(function(){})}else d.set.call(this,v)},configurable:true,enumerable:true})}
 patch(HTMLImageElement.prototype);patch(HTMLMediaElement.prototype);patch(HTMLSourceElement.prototype);
-var origSet=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(n==='src'&&typeof v==='string'&&/\.b64($|\?)/.test(v)){this.src=v;return}return origSet.call(this,n,v)};
+var origSet=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((n==='src'||n==='poster')&&typeof v==='string'&&/\.b64($|\?)/.test(v)){var el=this;load(v).then(function(u){origSet.call(el,n,u)}).catch(function(){});return}return origSet.call(this,n,v)};
+function fixEl(el){['src','poster'].forEach(function(n){var v=el.getAttribute&&el.getAttribute(n);if(v&&/\.b64($|\?)/.test(v)){load(v).then(function(u){origSet.call(el,n,u)}).catch(function(){})}})}
+function scan(root){if(!root)return;if(root.nodeType===1)fixEl(root);if(root.querySelectorAll)root.querySelectorAll('img[src$=".b64"],video[src$=".b64"],source[src$=".b64"],video[poster$=".b64"]').forEach(fixEl)}
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(scan)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','poster']});
+document.addEventListener('DOMContentLoaded',function(){scan(document)});
 })();
 </script>
 </head>
@@ -7357,7 +7361,7 @@ function safeThumb(v){
   if (/["'<>\s]/.test(v)) return "";
   if (/^https:\/\//i.test(v)) return v;
   /* ওয়েবসাইটের নিজের ফোল্ডারে রাখা থাম্বনেইল (assets/…) */
-  if (/^assets\/[a-z0-9][a-z0-9._\/-]*\.(png|jpe?g|gif|webp)$/i.test(v) &&
+  if (/^assets\/[a-z0-9][a-z0-9._\/-]*\.(png|jpe?g|gif|webp)(\.b64)?$/i.test(v) &&
       v.indexOf("..") < 0) return v;
   if (/^data:image\/(png|jpe?g|gif|webp);base64,[a-z0-9+/=]+$/i.test(v)) return v;
   return "";
@@ -7378,7 +7382,7 @@ function safeThumb(v){
 function safeVideo(v){
   v = String(v == null ? "" : v).trim();
   if (v.length > 14000000) return "";
-  if (/^assets\/[a-z0-9][a-z0-9._\/-]*\.(mp4|webm)$/i.test(v) &&
+  if (/^assets\/[a-z0-9][a-z0-9._\/-]*\.(mp4|webm)(\.b64)?$/i.test(v) &&
       v.indexOf("..") < 0) return v;
   if (/^data:video\/(mp4|webm|quicktime);base64,[a-z0-9+/=]+$/i.test(v)) return v;
   var m = /^data:application\/octet-stream;base64,([a-z0-9+/=]+)$/i.exec(v);
@@ -8463,7 +8467,7 @@ var MODE = "real";
   }
   function isPlayableVideoFile(file){
     return /^video\/(mp4|webm)$/.test(file.type) ||
-      /\.(mp4|webm)$/i.test(file.name || "");
+      /\.(mp4|webm)(\.b64)?$/i.test(file.name || "");
   }
   function handleVideoFile(file, t){
     t._warn = false; t._note = "";
