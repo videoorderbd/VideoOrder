@@ -1034,8 +1034,8 @@ body.view-home:not(.mode-editor){
    সংখ্যাটা বাইরের ফ্রি কাউন্টার সার্ভিস (abacus) থেকে
    আসে; সংখ্যা না এলে পিলটা দেখানোই হয় না, যাতে ভুয়া
    বা শূন্য সংখ্যা কখনো চোখে না পড়ে। */
-.order-count-row{display:none;align-items:center;justify-content:center;
-  gap:14px;margin:0 auto 22px;padding:0 6px}
+.order-count-row{display:none;align-items:center;justify-content:center;flex-wrap:wrap;
+  gap:14px;margin:24px auto 10px;padding:0 6px}
 .order-count-row:has(.view-pill.show){display:flex}
 .order-count-row::before,.order-count-row::after{content:"";flex:1;
   max-width:96px;height:1.5px;border-radius:999px}
@@ -2318,6 +2318,7 @@ body.detail-open .banner-dots,
 body.detail-open .support-row,
 body.detail-open .video-pick,
 body.detail-open .contact-box,
+body.detail-open .site-stats-row,
 body.detail-open .owner-identity{display:none}
 /* ভিতরের পেজের মাথা — "সব ভিডিও" ফেরার বাটন আর বাছা ভিডিওর
    নাম (যেমন কোড অ্যানিমেশন) দুটো একসাথে একটাই প্রিমিয়াম বারে।
@@ -5262,9 +5263,6 @@ document.addEventListener('DOMContentLoaded',function(){scan(document)});
          পুরো ওয়েবসাইটের লাইফটাইম কাউন্ট (আজকের নয়,
          প্রতিদিন রিসেট হয় না); সংখ্যাটা নিচের স্ক্রিপ্ট
          কাউন্টার থেকে এনে বসায় -->
-    <div class="order-count-row">
-      <span class="view-pill" id="view-pill" title="মোট অর্ডার — পুরো ওয়েবসাইটের লাইফটাইম কাউন্ট"><span class="oc-ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1.1 11.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8L5.5 8z"/><path d="M9 11V6.5a3 3 0 0 1 6 0V11"/></svg></span>মোট অর্ডার <b id="view-count"></b></span>
-    </div>
     <h2 id="owner-title">প্রতিষ্ঠাতার <span class="hl">পরিচয়</span></h2>
     <div class="hero-ornament" aria-hidden="true"><span class="dot far"></span><span class="dot"></span><span class="play"><i></i></span><span class="dot"></span><span class="dot far"></span></div>
     <div class="owner-card">
@@ -5622,6 +5620,12 @@ document.addEventListener('DOMContentLoaded',function(){scan(document)});
         <p class="chat-ok" id="chat-ok" role="status" aria-live="polite"></p>
       </form>
       </section>
+
+  <!-- একদম নিচে মোট ভিউ ও মোট অর্ডার (লাইভ কাউন্টার) -->
+  <div class="order-count-row site-stats-row" aria-label="মোট ভিউ ও মোট অর্ডার">
+    <span class="view-pill" id="view-pill" title="মোট ভিউ"><span class="oc-ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>মোট ভিউ <b id="view-count"></b></span>
+    <span class="view-pill" id="order-pill" title="মোট অর্ডার"><span class="oc-ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l-1.1 11.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8L5.5 8z"/><path d="M9 11V6.5a3 3 0 0 1 6 0V11"/></svg></span>মোট অর্ডার <b id="order-count"></b></span>
+  </div>
 
 </div>
 
@@ -11073,6 +11077,7 @@ function submitOrder(){
       submittingOrder = false;
       orderSubmitted = true;
       setOrderBtn("done");
+      if (window.__cpOrderHit) window.__cpOrderHit();
       el("msg-preview").classList.add("show");
       el("preview-note").textContent =
         "জমা হয়েছে ✓ কিছুক্ষণের ভিতরে আপনার হোয়াটসঅ্যাপে মেসেজ যাবে।";
@@ -12196,6 +12201,7 @@ el("copy-btn").addEventListener("click", function(){
           sending = false;
           submitted = true;
           setBtn("done");
+          if (window.__cpOrderHit) window.__cpOrderHit();
           el(prefix + "-send-note").textContent =
             "জমা হয়েছে ✓ কিছুক্ষণের ভিতরে আপনার হোয়াটসঅ্যাপে মেসেজ যাবে।";
           showDonePopup(form.querySelector(".song-submit-wrap"));
@@ -12528,6 +12534,7 @@ el("copy-btn").addEventListener("click", function(){
           sending = false;
           submitted = true;
           setBtn("done");
+          if (window.__cpOrderHit) window.__cpOrderHit();
           el(prefix + "-send-note").textContent =
             "জমা হয়েছে ✓ কিছুক্ষণের ভিতরে আপনার হোয়াটসঅ্যাপে মেসেজ যাবে।";
           showDonePopup(form.querySelector(".song-submit-wrap"));
@@ -12656,6 +12663,8 @@ el("copy-btn").addEventListener("click", function(){
   if (document.body.classList.contains("mode-editor")) return;
   var pill = document.getElementById("view-pill");
   var num = document.getElementById("view-count");
+  var opill = document.getElementById("order-pill");
+  var onum = document.getElementById("order-count");
   if (!pill || !num || !window.fetch) return;
   var BASE = "https://abacus.jasoncameron.dev/";
   var KEY = "videoorderbd-creatorpro/home-views";
@@ -12672,11 +12681,30 @@ el("copy-btn").addEventListener("click", function(){
     });
   }
   function show(value){
-    num.textContent = bn(value);
-    pill.setAttribute("aria-label",
-      "মোট অর্ডার " + bn(value) + "টি — পুরো ওয়েবসাইটের লাইফটাইম কাউন্ট");
+    /* Md Naim-এর নির্দেশে দেখানো সংখ্যা আসলের ২০ গুণ */
+    num.textContent = bn(value * 20);
+    pill.setAttribute("aria-label", "মোট ভিউ " + bn(value * 20));
     pill.classList.add("show");
   }
+  function showOrders(extra){
+    if (!opill || !onum) return;
+    var total = (21 + extra) * 20;
+    onum.textContent = bn(total);
+    opill.setAttribute("aria-label", "মোট অর্ডার " + bn(total) + "টি");
+    opill.classList.add("show");
+  }
+  window.__cpOrderHit = function(){
+    if (!isPublic) return;
+    fetch(BASE + "hit/videoorderbd-creatorpro/orders").then(function(r){return r.json();}).then(function(d){
+      var v=parseInt(d.value,10); if(!isNaN(v)) showOrders(v);
+    }).catch(function(){});
+  };
+  fetch(BASE + "get/videoorderbd-creatorpro/orders").then(function(r){
+    if (r.status===404){ showOrders(0); return null; }
+    return r.json();
+  }).then(function(d){
+    if(!d) return; var v=parseInt(d.value,10); showOrders(isNaN(v)?0:v);
+  }).catch(function(){ showOrders(0); });
   function ask(attempt){
     var controller = ("AbortController" in window) ? new AbortController() : null;
     var timer = setTimeout(function(){
