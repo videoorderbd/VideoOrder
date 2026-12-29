@@ -4167,7 +4167,7 @@ body:not(.detail-open) .home-main>.sec-mode{display:none}
   box-shadow:0 5px 14px rgba(242,168,29,.55),0 0 0 4px rgba(11,138,75,.22)}
 .advance-ends{display:flex;justify-content:space-between;font-size:12.5px;
   font-weight:700;color:var(--muted);margin-top:-2px}
-/* মান্থলির অগ্রিম পে — বিকাশ/নগদ নাম্বার, কপি বাটনসহ */
+/* মান্থলির অগ্রিম পে — বিকাশ নাম্বার, কপি বাটনসহ */
 .pay-box{margin-top:12px;border:1.5px solid #e8d49a;border-radius:14px;
   background:linear-gradient(160deg,var(--card),#fff8e6);padding:11px 13px}
 @media (prefers-color-scheme:dark){
@@ -4190,7 +4190,7 @@ body:not(.detail-open) .home-main>.sec-mode{display:none}
 .pay-pin{margin:8px 0 0;font-size:13.5px;font-weight:700;line-height:1.6;
   color:var(--muted);text-align:center}
 @media (max-width:380px){.pay-num{font-size:16px}.pay-copy{padding:6px 12px}}
-/* বিকাশ/নগদের সারিতে চাপ দিলেই আলাদা পেমেন্ট পেজ খোলে —
+/* বিকাশের সারিতে চাপ দিলেই আলাদা পেমেন্ট পেজ খোলে —
    সারির বাঁয়ের অংশটা বাটন, কপি বাটন আলাদা থাকে */
 .pay-hint{margin:0 0 4px;font-size:13.5px;font-weight:700;line-height:1.55;color:var(--muted)}
 .pay-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;
@@ -4202,7 +4202,7 @@ body:not(.detail-open) .home-main>.sec-mode{display:none}
   background:var(--green);color:#fff;font-size:17px;font-weight:700;line-height:1;
   box-shadow:0 3px 8px rgba(11,110,63,.35)}
 @media (max-width:380px){.pay-copy{min-width:88px}.pay-num{font-size:15.5px}}
-/* মান্থলির উপরের অংশে নাম্বার/কপি বক্স নেই — শুধু বিকাশ/নগদ
+/* মান্থলির উপরের অংশে নাম্বার/কপি বক্স নেই — শুধু বিকাশ
    বেছে নেওয়ার বড় বাটন; নাম্বার আর কপি শুধু ভিতরের
    পেমেন্ট পেজে। লেখা বড়, পরিষ্কার, ভালো কনট্রাস্টে */
 .pay-box .pay-title{font-size:17px;line-height:1.55;margin-bottom:5px}
@@ -4228,7 +4228,7 @@ body:not(.detail-open) .home-main>.sec-mode{display:none}
 .advance-head{font-size:16.5px}
 .advance-ends{font-size:13.5px;color:var(--ink)}
 .monthly-note{font-size:15.5px;line-height:1.7}
-/* ===== পেমেন্ট পেজ — বিকাশ/নগদে চাপ দিলে আলাদা পেজের মতো খোলে:
+/* ===== পেমেন্ট পেজ — বিকাশে চাপ দিলে আলাদা পেজের মতো খোলে:
    মাধ্যমের নাম, অগ্রিমের অঙ্ক, নাম্বার+কপি, Send Money ধাপ,
    তারপর TrxID আর স্ক্রিনশট জমা দেওয়ার ঘর ===== */
 .paypage{position:fixed;inset:0;z-index:65;background:var(--bg);
@@ -5163,19 +5163,14 @@ document.addEventListener('DOMContentLoaded',function(){scan(document)});
             aria-valuetext="৩০ পারসেন্ট আগে পে">
           <div class="advance-ends" aria-hidden="true"><span>সর্বনিম্ন ৩০%</span><span>পুরো ১০০%</span></div>
         </div>
-        <!-- অগ্রিম টাকা পাঠানোর নাম্বার — বিকাশ/নগদে Send Money -->
+        <!-- অগ্রিম টাকা পাঠানোর নাম্বার — বিকাশে Send Money -->
         <div class="pay-box">
-          <p class="pay-title">অগ্রিম টাকা পাঠাতে বিকাশ বা নগদ বেছে নিন</p>
+          <p class="pay-title">অগ্রিম টাকা পাঠাতে বিকাশ বেছে নিন</p>
           <p class="pay-hint">যেটায় টাকা পাঠাবেন, সেটায় চাপ দিন — পেমেন্টের পেজ খুলবে। সেখানেই নাম্বার পাবেন, আর টাকা পাঠানোর পর ট্রানজেকশন আইডি আর স্ক্রিনশট জমা দিতে পারবেন।</p>
           <div class="pay-choices">
             <button class="pay-main pay-choice bkash-choice" type="button" data-pay-method="bkash"
               aria-label="বিকাশে টাকা পাঠান — পেমেন্টের পেজ খুলবে">
               <span class="pc-name">বিকাশ</span>
-              <span class="pc-sub">টাকা পাঠান ›</span>
-            </button>
-            <button class="pay-main pay-choice nagad-choice" type="button" data-pay-method="nagad"
-              aria-label="নগদে টাকা পাঠান — পেমেন্টের পেজ খুলবে">
-              <span class="pc-name">নগদ</span>
               <span class="pc-sub">টাকা পাঠান ›</span>
             </button>
           </div>
@@ -5501,7 +5496,6 @@ document.addEventListener('DOMContentLoaded',function(){scan(document)});
             </div>
           </div>
         </li>
-        <li class="oi-wa-row"><span class="oi-label">পার্সোনাল WhatsApp</span><a class="oi-wa-btn" id="owner-wa-btn" href="https://wa.me/8801881007123" rel="noopener" aria-label="পার্সোনাল WhatsApp নম্বর 01881-007123 — চাপলে WhatsApp-এ মেসেজ করা যাবে"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg><span id="owner-wa-number" dir="ltr">01881-007123</span></a></li>
         <li class="oi-fb-row"><span class="oi-label">ফেসবুক অ্যাকাউন্ট</span><a class="oi-fb-btn" href="https://www.facebook.com/100091821462644" target="_blank" rel="noopener" aria-label="ফেসবুক অ্যাকাউন্ট M H Naim — চাপলে ফেসবুক প্রোফাইলে যাবে"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg><span>M H Naim</span></a></li>
       </ul>
     </div>
@@ -7236,17 +7230,17 @@ document.addEventListener('DOMContentLoaded',function(){scan(document)});
   </form>
 </div>
 
-<!-- পেমেন্ট পেজ — মান্থলির অগ্রিমের জায়গায় বিকাশ/নগদে চাপ
+<!-- পেমেন্ট পেজ — মান্থলির অগ্রিমের জায়গায় বিকাশে চাপ
      দিলেই এই আলাদা পেজ খোলে: মাধ্যমের নাম, অগ্রিমের অঙ্ক,
      নাম্বার+কপি, Send Money ধাপ, তারপর TrxID আর স্ক্রিনশট
      জমা দেওয়ার ঘর। জমা সরাসরি ভল্টের সার্ভারে যায় -->
-<div class="paypage" id="paypage" data-method="nagad" hidden
+<div class="paypage" id="paypage" data-method="bkash" hidden
   role="dialog" aria-modal="true" aria-labelledby="paypage-title">
   <div class="paypage-wrap">
     <button class="paypage-back" id="paypage-back" type="button">← ফিরে যান</button>
     <div class="paypage-head">
-      <span class="paypage-method" id="paypage-method">নগদ</span>
-      <h2 id="paypage-title">নগদে টাকা পাঠান</h2>
+      <span class="paypage-method" id="paypage-method">বিকাশ</span>
+      <h2 id="paypage-title">বিকাশে টাকা পাঠান</h2>
       <p>মান্থলি সাবস্ক্রিপশনের অগ্রিম টাকা</p>
       <div class="paypage-amount">
         <span id="paypage-amount-label">আগে পে করতে হবে (৩০%)</span>
@@ -7257,12 +7251,12 @@ document.addEventListener('DOMContentLoaded',function(){scan(document)});
     <div class="paypage-card">
       <p class="pp-label">এই নাম্বারে <span lang="en">Send Money</span> করুন</p>
       <div class="pp-numrow">
-        <span class="pp-num" id="paypage-num" dir="ltr">01881007123</span>
+        <span class="pp-num" id="paypage-num" dir="ltr">01772575212</span>
         <button class="pay-copy" id="paypage-copy" type="button"
-          data-copy-num="01881007123" aria-label="নাম্বার কপি করুন">কপি করুন</button>
+          data-copy-num="01772575212" aria-label="নাম্বার কপি করুন">কপি করুন</button>
       </div>
       <ol class="pp-steps">
-        <li><b class="pp-mname">নগদ</b> অ্যাপ খুলে <b lang="en">Send Money</b>-তে যান</li>
+        <li><b class="pp-mname">বিকাশ</b> অ্যাপ খুলে <b lang="en">Send Money</b>-তে যান</li>
         <li>উপরের নাম্বারটা বসান — কপি করে পেস্ট করলেই হবে</li>
         <li>টাকার অঙ্কে <b class="pp-amt">৳০</b> লিখুন</li>
         <li>নিজের পিন দিয়ে পাঠানো শেষ করুন — তারপর ট্রানজেকশন আইডি (<span lang="en">TrxID</span>) টা নিচে বসান</li>
@@ -7582,10 +7576,8 @@ var MODE = "real";
         (data.promise1 ? "<span class=\"pline\">" + esc(data.promise1) + "</span>" : "") +
         (data.promise2 ? "<span class=\"pline\"><span class=\"hl\">" + esc(data.promise2) + "</span></span>" : "");
     if (window.__WA){
-      /* হটলাইন/বিজনেস নম্বর শুধু সাপোর্ট-যোগাযোগের লিংকে বসে।
-         ওনারের তথ্যের পার্সোনাল WhatsApp (01881-007123) আলাদা —
-         ওটা এই বদলের বাইরে, সবসময় পার্সোনাল নম্বরটাই থাকে। */
-      document.querySelectorAll('a[href*="wa.me/"]:not(#owner-wa-btn)').forEach(function(a){
+      /* হটলাইন/বিজনেস নম্বর শুধু সাপোর্ট-যোগাযোগের লিংকে বসে। */
+      document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
         a.href = a.href.replace(/wa\.me\/[0-9]+/, "wa.me/" + window.__WA);
       });
     }
@@ -10559,7 +10551,7 @@ el("advance-range").addEventListener("input", function(){
   this.value = sel.advancePct;
   update();
 });
-/* বিকাশ/নগদ নাম্বারের কপি বাটন — নাম্বারটা কপি হয়ে যায় */
+/* বিকাশ নাম্বারের কপি বাটন — নাম্বারটা কপি হয়ে যায় */
 document.querySelectorAll(".pay-copy").forEach(function(btn){
   btn.addEventListener("click", function(){
     var num = btn.getAttribute("data-copy-num");
@@ -10584,16 +10576,15 @@ document.querySelectorAll(".pay-copy").forEach(function(btn){
     } else { fallback(); }
   });
 });
-/* ===== পেমেন্ট পেজ — বিকাশ/নগদে চাপ দিলেই আলাদা পেজ খোলে।
+/* ===== পেমেন্ট পেজ — বিকাশে চাপ দিলেই আলাদা পেজ খোলে।
    টাকা পাঠানোর পর TrxID আর স্ক্রিনশট জমা দিলে তথ্য সরাসরি
    ভল্টের সার্ভারে যায়, সেখান থেকে যাচাই হয় ===== */
 var PAY_METHODS = {
-  bkash:{ name:"বিকাশ", num:"01772575212" },
-  nagad:{ name:"নগদ", num:"01881007123" }
+  bkash:{ name:"বিকাশ", num:"01772575212" }
 };
 var SUBSCRIPTION_CLAIM_URL =
   "https://creator-pro-vault.creator-pro.workers.dev/api/subscription-claim";
-var payMethod = "nagad", payShotData = "", paySending = false, payOpener = null;
+var payMethod = "bkash", payShotData = "", paySending = false, payOpener = null;
 function openPayPage(method, opener){
   finishDurationAnimation();
   /* সিঙ্গেল বেছে জেলার নাম না লিখলে (বা অপশনই না বাছলে)
@@ -10609,7 +10600,7 @@ function openPayPage(method, opener){
     }, 450);
     return;
   }
-  payMethod = PAY_METHODS[method] ? method : "nagad";
+  payMethod = PAY_METHODS[method] ? method : "bkash";
   payOpener = opener || null;
   var m = PAY_METHODS[payMethod], c = calc(), adv = advanceAmount(c.total);
   var page = el("paypage");
