@@ -9470,7 +9470,7 @@ function renderSample(t, idx, row){
      ওই ধরনের সব ভিডিও বোঝায় (কার্টুন গল্প / মানচিত্র) */
   /* সব থাম্বনেইল lazy — স্ক্রিনের কাছে এলেই নামে, পেজ খোলার
      সময় শুধু উপরের অংশের ছবিই লোড হয়, পেজ হালকা থাকে */
-  if (safeT) media += '<img class="thumb" draggable="false" loading="lazy" decoding="async" fetchpriority="low" src="' + esc(safeT) +
+  if (safeT) media += '<img class="thumb" draggable="false" loading="eager" decoding="async" src="' + esc(safeT) +
     '" alt="' + esc(t.name) + (isAd ? ' ছবি' : ' থাম্বনেইল') + '">';
   /* দামের লাইন: প্রতি মিনিটের দাম হলে "/মিনিট"সহ, অফারে আসল
      দাম কাটা (কোড অ্যানিমেশন ৳২০০ → ৳৪০, মানচিত্র ৳৫০ → ৳২০),
